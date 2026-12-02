@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SnowLine pour Android – Ski Tracker &amp; GPS</title>
+<meta name="description" content="SnowLine suit tes descentes de ski toute seule : replay 3D sur le vrai relief, vitesse tracée sur la montagne, alerte de chute, classement entre amis. Gratuit sur Android.">
+<meta property="og:title" content="SnowLine – Ski Tracker &amp; GPS">
+<meta property="og:description" content="Revis chaque descente en 3D, sur le vrai relief. Gratuit sur Android.">
+<meta property="og:image" content="https://jmullerpro-hub.github.io/assets/og.jpg">
+<meta name="theme-color" content="#1d3d63">
+<link rel="canonical" href="https://jmullerpro-hub.github.io/android/">
+<link rel="alternate" hreflang="fr" href="https://jmullerpro-hub.github.io/android/">
+<link rel="alternate" hreflang="en" href="https://jmullerpro-hub.github.io/android/en.html">
+<link rel="alternate" hreflang="x-default" href="https://jmullerpro-hub.github.io/android/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SnowLine">
+<meta property="og:url" content="https://jmullerpro-hub.github.io/android/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image:alt" content="SnowLine">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SnowLine – Ski Tracker &amp; GPS">
+<meta name="twitter:description" content="Revis chaque descente en 3D, sur le vrai relief. Gratuit sur Android.">
+<meta name="twitter:image" content="https://jmullerpro-hub.github.io/assets/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "SnowLine",
+ "alternateName": "SnowLine – Ski Tracker & GPS",
+ "applicationCategory": "SportsApplication",
+ "operatingSystem": "Android",
+ "inLanguage": "fr",
+ "description": "SnowLine suit tes descentes de ski toute seule : replay 3D sur le vrai relief, vitesse tracée sur la montagne, alerte de chute, classement entre amis. Gratuit sur Android.",
+ "url": "https://jmullerpro-hub.github.io/android/",
+ "image": "https://jmullerpro-hub.github.io/assets/og.jpg",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "EUR"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Jérémy Muller"
+ },
+ "screenshot": [
+  "https://jmullerpro-hub.github.io/android/assets/dashboard-android.webp",
+  "https://jmullerpro-hub.github.io/android/assets/model3d-android.webp",
+  "https://jmullerpro-hub.github.io/android/assets/speedmap-android.webp",
+  "https://jmullerpro-hub.github.io/android/assets/widget-android.webp",
+  "https://jmullerpro-hub.github.io/android/assets/fall-android.webp",
+  "https://jmullerpro-hub.github.io/android/assets/groups-android.webp",
+  "https://jmullerpro-hub.github.io/android/assets/share-android.webp",
+  "https://jmullerpro-hub.github.io/android/assets/discover-android.webp"
+ ],
+ "featureList": [
+  "Tout ton ski en un coup d'œil.",
+  "Revis chaque descente sur le vrai relief.",
+  "Ta vitesse, tracée sur la montagne.",
+  "Une chute ? SnowLine s'en rend compte.",
+  "Défie tes amis.",
+  "Ta plus belle descente, en story.",
+  "Les stations du monde entier.",
+  "Un widget sur ton écran d'accueil."
+ ]
+}
+</script>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<script>try{if(localStorage.getItem("snowline-lang")==="en")location.replace("en.html")}catch(e){}</script>
+<style>
+:root{--snow:#f5f9fd;--ice:#e6f0fa;--navy:#0b2540;--sub:#3a5271;--blue:#1665d8;--line:rgba(11,37,64,.13);
+--speed:linear-gradient(90deg,#2d7bff 0%,#2ec4ff 34%,#ffd23f 68%,#ff4d3d 100%);
+--serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#1d3d63;overflow-x:hidden}
+body{font:18px/1.55 var(--sans);color:var(--navy);-webkit-font-smoothing:antialiased;background:transparent}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mtn{position:fixed;inset:0;z-index:-1;background:#1d3d63 url(assets/hero.webp) 50% 45%/cover no-repeat}
+.mtn:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,60,.3),rgba(8,30,60,0) 28%),rgba(206,224,244,var(--tint,0))}
+.w{max-width:1180px;margin:0 auto;padding:0 40px}
+.serif,h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.012em}
+.lockup{position:relative;display:inline-block;font-weight:700;letter-spacing:-.02em;line-height:1.1;padding-top:.5em}
+.lockup svg{position:absolute;left:56.5%;top:0;width:1.32em;height:.45em;transform:translateX(-64%);overflow:visible}
+/* barre */
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;height:76px;color:#fff;transition:background .3s,color .3s;background:linear-gradient(rgba(8,30,60,.45),rgba(8,30,60,0))}
+.bar.solid{color:var(--navy);background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 1px 0 var(--line)}
+.bar .w{display:flex;align-items:center;height:100%;gap:40px;max-width:1320px}
+.brand{display:flex;align-items:center;gap:12px;font-size:24px}.brand img{width:34px;height:34px;border-radius:8px}
+.bar nav a{white-space:nowrap}.bar nav{display:flex;gap:30px;margin-left:auto;font-size:16px;font-weight:600}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.pill.o{border:1px solid currentColor}.pill.f{background:linear-gradient(135deg,#1665d8,#1f8bff);color:#fff;box-shadow:0 8px 20px rgba(22,101,216,.3)}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:flex-end;padding:120px 0 64px}
+.hero .w{max-width:1320px;display:grid;grid-template-columns:minmax(440px,540px) 1fr;gap:60px;align-items:end;width:100%}
+.glass{background:rgba(247,251,255,.68);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border:1px solid rgba(255,255,255,.6);border-radius:32px;padding:44px 44px 40px;box-shadow:0 24px 70px rgba(8,30,60,.28)}
+.hero h1{font-size:56px;line-height:1.04;margin-bottom:18px}.hero p{color:var(--sub);font-size:19px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:16px;background:linear-gradient(135deg,#1665d8,#1f8bff);color:#fff;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 28px rgba(22,101,216,.34)}
+.btn svg{width:16px;height:16px}.free{margin-top:16px;color:var(--sub);font-size:15px;display:flex;align-items:center;gap:10px}.free:before{content:"";width:34px;height:3px;border-radius:2px;background:var(--speed)}
+.phones{position:relative;height:70vh;min-height:520px}
+.phones .dev{position:absolute;bottom:0}.phones .a{right:30%;width:min(21vw,310px);z-index:2}.phones .b{right:4%;width:min(19vw,280px);bottom:-30px}
+.dev svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 36px rgba(8,30,60,.45)) drop-shadow(0 5px 9px rgba(8,30,60,.32))}
+/* sections */
+.sec{padding:110px 0;background:rgba(246,250,254,.8)}.sec.ice{background:rgba(228,239,250,.78)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}.two.rev>:first-child{order:2}
+h2{font-size:44px;line-height:1.08;margin-bottom:18px}.sec p{color:var(--sub);font-size:19px;margin-bottom:14px}
+.pair{display:flex;gap:22px;justify-content:center;align-items:flex-start}.pair .dev{width:46%}.pair .dev:last-child{margin-top:60px}
+.tap{margin-top:34px;display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:700}.tap svg{width:22px;height:22px}
+.solo .dev{width:min(100%,330px);margin:0 auto}
+.cuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-top:50px}
+.mini h3{font-size:19px;line-height:1.25;margin:16px 0 6px}.mini p{font-size:15.5px!important;margin:0!important}
+.crop{display:flex;justify-content:center}.crop .dev{width:168px}.cuts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.cuts.c4 .crop .dev{width:200px}.crop{position:relative}.crop .dev{position:relative;bottom:auto}@media (max-width:1180px){.cuts.c4{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:900px){.cuts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}.crop .dev svg{filter:drop-shadow(0 10px 14px rgba(8,30,60,.28))}
+.film{padding:100px 0;color:#fff;background:linear-gradient(160deg,rgba(9,52,128,.93),rgba(22,101,216,.88) 60%,rgba(60,160,240,.82))}.film h2{color:#fff;font-size:56px}.film p{color:#dcebff;font-size:20px}.film .btn{background:#fff;color:var(--navy)}
+.vbox{position:relative;border-radius:30px;overflow:hidden;background:#0b2540;box-shadow:0 40px 90px rgba(3,20,50,.55),0 0 0 1px rgba(255,255,255,.35);aspect-ratio:9/16;height:min(78vh,760px);margin:0 auto}
+.vbox video,.vbox .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(8,30,60,.1),rgba(8,30,60,.45))}
+.play span{display:flex;align-items:center;gap:12px;background:#fff;color:var(--navy);border-radius:30px;min-height:56px;padding:0 26px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;box-shadow:0 10px 26px rgba(8,30,60,.3)}.play svg{width:18px;height:18px;color:var(--blue)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:50px}.trust h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:8px}.trust p{font-size:17px!important}
+.who .box{max-width:720px}.who .ph{background:#fff3c4;border:1px dashed #c9a400;border-radius:12px;padding:16px 18px;font-size:16px;color:#5a4800;margin-top:14px}
+.big{font-family:var(--serif);font-size:96px;line-height:1;color:var(--blue)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.dates dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}.dates dd{font-family:var(--serif);font-size:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 18px 50px rgba(11,37,64,.12)}
+.final{padding:110px 0;text-align:center;color:#fff;background:linear-gradient(165deg,rgba(13,79,184,.92),rgba(31,134,242,.86) 52%,rgba(127,208,255,.82))}.final h2{color:#fff;font-size:50px}
+.final .btn{background:#fff;color:var(--navy);box-shadow:0 14px 34px rgba(6,40,96,.38)}
+footer{background:rgba(228,239,250,.94);padding:36px 0;font-size:15px;color:var(--sub)}footer .w{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}footer a{padding:6px 2px}footer small{flex-basis:100%;font-size:13px}
+.note{position:fixed;left:16px;bottom:16px;z-index:60;background:#fff3c4;border:1px dashed #c9a400;color:#5a4800;padding:8px 12px;border-radius:10px;font-size:13px}
+
+@media (max-width:1180px){.w{padding:0 28px}.bar .w{gap:22px}.bar nav{gap:20px;font-size:15px}
+.cuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}h2,.film h2{font-size:38px}.hero h1{font-size:46px}.film h2{font-size:42px}}
+@media (max-width:1000px){.hero .w{grid-template-columns:minmax(340px,430px) 1fr;gap:28px}.glass{padding:34px 30px}.hero h1{font-size:38px}.hero p{font-size:17px}.btn{padding:0 22px;font-size:14px}.phones{height:60vh;min-height:440px}.phones .a{right:34%;width:min(24vw,230px)}.phones .b{right:0;width:min(21vw,200px)}}
+@media (max-width:900px){.bar nav{display:none}.two,.two.rev{grid-template-columns:1fr;gap:44px}.two.rev>:first-child{order:0}
+.trust{grid-template-columns:1fr;gap:30px}.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}.vbox{height:min(70vh,640px)}.sec,.film,.final{padding:72px 0}.big{font-size:72px}.note{font-size:12px}}
+@media (max-width:760px){.hero .w{grid-template-columns:1fr}.hero h1{font-size:40px}.phones{height:520px;min-height:0}.phones .a{right:auto;left:8%;width:230px}.phones .b{right:8%;width:210px}}
+.vbox{box-shadow:0 0 0 2px #2a2a30,0 0 0 6px #0b0b0e,0 0 0 11px #17171c,0 40px 90px rgba(3,20,50,.55)!important}
+.film-head{max-width:1320px;margin:0 auto 28px;padding:0 40px;display:flex;align-items:end;justify-content:space-between;gap:32px}
+.film-head h2{color:#fff;font-size:46px;margin-bottom:10px}
+.film-head h2:after{content:"";display:block;width:72px;height:4px;border-radius:2px;margin-top:14px;background:var(--speed)}
+.film-head p{color:#e2def5;font-size:18px;margin:0;max-width:580px}
+.film-head .btn{flex:none}
+.scene-frame{position:relative;container-type:inline-size;width:min(1320px,calc(100% - 64px));aspect-ratio:1672/941;margin:0 auto;overflow:hidden;border-radius:20px;isolation:isolate;background:#101018;box-shadow:0 38px 90px rgba(3,12,32,.48),0 0 0 1px rgba(255,255,255,.12)}
+.scene-background{position:absolute;inset:0;display:block}.scene-background img{display:block;width:100%;height:100%;object-fit:cover}
+.scene-screen.vbox{position:absolute;left:14.3%;top:28.9%;width:17.8%;height:49.2%;aspect-ratio:auto;margin:0;overflow:hidden;border-radius:0;background:#020203;box-shadow:0 0 0 .22cqw #2a2a30,0 0 0 .5cqw #0b0b0e,0 0 0 .95cqw #17171c,0 0 0 1.1cqw rgba(255,226,190,.38),0 0 0 1.35cqw #060608,0 1.2cqw 3cqw rgba(0,0,0,.6),0 0 4cqw rgba(var(--amb,140,175,255),.42),0 0 11cqw rgba(var(--amb,140,175,255),.24),inset 0 0 0 2px #050507,inset 0 0 0 3px rgba(255,236,213,.14);z-index:2}
+.scene-screen video,.scene-screen .poster{filter:brightness(.97) contrast(1.04) saturate(.95);width:100%;height:100%;object-fit:cover;transform:scale(1.015)}
+.scene-screen .play{z-index:6;opacity:0;background:transparent;transition:opacity .22s ease}
+.scene-screen:hover .play,.scene-screen .play:focus-visible{opacity:1;background:rgba(5,7,12,.12)}
+.scene-screen .play span{width:46px;height:46px;min-height:46px;padding:0;border:1px solid rgba(255,255,255,.72);border-radius:50%;display:grid;place-items:center;font-size:0;letter-spacing:0;background:rgba(10,15,24,.48);box-shadow:0 5px 20px rgba(0,0,0,.3);backdrop-filter:blur(8px)}
+.scene-screen .play svg{width:18px;height:18px;margin-left:2px;color:#151827}
+.scene-reflection{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(117deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.1) 7%,transparent 21% 61%),linear-gradient(126deg,transparent 58%,rgba(255,222,183,.13) 67%,transparent 76%),linear-gradient(90deg,rgba(255,190,118,.1),transparent 7% 91%,rgba(181,208,235,.1)),linear-gradient(0deg,rgba(0,0,0,.06),transparent 23% 77%,rgba(255,255,255,.055)),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.42) 100%);}
+.scene-card{position:absolute;left:41.6%;top:36.5%;width:28.4%;height:49%;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;z-index:4;padding:2.2cqi 2.8cqi;border-radius:2cqi;background:rgba(12,14,30,.6);backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);border:1px solid rgba(255,255,255,.18);box-shadow:0 2cqi 6cqi rgba(0,0,0,.35);color:#fff;text-align:left}
+.scene-card .eyebrow{font-size:1.05cqi;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0 0 1.1cqi}
+.scene-card h3{font-family:inherit;font-weight:600;font-size:3cqi;line-height:1.14;margin:0 0 1.6cqi}
+.scene-card p{font-size:1.5cqi;line-height:1.42;margin:0;opacity:.94}
+.scene-note-m{display:none}
+@media (max-width:760px){.scene-card{display:none}.scene-note-m{display:block;margin:18px 0 0;padding:16px 18px;border-radius:14px;background:rgba(12,14,30,.6);color:#fff;font-size:14px;line-height:1.45}.scene-note-m b{display:block;font-size:17px;margin:4px 0 6px}}
+.scene-screen .vc{z-index:7;left:8px;right:8px;bottom:8px;gap:7px;padding:5px 8px;border-radius:18px;font-size:11px}
+.scene-screen .vc button{width:26px;height:26px;flex:none}
+.scene-screen .vc svg{width:15px;height:15px}
+.scene-screen .vc input{width:40px}
+@media (max-width:760px){.film-head{padding:0 20px;display:block;margin-bottom:20px}.film-head h2{font-size:34px}.film-head p{font-size:16px}.film-head .btn{margin-top:16px!important}.scene-frame{width:min(calc(100% - 28px),430px);aspect-ratio:416/740;border-radius:14px}.scene-screen.vbox{left:18.4%;top:15.9%;width:63.9%;height:67.9%}.scene-screen .vc time{display:none}}
+@media (max-width:760px){.scene-frame{width:auto;aspect-ratio:auto;overflow:visible;background:none;box-shadow:none;border-radius:0;container-type:normal}.scene-frame .scene-background{display:none}.scene-card{display:none}.scene-screen.vbox{position:relative;left:auto;top:auto;width:auto;height:min(68vh,560px);aspect-ratio:9/16;margin:0 auto;border-radius:26px;box-shadow:0 0 0 2px #17171c,0 0 0 3px rgba(255,226,190,.35),0 18px 50px rgba(0,0,0,.5),0 0 40px rgba(var(--amb,140,175,255),.35)}.scene-screen video,.scene-screen .poster{transform:none}.scene-reflection{display:none}}
+.scene-frame{container-type:normal;width:min(1180px,calc(100% - 64px));aspect-ratio:auto;overflow:visible;background:none;box-shadow:none;border-radius:0;display:grid;grid-template-columns:auto minmax(0,470px);justify-content:center;align-items:center;column-gap:clamp(48px,7vw,112px);padding:8px 0 20px}
+.scene-frame:before{content:"";position:absolute;left:-6%;right:-6%;top:-14%;bottom:-12%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 60% at 33% 50%,rgba(var(--amb,140,175,255),.16),transparent 70%),radial-gradient(ellipse 36% 50% at 78% 55%,rgba(196,25,95,.10),transparent 70%)}
+.scene-frame .scene-background{display:none}
+.scene-screen.vbox{position:relative;left:auto;top:auto;width:auto;height:min(72vh,640px);aspect-ratio:9/16;border-radius:34px;box-shadow:0 0 0 2px #2a2a30,0 0 0 6px #0b0b0e,0 0 0 11px #17171c,0 0 0 12px rgba(255,226,190,.38),0 0 0 15px #060608,0 22px 50px rgba(0,0,0,.6),0 0 60px rgba(var(--amb,140,175,255),.42),0 0 150px rgba(var(--amb,140,175,255),.24),inset 0 0 0 2px #050507,inset 0 0 0 3px rgba(255,236,213,.14)}
+.scene-screen video,.scene-screen .poster{transform:none}
+.scene-reflection{border-radius:34px;opacity:.55}
+.scene-card{position:relative;left:auto;top:auto;width:auto;height:auto;padding:34px 36px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.scene-card .eyebrow{font-size:12px;margin:0 0 14px}
+.scene-card h3{font-size:34px;line-height:1.14;margin:0 0 16px}
+.scene-card h3:after{content:"";display:block;width:56px;height:4px;border-radius:2px;margin-top:16px;background:var(--speed)}
+.scene-card p{font-size:17px;line-height:1.5;margin:0}
+.scene-screen .vc{left:12px;right:12px;bottom:12px}
+@media (min-width:761px) and (max-width:1000px){.scene-frame{grid-template-columns:auto minmax(0,1fr);column-gap:36px}.scene-card h3{font-size:26px}.scene-card p{font-size:15px}.scene-card{padding:26px}}
+footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:inherit}footer .soc a:hover{color:var(--navy,#0b2545)}footer .soc svg{display:block}.wbox{position:relative;width:78%;margin:0 auto;aspect-ratio:512/582}.wbox .wscr{position:absolute;left:8.4%;top:7.39%;width:81.25%;height:85.2%;overflow:hidden}.wbox .wscr img{width:100%;height:100%;object-fit:cover;display:block}.wbox .wf{position:absolute;inset:0;width:100%;height:100%}.crop .wbox{align-self:center;height:auto;width:170px}.cuts.c4.c2x{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1180px){.cuts.c4.c2x{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:900px){.cuts.c4.c2x{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.cuts.c4.c2x{grid-template-columns:1fr}}.hero p.founder{font-size:15px;line-height:1.5;margin:18px 0 0;color:var(--sub)}.hero p.founder strong{color:var(--navy);font-weight:700}.cuts.c4.c2x{row-gap:0;grid-template-rows:repeat(6,auto)}.cuts.c4.c2x>.mini{display:grid;grid-row:span 3;grid-template-rows:subgrid;padding-bottom:44px;align-content:start}.cuts.c4.c2x>.mini h3{margin:30px 0 0;display:block;min-height:0}.cuts.c4.c2x>.mini p{margin:10px 0 0!important}.sec.ice+.sec.ice{padding-top:0}
+@media (min-width:761px){.scene-frame{width:min(1180px,calc(100% - 64px));padding:56px clamp(40px,6vw,88px);border-radius:36px;overflow:hidden;isolation:isolate;background:#0b1630 url(../assets/scene-sunset.jpg) center 40%/cover no-repeat;box-shadow:0 40px 100px rgba(3,12,32,.45),0 0 0 1px rgba(255,255,255,.14);justify-content:space-between}.scene-frame:before{inset:0;left:0;right:0;top:0;bottom:0;z-index:0;background:linear-gradient(90deg,rgba(6,14,34,.72) 0%,rgba(6,14,34,.35) 42%,rgba(6,14,34,0) 70%),linear-gradient(0deg,rgba(6,14,34,.45),rgba(6,14,34,0) 45%)}.scene-frame>*{z-index:1}
+.scene-card{padding:38px 40px;border-radius:30px;color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1)),rgba(8,18,42,.22);backdrop-filter:blur(26px) saturate(1.7) brightness(.82);-webkit-backdrop-filter:blur(26px) saturate(1.7) brightness(.82);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 24px rgba(255,255,255,.08),0 30px 70px rgba(4,10,30,.38)}
+.scene-card .eyebrow{opacity:1;font-weight:600;letter-spacing:.18em;text-shadow:0 1px 8px rgba(0,0,0,.25)}.scene-card h3{font-size:38px;line-height:1.08;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.28)}.scene-card p{text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.scene-card .glass-cta{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:13px 22px;border-radius:999px;background:#fff;color:#0b1630;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.25)}.scene-card .glass-cta:hover{transform:translateY(-1px)}}
+@media (min-width:761px) and (max-width:1000px){.scene-frame{padding:40px 32px}.scene-card h3{font-size:28px}.scene-card{padding:28px}}
+@media (min-width:761px){.scene-screen.vbox{height:min(76vh,700px)}.scene-frame{padding-top:44px;padding-bottom:44px}}
+@media (max-width:420px){.brand{font-size:19px;gap:8px;flex:none}.brand img{width:28px;height:28px}.pill{padding:0 13px;min-height:40px}header .w,.nav{gap:8px}@media (max-width:350px){.brand img{display:none}.pill{padding:0 11px}}}
+.btn.soon{cursor:default;opacity:.92}.btn.soon:hover{transform:none;filter:none}
+@media (min-width:761px){.scene-screen.vbox{border-radius:40px;background:#000;box-shadow:0 0 0 2px #50545d,0 0 0 8px #050506,0 0 0 9px #22242a,0 24px 60px rgba(0,0,0,.55),0 0 70px rgba(var(--amb,140,175,255),.35)!important}.scene-reflection{border-radius:40px}.scene-screen:after{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #0d0d10;z-index:8;pointer-events:none}}
+@media (max-width:760px){.scene-screen.vbox{border-radius:30px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="scrClipA"><rect x="14" y="17" width="448" height="996" rx="40"/></clipPath><g id="mkP"><path d="M0 34 L24 13.6 L38 21.1 L64 0 L100 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></defs></svg>
+<div class="mtn" aria-hidden="true"></div>
+
+<header class="bar" id="bar"><div class="w">
+  <a class="brand" href="#top"><img src="../assets/icon.png" alt="" width="34" height="34"><span class="lockup">SnowLine<svg viewBox="0 0 100 34" aria-hidden="true"><use href="#mkP"/></svg></span></a>
+  <nav><a href="#fonctions">Fonctions</a><a href="#film">Aperçu</a><a href="#fondateurs">Offre fondateurs</a></nav>
+  <a class="pill o" href="en.html">EN</a><span class="pill f soon">Bientôt</span>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+  <div class="glass"><h1>Skie. SnowLine enregistre. Revis tes descentes en 3D.</h1><p>Replay 3D de chaque descente, ta vitesse tracée sur la montagne, alerte de chute. SnowLine note tout toute seule, pendant que ton téléphone reste dans ta poche.</p>
+    <span class="btn soon">Bientôt sur Google Play</span>
+    <div class="free">Gratuit · Android 8 et plus</div><p class="founder"><strong>Premium offert jusqu'au 30 juin 2029</strong> si tu installes SnowLine avant le 30 janvier 2027.</p></div>
+  <div class="phones"><div class="dev a"><svg viewBox="0 0 480 1030" role="img" aria-label="Tableau de bord de l&#x27;app SnowLine"><g clip-path="url(#scrClipA)"><image href="assets/dashboard-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div><div class="dev b"><svg viewBox="0 0 480 1030" role="img" aria-label="Carte de la vitesse tracée du bleu au rouge"><g clip-path="url(#scrClipA)"><image href="assets/speedmap-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div>
+</div></section>
+
+<section class="film" id="film">
+  <div class="film-head"><div><h2>Ta session, en images</h2><p>L'aperçu de l'app, du tableau de bord au replay 3D. Mets le son.</p></div>
+  <button class="btn" id="play2" style="margin-top:12px"><svg viewBox="0 0 18 18" fill="currentColor"><path d="M4 2l12 7-12 7z"/></svg>Voir l'aperçu</button></div>
+  <div class="scene-frame"><picture class="scene-background"><source media="(max-width:760px)" srcset="../assets/chalet-video-scene-mobile.jpg"><img src="../assets/chalet-video-scene.jpg" alt="Vue de montagne au crépuscule, avec l’application SnowLine sur l’écran" width="1672" height="941"></picture><div class="scene-screen vbox" id="vbox"><img class="poster" src="assets/poster-android-fr.jpg" alt="" width="540" height="960"><button class="play" id="play" aria-label="Lire l’aperçu"><span><svg viewBox="0 0 18 18" fill="currentColor"><path d="M4 2l12 7-12 7z"/></svg></span></button><div class="scene-reflection"></div></div><div class="scene-card" role="note"><h3>Prépare ta journée.<br>Profite des pistes.<br>Revis tes descentes.</h3><p>Météo, bulletins d’avalanche, cartes des pistes, statistiques et replay 3D : découvre comment SnowLine accompagne ta journée en station.</p><button class="glass-cta" type="button" onclick="document.getElementById('play2').click()"><svg viewBox="0 0 18 18" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>Découvrir SnowLine</button></div></div><div class="scene-note-m"><b>Prépare ta journée. Profite des pistes. Revis tes descentes.</b>Météo, bulletins d’avalanche, cartes des pistes, statistiques et replay 3D.</div>
+</section>
+
+<section class="sec" id="fonctions"><div class="w two">
+  <div><h2>Revis chaque descente sur le vrai relief</h2><p>Une caméra te suit dans la montagne avec ta vitesse en direct. Pose une maquette 3D de ta descente sur la table et fais-la tourner du bout du doigt.</p><p>Relief réel, trace du bleu au rouge selon la vitesse. Vues Poursuite, De côté et Vue haute, plus le mode Cinéma.</p></div>
+  <div class="solo"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Replay 3D d&#x27;une descente sur le relief réel"><g clip-path="url(#scrClipA)"><image href="assets/model3d-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div>
+</div></section>
+
+<section class="sec ice"><div class="w two rev">
+  <div><h2>Chaque journée a son résumé</h2>
+  <p>Retrouve ta distance, ton dénivelé et ta meilleure descente en un regard.</p></div>
+  <div class="pair"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Tableau de bord de l&#x27;app SnowLine"><g clip-path="url(#scrClipA)"><image href="assets/dashboard-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Carte de la vitesse tracée du bleu au rouge"><g clip-path="url(#scrClipA)"><image href="assets/speedmap-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div>
+</div></section>
+
+<section class="sec"><div class="w two">
+  <div><h2>Ta vitesse, tracée sur la montagne</h2><p>Du bleu au rouge, virage après virage, sur une carte de relief d'hiver avec les pistes et remontées de la station et leurs noms.</p><p>Altitudes de départ et d'arrivée de chaque piste et remontée, pour savoir où tu es et d'où tu viens.</p></div>
+  <div class="solo"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Carte d&#x27;hiver avec la vitesse tracée du bleu au rouge"><g clip-path="url(#scrClipA)"><image href="assets/speedmap-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div>
+</div></section>
+
+<section class="sec ice"><div class="w"><h2>Pendant la descente, et après</h2><div class="cuts c4 c2x"><article class="mini"><div class="crop"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Tableau de bord de la journée"><g clip-path="url(#scrClipA)"><image href="assets/dashboard-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div><h3>Ta journée en un coup d'œil</h3><p>Tes anneaux, tes stats du jour et ton score sur 100. Tout se lit d'un regard.</p></article><article class="mini"><div class="crop"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Carte de la vitesse tracée du bleu au rouge"><g clip-path="url(#scrClipA)"><image href="assets/speedmap-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div><h3>Ta vitesse sur la carte</h3><p>Du bleu au rouge, chaque virage raconte ta vitesse.</p></article><article class="mini"><div class="crop"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Écran verrouillé avec la session en direct"><g clip-path="url(#scrClipA)"><image href="assets/widget-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div><h3>Sur ton écran d'accueil</h3><p>Un widget avec ta vitesse et l'état de ta session, et une notification pendant la descente.</p></article><article class="mini"><div class="crop"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Alerte de chute"><g clip-path="url(#scrClipA)"><image href="assets/fall-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div><h3>Alerte de chute</h3><p>Après un choc suivi d'une immobilité, SnowLine te demande si tout va bien.</p></article><article class="mini"><div class="crop"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Classement entre amis"><g clip-path="url(#scrClipA)"><image href="assets/groups-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div><h3>Défie tes amis</h3><p>Crée un groupe par simple lien, entre Android et iPhone, et compare vitesse max, dénivelé et descentes.</p></article><article class="mini"><div class="crop"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Vidéo de la descente à partager"><g clip-path="url(#scrClipA)"><image href="assets/share-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div><h3>Ta plus belle descente</h3><p>Un geste sur « Vidéo » : 20 secondes de ta descente, ta vitesse sur la jauge, prêtes à partager.</p></article><article class="mini"><div class="crop"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Replay 3D d'une descente sur le relief réel"><g clip-path="url(#scrClipA)"><image href="assets/model3d-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div><h3>Ta descente en 3D</h3><p>Le vrai relief et ta trace. Fais tourner la maquette du bout du doigt.</p></article><article class="mini"><div class="crop"><div class="dev "><svg viewBox="0 0 480 1030" role="img" aria-label="Liste des stations de ski du monde"><g clip-path="url(#scrClipA)"><image href="assets/discover-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div><h3>Les stations du monde entier</h3><p>Pistes et remontées de milliers de domaines, avec leur nom et leur couleur. Touche une piste pour voir son profil.</p></article></div></div></section>
+
+<section class="sec ice"><div class="w"><h2>Tes données restent à toi</h2><div class="trust">
+  <div><h3>Sur ton téléphone</h3><p>Pas de compte SnowLine. Tes traces restent sur ton téléphone. Si tu crées un groupe, seuls ton pseudo, ta vitesse max, ton dénivelé et ton nombre de descentes sont partagés, chiffrés de bout en bout.</p></div><div><h3>Sans publicité</h3><p>Aucune publicité, aucun compte à créer. SnowLine est gratuit.</p></div><div><h3>Bulletins officiels</h3><p>Le risque d'avalanche vient uniquement des bulletins officiels, relayés tels quels.</p></div></div></div></section>
+
+<section class="sec ice" id="fondateurs"><div class="w two">
+  <div><h2>Ce que tu gagnes en installant SnowLine avant le 30 janvier 2027</h2><ul style="margin:18px 0 0 18px;line-height:1.7"><li>la réalité augmentée et la maquette 3D de tes descentes ;</li><li>le replay 3D sur le vrai relief et les courbes détaillées ;</li><li>le tout jusqu'au 30 juin 2029.</li></ul><p>Après cette date, l'app reste disponible avec ses fonctions de base. Rien à faire : l'app détecte ton installation seule.</p></div>
+  <div class="card"><div class="big" id="days">–</div><div style="color:var(--sub)">jours pour la rejoindre</div>
+    <dl class="dates"><div><dt>Installer avant le</dt><dd>30 janvier 2027</dd></div><div><dt>Premium offert jusqu'au</dt><dd>30 juin 2029</dd></div></dl></div>
+</div></section>
+
+<section class="final"><div class="w"><h2>SnowLine sur Google Play</h2><p style="margin-bottom:28px;color:#e8f3ff">Android 8 et plus</p>
+  <span class="btn soon">Bientôt sur Google Play</span></div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Jeremy Muller</span><span class="soc"><a href="https://www.facebook.com/Snowlineapp/" target="_blank" rel="noopener" aria-label="SnowLine sur Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/snowlineapp/" target="_blank" rel="noopener" aria-label="SnowLine sur Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a></span><a href="https://docs.google.com/document/d/e/2PACX-1vSnsoZgtYN-3_lkDyb7fTX2PXovybGNBqEwcS3BSnWyj8yvfw0NoI3WBuFnuqIcidlgwled6H_ZYViv/pub">Confidentialité</a><a href="https://docs.google.com/document/d/e/2PACX-1vSuId4iDYalrUUMW-_-4UnKHNpwdC1z_Zo_DcnJ-lu4Xt_M_YsaD40OxRnaVyRq4CjM1W4uklYg_Fkj/pub">Aide</a><a href="#" id="mailme" rel="nofollow">Nous écrire</a><small>Android et Google Play sont des marques de Google LLC. Cartes : © Mapbox © OpenStreetMap contributors.</small></div></footer>
+
+<script>
+(function(){document.querySelector(".pill.o").addEventListener("click",function(){try{localStorage.setItem("snowline-lang","en")}catch(e){}});
+  var $=function(s){return document.querySelector(s)},bar=$("#bar"),mt=$(".mtn");
+  addEventListener("scroll",function(){bar.classList.toggle("solid",scrollY>60);mt.style.setProperty("--tint",Math.min(.6,scrollY/800).toFixed(2))},{passive:true});
+  var n=Math.ceil((Date.UTC(2027,0,29,22,59,59)-Date.now())/864e5);$("#days").textContent=n>0?n:"0";
+  $("#mailme").addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+["snowlineapp","icloud.com"].join("@")});
+  var p2=$("#play2");if(p2)p2.addEventListener("click",function(){if($("#play"))go()});
+  function go(){var b=$("#vbox"),v=document.createElement("video");v.src="assets/reel-android-fr.mp4";v.controls=true;v.playsInline=true;v.poster="assets/poster-android-fr.jpg";b.appendChild(v);var pl=$("#play");if(pl)pl.remove();var p=b.querySelector(".poster");if(p)p.remove();v.play().catch(function(){})}
+  $("#play").addEventListener("click",go);$("#play2").addEventListener("click",function(){if($("#play"))go()});
+})();
+</script>
+</body></html>
