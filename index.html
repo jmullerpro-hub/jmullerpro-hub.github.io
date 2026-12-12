@@ -186,6 +186,83 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 @media (min-width:761px) and (max-width:1000px){.scene-frame{padding:40px 32px}.scene-card h3{font-size:28px}.scene-card{padding:28px}}
 @media (min-width:761px){.scene-screen.vbox{height:min(76vh,700px)}.scene-frame{padding-top:44px;padding-bottom:44px}}
 </style>
+<style id="fs-test">
+.fs-banner{padding-top:84px !important}
+.fs-banner{display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,#0b2a4d,#14406e);color:#fff;font-size:15px;text-decoration:none}
+.fs-banner b{background:#ef4135;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.fs-banner span{opacity:.92}
+.fs-stage{position:relative;border-radius:26px;padding:18px 16px 14px;color:#fff;isolation:isolate;overflow:hidden;cursor:pointer;user-select:none;background:rgba(6,10,30,.38);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 48px -24px rgba(0,0,0,.45)}
+.fs-stage::before{content:none}
+.fs-stage svg{width:100%;height:auto;display:block;overflow:visible}
+.fs-sample{font-size:12px;color:#6a819c;margin-top:12px;text-align:center}
+.fs-limits{font-size:14px;color:inherit;opacity:.78;margin-top:14px}
+.fs-phone{animation:fsFloat 8s ease-in-out infinite;will-change:transform}
+@keyframes fsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#fs-height{transition:opacity .45s ease}
+.fs-hint{font-size:12px;color:rgba(255,255,255,.5);text-align:center;margin:6px 0 0;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){.fs-phone{animation:none}}
+#freestyle{background:radial-gradient(55% 50% at 82% 12%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 70%),radial-gradient(50% 55% at 8% 96%,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 70%),linear-gradient(165deg,#e4f2ff 0%,#a9d2ff 42%,#6fa6f5 100%)}
+#freestyle h2{color:#0b2a4d}
+#freestyle p{color:rgba(11,42,77,.82)}
+#freestyle .eyebrow{color:#c81e3a !important}
+#freestyle .fs-limits{color:rgba(11,42,77,.7)}
+#freestyle .fs-sample{color:rgba(11,42,77,.6)}
+#freestyle .fs-hint{color:rgba(11,42,77,.55)}
+.fs-stage{background:linear-gradient(150deg,rgba(255,255,255,.52) 0%,rgba(255,255,255,.18) 55%,rgba(200,230,255,.30) 100%);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),0 30px 60px -30px rgba(20,60,130,.45)}
+.fs-stage::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(115deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 30%,rgba(90,160,255,.14) 60%,rgba(255,255,255,0) 100%)}
+#freestyle{background:radial-gradient(50% 45% at 82% 10%,rgba(92,205,255,.18) 0%,rgba(92,205,255,0) 70%),radial-gradient(50% 50% at 6% 98%,rgba(240,153,242,.14) 0%,rgba(240,153,242,0) 70%),linear-gradient(165deg,#2a2f80 0%,#1d2366 50%,#151b56 100%)}
+#freestyle h2{color:#fff}
+#freestyle p{color:rgba(255,255,255,.82)}
+#freestyle .eyebrow{color:#5ccdff !important}
+#freestyle .fs-limits{color:rgba(255,255,255,.66)}
+#freestyle .fs-sample{color:rgba(255,255,255,.55)}
+#freestyle .fs-hint{color:rgba(255,255,255,.6)}
+.fs-stage{background:linear-gradient(150deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.07) 55%,rgba(180,220,255,.12) 100%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),0 30px 60px -30px rgba(0,0,0,.5)}
+.fs-stage::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 30%,rgba(92,205,255,.12) 60%,rgba(255,255,255,0) 100%)}
+#freestyle{background:radial-gradient(60% 55% at 84% 8%,rgba(127,208,255,.55) 0%,rgba(127,208,255,0) 70%),linear-gradient(165deg,#0d4fb8 0%,#1f86f2 52%,#7fd0ff 100%) !important}
+#freestyle h2{color:#fff}
+#freestyle p{color:rgba(255,255,255,.88)}
+#freestyle .eyebrow{color:#dff3ff !important}
+#freestyle .fs-limits{color:rgba(255,255,255,.78)}
+#freestyle .fs-sample{color:rgba(255,255,255,.7)}
+#freestyle .fs-hint{color:rgba(255,255,255,.75)}
+.fs-stage{background:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.10) 55%,rgba(255,255,255,.18) 100%) !important;-webkit-backdrop-filter:blur(22px) saturate(160%) !important;backdrop-filter:blur(22px) saturate(160%) !important;border:1px solid rgba(255,255,255,.45) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(4,30,90,.55) !important}
+.fs-stage::before{background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 32%,rgba(127,208,255,.16) 62%,rgba(255,255,255,0) 100%) !important}
+.fs-stage{background:linear-gradient(180deg,#212661 0%,#0f143d 100%) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:1px solid rgba(255,255,255,.1) !important;box-shadow:0 14px 28px -12px rgba(8,14,46,.55) !important}
+.fs-stage::before{content:none !important}
+.fs-stage{background:none !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:0 !important;overflow:visible !important}
+.fs-stage::before{content:none !important}
+#fs-trace{filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.fs-stage{overflow:hidden !important}
+.fs-stage svg{overflow:hidden !important}
+.fs-stage{display:none !important}
+.fs-device{position:relative;width:min(100%,330px);aspect-ratio:474/990;margin:0 auto;container-type:inline-size;filter:drop-shadow(0 30px 36px rgba(8,30,60,.45)) drop-shadow(0 5px 9px rgba(8,30,60,.32))}
+.fs-screen{position:absolute;left:3.587%;top:1.717%;width:92.83%;height:96.57%;border-radius:13.5cqw;overflow:hidden;background:#05070f;isolation:isolate}
+.fs-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fs-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.fs-scene{position:relative;width:100%;aspect-ratio:16/9;margin:22px 0 0}
+.fs-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fs-pair{display:flex;gap:clamp(14px,2.4vw,28px);justify-content:center;align-items:flex-end}
+.fs-pair .fs-device{width:min(46%,300px);margin:0}
+.fs-pair .fs-side{width:min(40%,250px);margin-bottom:56px}.fs-side video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;box-shadow:0 18px 40px rgba(5,20,60,.35)}
+#freestyle{padding:100px 0 96px !important;background:linear-gradient(160deg,rgba(9,52,128,.93),rgba(22,101,216,.88) 60%,rgba(60,160,240,.82)) !important;color:#fff}
+#freestyle .fs-limits{color:rgba(220,235,255,.8)}
+#freestyle .fs-sample{color:rgba(220,235,255,.7);margin:14px 0 0;text-align:center}
+.fs-pair{align-items:center;margin-top:8px;flex-wrap:wrap}.fs-pair .fs-sample{width:100%;margin:6px 0 0}
+.fs-pair .fs-device{width:min(49%,300px)}
+.fs-pair .fs-side{width:min(44%,260px);margin-bottom:0}
+.fs-scene{margin:18px 0 0;aspect-ratio:16/7;position:relative;isolation:isolate}
+.fs-scene::before{content:"";position:absolute;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(119,152,201,.18) 0%,rgba(119,152,201,.06) 40%,transparent 70%)}
+.fs-figs{margin:18px 0 12px}
+.fs-note{margin:8px 0 0;font-size:12px;letter-spacing:.04em;color:rgba(220,235,255,.65)}
+.fs-replay{position:absolute;right:12px;bottom:12px;width:38px;height:38px;display:grid;place-items:center;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font:400 20px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+.fs-replay[hidden]{display:none}
+@media (max-width:400px){.fs-pair{flex-direction:column;align-items:center}.fs-pair .fs-device{width:min(72%,260px)}}
+.fs-figs{display:flex;gap:clamp(20px,4vw,40px);margin:26px 0 18px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22)}
+.fs-figs div{display:flex;flex-direction:column;gap:6px}
+.fs-figs b{font-size:clamp(30px,3.4vw,42px);font-weight:300;letter-spacing:-.01em;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.fs-figs span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="scrClip"><path d="M376.80 17.00 L386.29 17.09 L392.64 17.37 L398.15 17.84 L403.15 18.49 L407.77 19.33 L412.10 20.36 L416.17 21.57 L420.01 22.96 L423.63 24.54 L427.05 26.30 L430.28 28.24 L433.32 30.37 L436.17 32.67 L438.84 35.16 L441.33 37.83 L443.63 40.68 L445.76 43.72 L447.70 46.95 L449.46 50.37 L451.04 53.99 L452.43 57.83 L453.64 61.90 L454.67 66.23 L455.51 70.85 L456.16 75.85 L456.63 81.36 L456.91 87.71 L457.00 97.20 L457.00 892.80 L456.91 902.29 L456.63 908.64 L456.16 914.15 L455.51 919.15 L454.67 923.77 L453.64 928.10 L452.43 932.17 L451.04 936.01 L449.46 939.63 L447.70 943.05 L445.76 946.28 L443.63 949.32 L441.33 952.17 L438.84 954.84 L436.17 957.33 L433.32 959.63 L430.28 961.76 L427.05 963.70 L423.63 965.46 L420.01 967.04 L416.17 968.43 L412.10 969.64 L407.77 970.67 L403.15 971.51 L398.15 972.16 L392.64 972.63 L386.29 972.91 L376.80 973.00 L97.20 973.00 L87.71 972.91 L81.36 972.63 L75.85 972.16 L70.85 971.51 L66.23 970.67 L61.90 969.64 L57.83 968.43 L53.99 967.04 L50.37 965.46 L46.95 963.70 L43.72 961.76 L40.68 959.63 L37.83 957.33 L35.16 954.84 L32.67 952.17 L30.37 949.32 L28.24 946.28 L26.30 943.05 L24.54 939.63 L22.96 936.01 L21.57 932.17 L20.36 928.10 L19.33 923.77 L18.49 919.15 L17.84 914.15 L17.37 908.64 L17.09 902.29 L17.00 892.80 L17.00 97.20 L17.09 87.71 L17.37 81.36 L17.84 75.85 L18.49 70.85 L19.33 66.23 L20.36 61.90 L21.57 57.83 L22.96 53.99 L24.54 50.37 L26.30 46.95 L28.24 43.72 L30.37 40.68 L32.67 37.83 L35.16 35.16 L37.83 32.67 L40.68 30.37 L43.72 28.24 L46.95 26.30 L50.37 24.54 L53.99 22.96 L57.83 21.57 L61.90 20.36 L66.23 19.33 L70.85 18.49 L75.85 17.84 L81.36 17.37 L87.71 17.09 L97.20 17.00Z"/></clipPath><g id="mkP"><path d="M0 34 L24 13.6 L38 21.1 L64 0 L100 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></defs></svg>
@@ -198,6 +275,7 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 </div></header>
 
 <main id="top">
+<a class="fs-banner" href="#freestyle"><b>Nouveau</b><span>Freestyle en bêta : tes sauts, mesurés par ton iPhone.</span></a>
 <section class="hero"><div class="w">
   <div class="glass"><h1>Skie. SnowLine enregistre. Revis tes descentes en 3D.</h1><p>Replay 3D de chaque descente, ta vitesse tracée sur la montagne, alerte de chute. SnowLine note tout toute seule, pendant que ton iPhone reste dans ta poche.</p>
     <a class="btn" href="https://apps.apple.com/app/id6756065022">Télécharger sur l'App Store<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
@@ -215,6 +293,87 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
   <div><h2>Revis chaque descente sur le vrai relief</h2><p>Une caméra te suit dans la montagne avec ta vitesse en direct. Pose une maquette 3D de ta descente sur la table et fais-la tourner du bout du doigt.</p><p>Relief réel, trace du bleu au rouge selon la vitesse. Vues Poursuite, De côté et Vue haute, plus le mode Cinéma.</p></div>
   <div class="solo"><div class="dev "><svg viewBox="0 0 474 990" role="img" aria-label="Replay 3D d&#x27;une descente sur le relief réel"><g clip-path="url(#scrClip)"><image href="assets/model3d-fr.webp" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/iphone-frame.webp?v=6" x="0" y="0" width="474" height="990"/></svg></div></div>
 </div></section>
+
+<section class="sec" id="freestyle"><div class="w two">
+  <div><p class="eyebrow" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ef4135;font-weight:700">Freestyle · Bêta · Premium</p>
+  <h2>Ton saut, mesuré.</h2>
+  <p>Freestyle suit tes sauts avec les capteurs de ton iPhone : le temps en l'air, la hauteur estimée et les rotations. Chaque jour, tu retrouves tes sauts, le plus long vol et le record du jour.</p>
+  <div class="fs-stage" id="fs-stage" role="img" aria-label="Animation d'un saut : temps en l'air, hauteur, rotation" style="margin-top:22px">
+    <svg viewBox="0 0 400 230">
+      <defs>
+        <linearGradient id="fs-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ccdff"/><stop offset=".5" stop-color="#a88cff"/><stop offset="1" stop-color="#f099f2"/></linearGradient>
+        <radialGradient id="fs-glowbg" cx="50%" cy="34%" r="62%"><stop offset="0" stop-color="#a88cff" stop-opacity=".22"/><stop offset="1" stop-color="#a88cff" stop-opacity="0"/></radialGradient>
+        <filter id="fs-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect x="-20" y="-20" width="440" height="270" fill="url(#fs-glowbg)"/>
+      <line x1="16" y1="200" x2="384" y2="200" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M30 200 Q200 -40 370 200" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="3 6"/>
+      <path id="fs-trace" d="M30 200 Q200 -40 370 200" fill="none" stroke="url(#fs-grad)" stroke-width="4" stroke-linecap="round" filter="url(#fs-glow)"/>
+      <g id="fs-height" opacity="0">
+        <line x1="200" y1="200" x2="200" y2="80" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="194" y1="80" x2="206" y2="80" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+        <rect x="212" y="120" width="64" height="26" rx="13" fill="rgba(15,20,61,.78)" stroke="rgba(255,255,255,.28)" stroke-width=".8"/>
+        <text x="244" y="137.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1,2 m</text>
+      </g>
+      <circle id="fs-ring" r="31" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 999" cx="30" cy="200"/>
+      <g id="fs-skier" transform="translate(30 200)"><image href="assets/skier-fr.png" x="-24" y="-24" width="48" height="48"/></g>
+      <text id="fs-time" x="20" y="34" font-size="24" font-weight="700" fill="url(#fs-grad)" style="font-variant-numeric:tabular-nums">0,0 s</text>
+      <text x="20" y="52" font-size="12" fill="rgba(255,255,255,.66)">en l'air</text>
+      <text id="fs-spin" x="380" y="34" text-anchor="end" font-size="24" font-weight="700" fill="url(#fs-grad)" style="font-variant-numeric:tabular-nums">0°</text>
+      <text x="380" y="52" text-anchor="end" font-size="12" fill="rgba(255,255,255,.66)">rotation</text>
+    </svg>
+    <p class="fs-hint">Touche la carte pour rejouer</p>
+  </div>
+  <div class="fs-scene"><canvas id="fs-3d" role="img" aria-label="Visuel illustratif : trajectoire d'un saut de 1,2 m, 1,0 s en l'air, 540 degrés"></canvas><button class="fs-replay" id="fs-replay" type="button" hidden aria-label="Rejouer le saut" title="Rejouer le saut">&#8635;</button></div><p class="fs-note">Visuel illustratif</p>
+  <div class="fs-figs"><div><b>1,2 m</b><span>Plus gros saut</span></div><div><b>1,0 s</b><span>En l'air, ce saut</span></div><div><b>540°</b><span>Rotation max</span></div></div>
+  <p class="fs-limits">Mesures estimées : la hauteur vient du temps en l'air, la rotation est arrondie au demi-tour. Freestyle est en bêta et fait partie de Premium.</p></div>
+  <div class="fs-pair"><div class="fs-side"><video src="assets/freeride-360.mp4" poster="assets/freeride-360-poster.jpg" muted playsinline preload="metadata" aria-label="Skieur freeride qui prend un saut et tourne en l'air"></video></div><div class="fs-device" role="img" aria-label="Animation de l'app : un saut mesuré dans la carte Freestyle"><div class="fs-screen"><video id="fs-video" muted playsinline preload="auto" poster="assets/freestyle-poster.jpg?v=2" src="assets/freestyle-anim.mp4?v=2"></video></div><img class="fs-frame" src="assets/iphone-frame.webp?v=6" alt=""></div><p class="fs-sample">Données d'exemple</p></div>
+  
+</div>
+<script>
+(function(){
+  var trace=document.getElementById('fs-trace'),skier=document.getElementById('fs-skier'),ring=document.getElementById('fs-ring'),
+      height=document.getElementById('fs-height'),tEl=document.getElementById('fs-time'),sEl=document.getElementById('fs-spin'),stage=document.getElementById('fs-stage');
+  if(!trace||!skier||!stage)return;
+  var L=trace.getTotalLength(), DUR=2.4, AIR=1.0, SPIN=360, R=31, C=2*Math.PI*R, raf=null;
+  trace.style.strokeDasharray=L+' '+L; trace.style.strokeDashoffset=L;
+  function ease(u){return u*u*(3-2*u)}
+  function draw(e){
+    var p=trace.getPointAtLength(L*e), a=trace.getPointAtLength(Math.max(0,L*e-1)), b=trace.getPointAtLength(Math.min(L,L*e+1));
+    var tilt=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    var spin=SPIN*e;
+    trace.style.strokeDashoffset=(L*(1-e)).toFixed(1);
+    skier.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')');
+    ring.setAttribute('cx',p.x.toFixed(1)); ring.setAttribute('cy',p.y.toFixed(1));
+    ring.setAttribute('transform','rotate(-90 '+p.x.toFixed(1)+' '+p.y.toFixed(1)+')');
+    ring.setAttribute('stroke-dasharray',(C*spin/SPIN).toFixed(1)+' 999');
+    height.setAttribute('opacity', e>=0.5 ? 1 : 0);
+    tEl.textContent=(AIR*e).toFixed(1).replace('.',',')+' s';
+    sEl.textContent=Math.round(spin)+'°';
+  }
+  function play(){
+    if(raf)cancelAnimationFrame(raf);
+    var t0=null;
+    function step(ts){
+      if(t0===null)t0=ts;
+      var u=Math.min((ts-t0)/1000/DUR,1);
+      draw(ease(u));
+      if(u<1)raf=requestAnimationFrame(step); else raf=null;
+    }
+    raf=requestAnimationFrame(step);
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1);return;}
+  draw(0);
+  var started=false;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting && !started){ started=true; play(); io.disconnect(); } });
+    },{threshold:0.45});
+    io.observe(stage);
+  } else { draw(1); }
+  stage.addEventListener('click',play);
+})();
+</script></section
 
 <section class="sec ice"><div class="w two rev">
   <div><h2>Chaque journée a son résumé</h2>
@@ -253,6 +412,139 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
   var p2=$("#play2");if(p2)p2.addEventListener("click",function(){if($("#play"))go()});
   function go(){var b=$("#vbox"),v=document.createElement("video");v.src="assets/reel-v12-fr.mp4";v.controls=true;v.playsInline=true;v.poster="assets/poster-classique-fr.jpg";b.appendChild(v);var pl=$("#play");if(pl)pl.remove();var p=b.querySelector(".poster");if(p)p.remove();v.play().catch(function(){})}
   $("#play").addEventListener("click",go);$("#play2").addEventListener("click",function(){if($("#play"))go()});
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('fs-video'); if(!v)return;
+  var sj=document.querySelector('.fs-side video');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause(); if(sj)sj.pause(); return;}
+  var wasIn={app:false,jump:false};
+  function playApp(){ try{v.currentTime=0;}catch(e){} v.play().catch(function(){}); }
+  function playJump(){ if(!sj)return; try{sj.currentTime=0;}catch(e){} sj.play().catch(function(){}); }
+  // a true re-entry (out of view, then back in view) restarts both clips
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var key=(e.target===v)?'app':'jump';
+      if(e.isIntersecting && !wasIn[key]){
+        wasIn[key]=true;
+        if(key==='app'){ if(v.readyState>=1) playApp(); else v.addEventListener('loadedmetadata',playApp,{once:true}); }
+        else playJump();
+      } else if(!e.isIntersecting && wasIn[key]){
+        wasIn[key]=false;
+        if(key==='app') v.pause(); else if(sj) sj.pause();
+      }
+    });},{threshold:0.5});
+    io.observe(v); if(sj) io.observe(sj);
+  } else { playApp(); playJump(); }
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById('fs-3d'); if(!c||!c.getContext)return;
+  var ctx=c.getContext('2d'), W=0, H=0, dpr=Math.min(2,window.devicePixelRatio||1);
+  var K=300, CAMY=1.7, HOR=0.4, DUR=3.0, AIR=1.0, TURN=540, PEAK_UNITS=4.6, PEAK_M=1.2;
+  var C0=[92,205,255], C1=[168,140,255], C2=[240,153,242];
+  var img=new Image(); img.src='assets/skier-fr.png';
+  function size(){var r=c.getBoundingClientRect(); W=r.width; H=r.height; c.width=Math.round(W*dpr); c.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function P(x,y,z){var s=K/(z+14); return [W/2+x*s, H*HOR+(CAMY-y)*s, s];}
+  function mix(a,b,u){return [0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*u);});}
+  function col(u){return u<.5?mix(C0,C1,u*2):mix(C1,C2,(u-.5)*2);}
+  function path(t){return {x:14*t-7, y:PEAK_UNITS*4*t*(1-t), z:1.6*Math.sin(Math.PI*t)};}
+  function frame(t){
+    ctx.clearRect(0,0,W,H); ctx.shadowBlur=0;
+    var g=ctx.createLinearGradient(0,H*HOR-30,0,H*HOR+60);
+    g.addColorStop(0,'rgba(92,205,255,0)'); g.addColorStop(.5,'rgba(92,205,255,.10)'); g.addColorStop(1,'rgba(92,205,255,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,H*HOR-30,W,90);
+    ctx.lineWidth=1;
+    var gg=ctx.createLinearGradient(0,H*HOR,0,H);
+    gg.addColorStop(0,'rgba(8,30,90,0)'); gg.addColorStop(1,'rgba(8,30,90,.16)');
+    ctx.fillStyle=gg; ctx.fillRect(0,H*HOR,W,H-H*HOR);
+    for(var z=-8; z<=30; z+=2.5){
+      var a=P(-14,0,z), b=P(14,0,z);
+      ctx.strokeStyle='rgba(255,255,255,'+(0.04+0.18*Math.pow((z+8)/38,1.4)).toFixed(3)+')';
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    }
+    for(var x=-14; x<=14; x+=2){
+      var p=P(x,0,0), q=P(x,0,30);
+      ctx.strokeStyle='rgba(255,255,255,.10)';
+      ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke();
+    }
+    // trajectory so far
+    var steps=90, last=null;
+    for(var i=0;i<=steps;i++){
+      var u=i/steps; if(u>t)break;
+      var q2=path(u), pp=P(q2.x,q2.y,q2.z), cc=col(u);
+      if(last){
+        ctx.strokeStyle='rgba('+cc.join(',')+',.95)';
+        ctx.lineWidth=Math.max(2.4,pp[2]*0.24);
+        ctx.shadowColor='rgba('+cc.join(',')+',.95)'; ctx.shadowBlur=28;
+        ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(pp[0],pp[1]); ctx.stroke();
+      }
+      last=pp;
+    }
+    ctx.shadowBlur=0;
+    var rider=path(t), R=P(rider.x,rider.y,rider.z), S=R[2];
+    var G=P(rider.x,0,rider.z);
+    var hm=rider.y*PEAK_M/PEAK_UNITS;
+    // ground shadow
+    var shA=Math.max(.08,.42-rider.y*.035);
+    ctx.fillStyle='rgba(8,20,60,'+shA.toFixed(3)+')';
+    ctx.beginPath(); ctx.ellipse(G[0],G[1],Math.max(3,S*0.55),Math.max(1,S*0.14),0,0,Math.PI*2); ctx.fill();
+    // height marker: dashed line from ground to rider, with value
+    if(hm>0.02){
+      ctx.setLineDash([3,4]); ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(G[0],G[1]); ctx.lineTo(R[0],R[1]); ctx.stroke(); ctx.setLineDash([]);
+      var lx=R[0]+12, ly=(G[1]+R[1])/2;
+      ctx.font='600 12px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif';
+      ctx.fillStyle='rgba(15,20,61,.75)'; ctx.fillRect(lx-4, ly-10, 58, 20);
+      ctx.fillStyle='#ffffff'; ctx.textAlign='left';
+      ctx.fillText(hm.toFixed(1).replace('.',',')+' m', lx, ly+4);
+    }
+    // skier (app glyph), spinning around its vertical axis
+    var ang=2*Math.PI*(TURN/360)*t;
+    var size=Math.max(30,S*3.1);
+    var sx=Math.max(0.12,Math.abs(Math.cos(ang)));
+    ctx.save(); ctx.translate(R[0],R[1]); ctx.scale(sx,1);
+    ctx.shadowColor='rgba(180,235,255,.95)'; ctx.shadowBlur=18;
+    if(img.complete && img.naturalWidth) ctx.drawImage(img,-size/2,-size/2-size*0.25,size,size);
+    else { ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,size*0.2,0,Math.PI*2); ctx.fill(); }
+    ctx.restore(); ctx.shadowBlur=0;
+    // live readouts
+    var air=(t*AIR), deg=Math.round(TURN*t/180)*180;
+    ctx.font='700 15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif';
+    ctx.shadowColor='rgba(8,25,80,.6)'; ctx.shadowBlur=6;
+    ctx.fillStyle='#ffffff'; ctx.textAlign='left';
+    ctx.fillText(air.toFixed(1).replace('.',',')+' s en l’air', 14, 22);
+    ctx.textAlign='right';
+    ctx.fillText(deg+'° de rotation', W-14, 22);
+    ctx.textAlign='left';
+  }
+  var raf=0, t0=0, playing=false, played=false, visible=false, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(now){
+    if(!t0)t0=now;
+    var k=(now-t0)/1000/DUR;
+    if(k>=1){ frame(1); playing=false; played=true; raf=0; if(rb) rb.hidden=false; return; }
+    frame(k);
+    raf=requestAnimationFrame(loop);
+  }
+  function play(){ if(playing) return; playing=true; t0=0; raf=requestAnimationFrame(loop); }
+  size(); window.addEventListener('resize',function(){ size(); frame(played?1:0); });
+  var rb=document.getElementById('fs-replay');
+  function replay(){ if(played&&!playing){ played=false; if(rb) rb.hidden=true; play(); } }
+  c.addEventListener('click',replay); if(rb) rb.addEventListener('click',replay);
+  if(reduce){ frame(1); return; }
+  frame(0);
+  // each re-entry into view replays the jump from the start
+  var inView=false;
+  var go=function(){ if(playing) return; played=false; if(rb) rb.hidden=true; play(); };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting && !inView){ inView=true; go(); }
+      else if(!e.isIntersecting){ inView=false; }
+    }); },{threshold:.4}).observe(c);
+  } else go();
+  img.onload=function(){ if(played) frame(1); };
 })();
 </script>
 </body></html>

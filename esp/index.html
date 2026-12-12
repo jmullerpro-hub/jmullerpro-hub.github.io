@@ -430,7 +430,7 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
   <div class="fs-scene"><canvas id="fs-3d" role="img" aria-label="Visuel illustratif : trajectoire d'un saut de 1,2 m, 1,0 s en l'air, 540 degrés"></canvas><button class="fs-replay" id="fs-replay" type="button" hidden aria-label="Rejouer le saut" title="Rejouer le saut">&#8635;</button></div><p class="fs-note">Visuel illustratif</p>
   <div class="fs-figs"><div><b>1,2 m</b><span>Plus gros saut</span></div><div><b>1,0 s</b><span>En l'air, ce saut</span></div><div><b>540°</b><span>Rotation max</span></div></div>
   <p class="fs-limits">Mesures estimées : la hauteur vient du temps en l'air, la rotation est arrondie au demi-tour. Freestyle est en bêta et fait partie de Premium.</p></div>
-  <div class="fs-pair"><div class="fs-side"><video src="./assets/freeride-360.mp4" poster="./assets/freeride-360-poster.jpg" muted playsinline preload="metadata" aria-label="Skieur freeride qui prend un saut et tourne en l'air"></video></div><div class="fs-device" role="img" aria-label="Animation de l'app : un saut mesuré dans la carte Freestyle"><div class="fs-screen"><video id="fs-video" muted playsinline preload="auto" poster="./assets/freestyle-poster.jpg" src="./assets/freestyle-anim.mp4"></video></div><img class="fs-frame" src="../assets/iphone-frame.webp?v=6" alt=""></div><p class="fs-sample">Données d'exemple</p></div>
+  <div class="fs-pair"><div class="fs-side"><video src="./assets/freeride-360.mp4" poster="./assets/freeride-360-poster.jpg" muted playsinline preload="metadata" aria-label="Skieur freeride qui prend un saut et tourne en l'air"></video></div><div class="fs-device" role="img" aria-label="Animation de l'app : un saut mesuré dans la carte Freestyle"><div class="fs-screen"><video id="fs-video" muted playsinline preload="auto" poster="./assets/freestyle-poster.jpg?v=2" src="./assets/freestyle-anim.mp4?v=2"></video></div><img class="fs-frame" src="../assets/iphone-frame.webp?v=6" alt=""></div><p class="fs-sample">Données d'exemple</p></div>
   
 </div>
 <script>
@@ -577,7 +577,7 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
   var sj=document.querySelector('.fs-side video');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause(); if(sj)sj.pause(); return;}
   var wasIn={app:false,jump:false};
-  function playApp(){ try{v.currentTime=2.8;}catch(e){} v.play().catch(function(){}); }
+  function playApp(){ try{v.currentTime=0;}catch(e){} v.play().catch(function(){}); }
   function playJump(){ if(!sj)return; try{sj.currentTime=0;}catch(e){} sj.play().catch(function(){}); }
   // a true re-entry (out of view, then back in view) restarts both clips
   if('IntersectionObserver' in window){
