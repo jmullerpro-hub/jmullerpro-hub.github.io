@@ -30,6 +30,7 @@ h1 em{color:#f3d4a9;white-space:nowrap}
 h1{position:relative;isolation:isolate}
 .meteor{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
 @media (prefers-reduced-motion:reduce){.meteor{display:none}}
+#collective{padding:24px 18px;border:1px solid #e8d0b03b;border-radius:20px;margin:0 auto 22px;max-width:680px;background:#ffffff06}#collective h2{font-size:27px}#collectiveTotal{font-size:25px;color:#f3d4a9;margin:14px 0}#collectiveRows p{display:flex;justify-content:space-between;gap:12px;margin:12px 0;font-size:14px}#collectiveRows span{text-align:left}#collective .hint{color:#c4b8cc;font-size:12px;margin:18px 0 0}#refresh{color:#e6c6a3;font-size:13px}#saveError{color:#9e2d27;margin:12px 0}.cta:disabled{opacity:.6;cursor:wait}
 </style></head>
 <body><canvas aria-hidden="true"></canvas><main>
 <header>Réveillon du Nouvel An 2027<button id="music" aria-pressed="false"><span id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="state">Musique</span></button></header>
@@ -62,12 +63,13 @@ h1{position:relative;isolation:isolate}
 </div>
 <div id="guests"></div>
 <button type="button" id="add">＋ J’ai aussi payé pour quelqu’un</button>
-<button class="cta">Préparer ma confirmation →</button>
-<p class="hint">Tu pourras l’envoyer à Jérémy ou Alex sur WhatsApp.</p>
+<button class="cta" id="save">Enregistrer ma participation →</button><p id="saveError" role="alert" hidden></p>
+<p class="hint">Le total et le nombre de participations sont publics. Tes coordonnées restent réservées à Alex et Jérémy.</p>
 </form>
-<div id="result" hidden><h2 tabindex="-1"></h2><p></p><a class="cta" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp</a><p class="hint" style="font-size:12px">Choisis la conversation privée avec Jérémy ou Alex, puis envoie le message. Il contient les numéros de téléphone.</p><button id="edit">Modifier</button></div>
+<div id="result" hidden><h2 tabindex="-1"></h2><p></p><a class="cta" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp</a><p class="hint" style="font-size:12px">Choisis la conversation privée avec Jérémy ou Alex, puis envoie le message. Il contient les numéros de téléphone.</p></div>
 </aside></article>
-<footer>Aucun enregistrement automatique. Le suivi collectif n’est pas encore connecté.
+<section id="collective" aria-label="Les participations"><h2>On prépare la fête ensemble</h2><p id="collectiveTotal" aria-live="polite">Chargement des participations…</p><div id="collectiveRows"></div><p class="hint">Paiements déclarés par les participants, à confirmer par les organisateurs.</p><button id="refresh" type="button">Actualiser</button></section>
+<footer>
 <div id="credit"><a href="https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg">Debussy · Première Arabesque, Patrizia Prati au piano</a> · Extrait avec fondus · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div></footer>
 </main>
 <script>
@@ -95,20 +97,43 @@ function paymentInfo(){
 form.onchange=e=>{if(e.target.name==='mode')paymentInfo()}
 paymentInfo()
 form.oninput=e=>e.target.setCustomValidity('')
-form.onsubmit=e=>{
+const API='https://reveillon-2027-suivi.snowline-app.workers.dev'
+async function loadCollective(){
+ try{
+ const r=await fetch(API+'/public',{cache:'no-store'});if(!r.ok)throw Error()
+ const d=await r.json()
+ $('#collectiveTotal').textContent=d.total+' € déclarés · '+d.count+' participant'+(d.count>1?'s':'')
+ $('#collectiveRows').replaceChildren()
+
+ }catch{$('#collectiveTotal').textContent='Le suivi est indisponible un instant. Réessaie avec Actualiser.'}
+}
+$('#refresh').onclick=loadCollective
+loadCollective();setInterval(()=>{if(!document.hidden)loadCollective()},30000)
+let submissionId=crypto.randomUUID()
+let saving=false
+form.onsubmit=async e=>{
  e.preventDefault()
  for(const t of form.querySelectorAll('[type=tel]')){
  if(!/^\+?[0-9]{8,15}$/.test(t.value.replace(/[\s().-]/g,''))){t.setCustomValidity('Vérifie le numéro de téléphone.');t.reportValidity();return}
  }
  const data=new FormData(form),names=data.getAll('first').map(n=>n.trim()),phones=data.getAll('tel')
+ if(saving)return
+ saving=true
+ const save=$('#save');save.disabled=true;save.textContent='Enregistrement…';$('#saveError').hidden=true
+ try{
+ const r=await fetch(API+'/payments',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':submissionId},body:JSON.stringify({method:data.get('mode'),people:names.map((name,i)=>({name,phone:phones[i].replace(/[\s().-]/g,'').replace(/^0033/,'+33').replace(/^0(?=[1-9][0-9]{8}$)/,'+33')}))})})
+ const d=await r.json()
+ if(!r.ok)throw Error(d.error||'Enregistrement impossible. Réessaie.')
+ }catch(error){$('#saveError').textContent=error.message==='Failed to fetch'?'Connexion interrompue. Réessaie, ta participation ne sera pas comptée deux fois.':error.message;$('#saveError').hidden=false;save.disabled=false;save.textContent='Enregistrer ma participation →';saving=false;return}
  const message='Bonjour ! J’ai réglé '+total.value+' par '+data.get('mode')+' pour le réveillon du Nouvel An 2027.\n\n'+names.map((n,i)=>n+' · '+phones[i]).join('\n')
  result.querySelector('h2').textContent='Merci, '+names[0]+' !'
- result.querySelector('p').textContent=message
+ result.querySelector('p').textContent='Ta participation est bien enregistrée.\n\n'+message
  result.querySelector('a').href='https://wa.me/?text='+encodeURIComponent(message)
  form.hidden=true;result.hidden=false;result.querySelector('h2').focus()
+ loadCollective()
  burst=performance.now()
 }
-$('#edit').onclick=()=>{result.hidden=true;form.hidden=false;$('#add').focus()}
+
 let burst=-3000
 const levels='00000100002211023111224222132322522325543257742597325964258552585524854247641385317554185532a464294663956437546764649946577456a7566b8765968556977557763597655898547b844696434a5337754275562935638344283454643476455963568645477464874538734476344563355633475436955477699457bb448ca458a64588674976459878489645876897767b77648789868ac968b9378a7668a66599765b8685b86879765b8877988b678bd869db478b8768a7d7898c76a8a779798987a7989978c9878a9869698588884899959a9b9986b9877a5966a6746c8745a7745a7656b9778bc6ba896c9867b997798879986799756a8834a7944978759bb859ee859ec647d9836a87369773697546b8645ab545aa545895356644876439865397643776436656346553554435554354452544435444343443434534336452354523534237572288623766238352294655a4697835a773579856ba757ba667dd788ec698da78bba77c9a76d9b78bac87cbc87d8a66d7a86d9b76cba65bab85b9b85c6bb5f6aa4d5bc695bc7c5b97c6c96e7aa6c59b7a6a8696995a7896b6787c6878c5a8b98baeaaa9b9ba7aaaa799aa7a9aa8aa9a7da7cce99c9aaaae8abafa7b9da9a8b9797c7887b7968ab85abe94aac8397a73779626886358773565635775358742585525867358665574554635546545465665665768658677676469664696667b7867a8847a8777b6787a6698a7796977a5a77b585895c3774b3694637c76467674796746867458584665957758567695675a56978569a7676a776777766787669776aa8796a899a8898f778897878a89589b86bbc96cac95a9ab6a8aa79cba69a896a8b96c8eb5cada5ccf9adefabdbc9ca9a8ca9baca9bab88adbb99a9b79a7a99a6b88b7b8897bc7e6b77b69569598877a7e78a7b7a9da798b76989799a97c9da7f9b98b88a7a7aa98799a868ac9588b74a7974a8ac6b7aa6bb9a69e9a6a98a69c8a7ca888aca78b9f9ac9bbcd96acb98bbc99ebc69cab99c9a9bbab9eaab89cbd77dbd88ebc59cca78bab89eada6e8ca6d7b8596bc6959b7a59c786987ace69dffafbfdfcafcfbbebf98cac88b9a6aaac7a9ae8b7aa9c5aa996ab8bad97beeb7cec889b987c9d66d8e85e8c77c7989b797d9db6b8ea678ba979a988a9776977789788c7886a6bb46afe759ec469da569dd859ff549fe849fa557ea856ca55899446774496974a4a649784379843587796985b5a9686986769663596448865587535686545a8435a8445875679767787888768676766656668474694765966547884369734686686855957447464445644346344464345633466333653324444234433344234433245342364213543134331333654855939548465373543625454643445344264432644436644267773697525963258432486523964238631485326653165431845318455384553744776464895758876797874c68759898366966789777897478bb468cb446b8546a6344b7536974286652a4732a46429444274557646786454964547645889a797a97a79787b7778968766587657866687676875567776a68779897a78b9779c98a7998a88848988878aa67bdb57caa56a8f7b88f9a78f7879c579ab57998777786b578496878668766886568864677656766698767787866a6a4486965a99569cdabadc6b9ea789ea659e977ada4c8c97b9d9679b94789866c79a6d6965d5955a58579576894769a675a8775a9576ba576a95689856d8647a895888a5c98a69b8c6898bab86ade75adb87ac886ab9977a9987a7b8c98c7c7aa6c68b5a5695856a7847a7957977679696786a6997a69a8867e9858a88589795aa6858b8999976cd988cba68c9b69a8867a9677b9a77a987889777aa776a977798a7aa7d8b77d7866b6765b7656a7756a8858a88589996888b697895788646b8745b974697b9996799a8a88a8c8b98b8b98a7998bab89cdc78ada798a9a8b9a8b77a97a6b85b6b96a6a96a5898a78899688997879a6a79a69a9968b9a679aa9bb69aab7b9cb6c8ab7dcdc8cefc7cfc98aeba9add989caa8ccdcbebdbae8bb5c6ab696aa6968b8b8ca9bbca8aabb7c9988e8a98c7a98c7aa8b7aa8b6b9896b6696ba59599a949a89599695a94959b9b8bc8a8b98a8a8b96989b698ba6a79a696ba584a957597679b78cdf69c9e5ac9a6aa695887a578795677766975657768599685987a6987b69678695975a6a85a5a95968857568486584686756869577695667846677465864699737497475785787656666557896787b57779664775656656676566a56657576544754546556464459574465843647337373363654635536344363433634576555956656575244757466685a877488763576637657585774657755566585666756998589b85a6e97b9e99b6b9ab7caaa5caa98baab8eb9c8fbbcbfabd7ecbd9ccbcacbacefaacdeabceacbbfbbbbfafbcf99dcf9bccfadaafbeabfceafefc9eefd8ddbd7abadbcecaba9baaacad9c87f9e97f8ea8e8db7c7ca5b7db5d8ec6e7da8d8c9af8d9bc7cadf9ffff8ffff7f7cf7e89b5b8a7597ab5c79c6c68d7a86b6966a596674976748c6badc7cffa7bffb7cfbb7cd978a99a9889c89aafa8aba988ac8c7da8b8da9c8cb9a8baab8a8da9bdf9abaacbba7bbe89bcb99cac88dac96daa96c9ca6e9ca6ba9a6a9a959897597872667425575295a4286b31857319564184543b4a43b4a32c5942a4662736326564578a67799456974468532575334635346423354433435245332342224423432254323642334332233313333223333233322342223432222323223322222232222123221121211212102111010100000', bars=[...document.querySelectorAll('i')]
 music.onclick=async()=>{
