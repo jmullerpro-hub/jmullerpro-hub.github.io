@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10101b">
+<title>Réveillon du Nouvel An 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffbf3;background:radial-gradient(ellipse at 18% 24%,#322943,transparent 58%),linear-gradient(125deg,#151622,#090914);min-height:100vh;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}canvas{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}main{position:relative;max-width:1070px;margin:auto;padding:3vh 4vw}header,.row,summary{display:flex;align-items:center;justify-content:space-between}header{border-bottom:1px solid #ffe6bc35;padding-bottom:14px}small,header{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#ebd1ac}button,input,.cta{font:inherit;color:inherit;border:0;border-radius:12px;background:none}button,.cta,summary{cursor:pointer;min-height:44px}#music{display:flex;align-items:center;gap:9px;font-size:13px;padding:0 10px}#bars{height:20px;display:flex;align-items:center;gap:3px}i{width:2px;height:7px;background:currentColor;border-radius:3px}i:nth-child(even){height:14px}
+article{display:grid;grid-template-columns:1fr minmax(390px,440px);gap:6%;align-items:center;min-height:76vh;padding:32px 0}
+section{text-align:center}h1,h2,output{font:normal 1em Georgia,serif;letter-spacing:-.05em;margin:0}h1{font-size:clamp(54px,6.2vw,80px);line-height:1.04;animation:enter 1s both}em{color:#f3d4a9}section p{color:#e2dce7;margin:28px auto;font-size:16px}section small{display:block;margin:23px 0}.date{display:flex;align-items:center;justify-content:center;gap:16px}.date:after,.date:before{content:"";height:1px;width:50px;background:linear-gradient(90deg,transparent,#dfb680)}.date:after{transform:rotate(180deg)}
+aside{background:linear-gradient(140deg,#fffdf7,#f3eae1);color:#251f2c;padding:32px;border-radius:24px;box-shadow:0 30px 85px #0005;animation:enter .65s both}h2,output{font-size:34px}output{color:#875536}aside p,footer{font-size:13px}aside p{color:#655c61;margin:4px 0 20px}label,legend{font-size:13px;font-weight:600;display:block}input{display:block;margin:6px 0 14px;padding:12px;border:1px solid #ded5cf;width:100%;background:#ffffffa8;font-size:16px;font-weight:400}input:focus{outline:2px solid #ab865b}fieldset{padding:0;border:0;margin:0}legend{padding:0 0 6px}.pay{display:flex;gap:10px}.pay label{flex:1;position:relative}.pay input{position:absolute;opacity:0;margin:0;height:100%;cursor:pointer}.pay span{display:block;text-align:center;padding:13px 0;border:1px solid #d5c9c1;border-radius:12px;transition:.25s}.pay input:checked+span{background:#e8d8c6;border-color:#956a47}.pay input:checked+span:before{content:"✓  "}.pay input:focus-visible+span{outline:2px solid}
+#add,.remove{color:#774829;font-size:14px;padding:0;margin:5px 0}.guest{border-top:1px solid #dacdc1;margin-top:12px;animation:enter .35s both}.cta{display:block;text-decoration:none;text-align:center;background:#262131;color:white;width:100%;padding:16px;font-weight:500;transition:.2s}.cta:active{transform:scale(.97)}.hint{text-align:center;font-size:12px;margin:12px 0 0}footer{color:#bfb6c9;text-align:center}a{color:inherit}#result{overflow-wrap:anywhere}#result p{white-space:pre-line;font-size:16px}#edit{width:100%;margin-top:8px}#credit{font-size:11px;margin:15px auto} [hidden]{display:none!important}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:800px){main{padding:10px 16px 25px;max-width:510px}header{font-size:10px;letter-spacing:.11em;padding-bottom:4px}article{display:block;padding:18px 0;min-height:0}h1{font-size:clamp(40px,11vw,50px)}section small{margin:0 0 8px;font-size:10px}section p{font-size:13px;margin:11px 0 16px}aside{padding:20px;border-radius:19px}aside p{margin-bottom:13px}h2,output{font-size:29px}input{padding:10px;margin-bottom:11px}#music{padding:0 3px}.cta{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#paymentHelp{margin:10px 0 0;padding:12px 14px;border:1px solid #dfcfbb;border-radius:12px;background:#fff9f1;font-size:13px;color:#584b44}
+#paymentHelp p{margin:0}
+h1 em{color:#f3d4a9;white-space:nowrap}
+h1{position:relative;isolation:isolate}
+.meteor{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+@media (prefers-reduced-motion:reduce){.meteor{display:none}}
+</style></head>
+<body><canvas aria-hidden="true"></canvas><main>
+<header>Réveillon du Nouvel An 2027<button id="music" aria-pressed="false"><span id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="state">Musique</span></button></header>
+<audio id="track" loop preload="none" src="arabesque.m4a"></audio>
+<article><section><small class="date">31 décembre · Karaoké</small>
+<h1><svg class="meteor" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="tail"><stop stop-color="#f8bd73" stop-opacity="0"/><stop offset=".7" stop-color="#ffc77b" stop-opacity=".55"/><stop offset="1" stop-color="#fff8d8"/></linearGradient>
+ <radialGradient id="core"><stop stop-color="#fffce5"/><stop offset=".22" stop-color="#ffdc8a" stop-opacity=".68"/><stop offset="1" stop-color="#ffbd62" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="comet" opacity="0">
+ <path fill="url(#tail)" opacity=".34" d="M-170 0 Q-50 -1 -2 -3 L0 3 Q-45 1 -170 0"/>
+ <path fill="url(#tail)" d="M-185 0 L0 -1.05 L0 1.05Z"/>
+ <circle r="13" fill="url(#core)"/>
+ <path fill="#fffbed" d="M-10 0Q-1 1 0 7Q1 1 9 0Q1 -1 0 -7Q-1 -1 -10 0"/>
+ <circle r="1.8" fill="white"/>
+</g></svg>Un réveillon<br><em>inoubliable.</em></h1>
+<p>Dis-nous que tu as réglé ta participation.</p></section>
+<aside>
+<form id="paf">
+<div class="row"><h2>Je participe</h2><output aria-live="polite">30 €</output></div>
+<p id="rate">30 € par personne</p>
+<label>Ton prénom<input name="first" autocomplete="given-name" required maxlength="45" pattern=".*\S.*"></label>
+<label>Ton téléphone<input type="tel" name="tel" autocomplete="tel" required maxlength="23"></label>
+<fieldset><legend>Mode de paiement</legend><div class="pay">
+<label><input required name="mode" type="radio" value="Wero"><span>Wero</span></label>
+<label><input name="mode" type="radio" value="virement bancaire"><span>Virement</span></label></div></fieldset>
+<div id="paymentHelp" hidden>
+<p id="requestText"></p>
+</div>
+<div id="guests"></div>
+<button type="button" id="add">＋ J’ai aussi payé pour quelqu’un</button>
+<button class="cta">Préparer ma confirmation →</button>
+<p class="hint">Tu pourras l’envoyer à Jérémy ou Alex sur WhatsApp.</p>
+</form>
+<div id="result" hidden><h2 tabindex="-1"></h2><p></p><a class="cta" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp</a><p class="hint" style="font-size:12px">Choisis la conversation privée avec Jérémy ou Alex, puis envoie le message. Il contient les numéros de téléphone.</p><button id="edit">Modifier</button></div>
+</aside></article>
+<footer>Aucun enregistrement automatique. Le suivi collectif n’est pas encore connecté.
+<div id="credit"><a href="https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg">Debussy · Première Arabesque, Patrizia Prati au piano</a> · Extrait avec fondus · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), form=$('form'), guests=$('#guests'), result=$('#result'), total=$('output'), audio=$('audio'), music=$('#music')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function update(){
+ const n=1+guests.childElementCount
+ total.value=n*30+' €'
+ $('#rate').textContent=n===1?'30 € par personne':n+' personnes × 30 €'
+ if(!reduced.matches)total.animate([{transform:'translateY(5px)',opacity:.4},{transform:'none',opacity:1}],300)
+}
+$('#add').onclick=()=>{
+ const g=document.createElement('div')
+ g.className='guest'
+ g.innerHTML='<div class="row">Invité<button type="button" class="remove">Retirer</button></div><label>Son prénom<input required name="first" autocomplete="off" maxlength="45" pattern=".*\\S.*"></label><label>Son téléphone<input type="tel" name="tel" required autocomplete="off" maxlength="23"></label>'
+ guests.append(g)
+ g.querySelector('button').onclick=()=>{g.remove();update()}
+ update();g.querySelector('input').focus()
+}
+function paymentInfo(){
+ const mode=form.elements.mode.value
+ $('#paymentHelp').hidden=!mode
+ $('#requestText').textContent=mode==='Wero'?'Le numéro Wero est dans le message WhatsApp qui accompagne ce lien.':'Le RIB est dans le message WhatsApp qui accompagne ce lien.'
+}
+form.onchange=e=>{if(e.target.name==='mode')paymentInfo()}
+paymentInfo()
+form.oninput=e=>e.target.setCustomValidity('')
+form.onsubmit=e=>{
+ e.preventDefault()
+ for(const t of form.querySelectorAll('[type=tel]')){
+ if(!/^\+?[0-9]{8,15}$/.test(t.value.replace(/[\s().-]/g,''))){t.setCustomValidity('Vérifie le numéro de téléphone.');t.reportValidity();return}
+ }
+ const data=new FormData(form),names=data.getAll('first').map(n=>n.trim()),phones=data.getAll('tel')
+ const message='Bonjour ! J’ai réglé '+total.value+' par '+data.get('mode')+' pour le réveillon du Nouvel An 2027.\n\n'+names.map((n,i)=>n+' · '+phones[i]).join('\n')
+ result.querySelector('h2').textContent='Merci, '+names[0]+' !'
+ result.querySelector('p').textContent=message
+ result.querySelector('a').href='https://wa.me/?text='+encodeURIComponent(message)
+ form.hidden=true;result.hidden=false;result.querySelector('h2').focus()
+ burst=performance.now()
+}
+$('#edit').onclick=()=>{result.hidden=true;form.hidden=false;$('#add').focus()}
+let burst=-3000
+const levels='00000100002211023111224222132322522325543257742597325964258552585524854247641385317554185532a464294663956437546764649946577456a7566b8765968556977557763597655898547b844696434a5337754275562935638344283454643476455963568645477464874538734476344563355633475436955477699457bb448ca458a64588674976459878489645876897767b77648789868ac968b9378a7668a66599765b8685b86879765b8877988b678bd869db478b8768a7d7898c76a8a779798987a7989978c9878a9869698588884899959a9b9986b9877a5966a6746c8745a7745a7656b9778bc6ba896c9867b997798879986799756a8834a7944978759bb859ee859ec647d9836a87369773697546b8645ab545aa545895356644876439865397643776436656346553554435554354452544435444343443434534336452354523534237572288623766238352294655a4697835a773579856ba757ba667dd788ec698da78bba77c9a76d9b78bac87cbc87d8a66d7a86d9b76cba65bab85b9b85c6bb5f6aa4d5bc695bc7c5b97c6c96e7aa6c59b7a6a8696995a7896b6787c6878c5a8b98baeaaa9b9ba7aaaa799aa7a9aa8aa9a7da7cce99c9aaaae8abafa7b9da9a8b9797c7887b7968ab85abe94aac8397a73779626886358773565635775358742585525867358665574554635546545465665665768658677676469664696667b7867a8847a8777b6787a6698a7796977a5a77b585895c3774b3694637c76467674796746867458584665957758567695675a56978569a7676a776777766787669776aa8796a899a8898f778897878a89589b86bbc96cac95a9ab6a8aa79cba69a896a8b96c8eb5cada5ccf9adefabdbc9ca9a8ca9baca9bab88adbb99a9b79a7a99a6b88b7b8897bc7e6b77b69569598877a7e78a7b7a9da798b76989799a97c9da7f9b98b88a7a7aa98799a868ac9588b74a7974a8ac6b7aa6bb9a69e9a6a98a69c8a7ca888aca78b9f9ac9bbcd96acb98bbc99ebc69cab99c9a9bbab9eaab89cbd77dbd88ebc59cca78bab89eada6e8ca6d7b8596bc6959b7a59c786987ace69dffafbfdfcafcfbbebf98cac88b9a6aaac7a9ae8b7aa9c5aa996ab8bad97beeb7cec889b987c9d66d8e85e8c77c7989b797d9db6b8ea678ba979a988a9776977789788c7886a6bb46afe759ec469da569dd859ff549fe849fa557ea856ca55899446774496974a4a649784379843587796985b5a9686986769663596448865587535686545a8435a8445875679767787888768676766656668474694765966547884369734686686855957447464445644346344464345633466333653324444234433344234433245342364213543134331333654855939548465373543625454643445344264432644436644267773697525963258432486523964238631485326653165431845318455384553744776464895758876797874c68759898366966789777897478bb468cb446b8546a6344b7536974286652a4732a46429444274557646786454964547645889a797a97a79787b7778968766587657866687676875567776a68779897a78b9779c98a7998a88848988878aa67bdb57caa56a8f7b88f9a78f7879c579ab57998777786b578496878668766886568864677656766698767787866a6a4486965a99569cdabadc6b9ea789ea659e977ada4c8c97b9d9679b94789866c79a6d6965d5955a58579576894769a675a8775a9576ba576a95689856d8647a895888a5c98a69b8c6898bab86ade75adb87ac886ab9977a9987a7b8c98c7c7aa6c68b5a5695856a7847a7957977679696786a6997a69a8867e9858a88589795aa6858b8999976cd988cba68c9b69a8867a9677b9a77a987889777aa776a977798a7aa7d8b77d7866b6765b7656a7756a8858a88589996888b697895788646b8745b974697b9996799a8a88a8c8b98b8b98a7998bab89cdc78ada798a9a8b9a8b77a97a6b85b6b96a6a96a5898a78899688997879a6a79a69a9968b9a679aa9bb69aab7b9cb6c8ab7dcdc8cefc7cfc98aeba9add989caa8ccdcbebdbae8bb5c6ab696aa6968b8b8ca9bbca8aabb7c9988e8a98c7a98c7aa8b7aa8b6b9896b6696ba59599a949a89599695a94959b9b8bc8a8b98a8a8b96989b698ba6a79a696ba584a957597679b78cdf69c9e5ac9a6aa695887a578795677766975657768599685987a6987b69678695975a6a85a5a95968857568486584686756869577695667846677465864699737497475785787656666557896787b57779664775656656676566a56657576544754546556464459574465843647337373363654635536344363433634576555956656575244757466685a877488763576637657585774657755566585666756998589b85a6e97b9e99b6b9ab7caaa5caa98baab8eb9c8fbbcbfabd7ecbd9ccbcacbacefaacdeabceacbbfbbbbfafbcf99dcf9bccfadaafbeabfceafefc9eefd8ddbd7abadbcecaba9baaacad9c87f9e97f8ea8e8db7c7ca5b7db5d8ec6e7da8d8c9af8d9bc7cadf9ffff8ffff7f7cf7e89b5b8a7597ab5c79c6c68d7a86b6966a596674976748c6badc7cffa7bffb7cfbb7cd978a99a9889c89aafa8aba988ac8c7da8b8da9c8cb9a8baab8a8da9bdf9abaacbba7bbe89bcb99cac88dac96daa96c9ca6e9ca6ba9a6a9a959897597872667425575295a4286b31857319564184543b4a43b4a32c5942a4662736326564578a67799456974468532575334635346423354433435245332342224423432254323642334332233313333223333233322342223432222323223322222232222123221121211212102111010100000', bars=[...document.querySelectorAll('i')]
+music.onclick=async()=>{
+ if(!audio.paused){audio.pause();return}
+ try{
+ await audio.play()
+ }catch{$('#state').textContent='Réessayer'}
+}
+audio.onplaying=audio.onpause=()=>{
+ music.setAttribute('aria-pressed',String(!audio.paused))
+ $('#state').textContent=audio.paused?'Musique':'Pause'
+}
+const canvas=$('canvas'),c=canvas.getContext('2d')
+let w,h,last=-100
+const lights=Array.from({length:155},()=>[Math.random(),Math.random(),Math.random(),Math.random()*6.28])
+function resize(){
+ const d=Math.min(devicePixelRatio,2)
+ w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;c.scale(d,d)
+}
+resize();window.addEventListener('resize',resize)
+const comet=$('#comet'),title=$('h1')
+let flying=false
+function shootingStar(t){
+ const phase=((t+540)%8200)/2150
+ if(reduced.matches||phase>=1){
+  if(flying)comet.setAttribute('opacity',0)
+  flying=false
+  return
+ }
+ flying=true
+ const width=title.clientWidth,height=title.clientHeight
+ const x=width*(1.21*phase-.07),y=height*(.84-.68*phase)
+ const angle=Math.atan2(-.68*height,1.21*width)*180/Math.PI
+ const scale=Math.min(1.15,width/400)
+ comet.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+') scale('+scale+')')
+ const fade=Math.min(1,phase*5,(1-phase)*5)
+ comet.setAttribute('opacity',fade*fade*(3-2*fade))
+}
+function draw(t){
+ requestAnimationFrame(draw)
+ if(t-last<33)return
+ last=t
+ if(reduced.matches)t=0
+ shootingStar(t)
+ let pulse=0
+ if(!audio.paused&&t){
+ const frame=Math.floor(audio.currentTime*10)*5
+ bars.forEach((b,i)=>{let v=(parseInt(levels[frame+i],16)||0)/15;pulse+=v/5;b.style.height=4+18*v+'px'})
+ }else bars.forEach(b=>b.style.height='')
+ c.clearRect(0,0,w,h)
+ const age=(t-burst)/1600
+ lights.forEach(([a,b,r,p],i)=>{
+ const show=age>=0&&age<1&&i<72&&!reduced.matches
+ const x=show?w*(.5+Math.cos(p)*age*r*.65):w*a
+ const y=show?h*(.36+Math.sin(p)*age*r*.45+.25*age*age):h*b
+ const shimmer=Math.sin(t*(.0012+.0011*a)+p)
+ const peak=Math.max(0,shimmer)**6
+ const radius=show?2:.85+r**3*1.45+.4*peak
+ c.globalAlpha=show?1-age:Math.min(1,.56+.22*shimmer+pulse*.10+.32*peak)
+ c.fillStyle=i%4?'#ffe0ab':'#fff'
+ c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fill()
+ })
+}
+requestAnimationFrame(draw)
+</script></body></html>
