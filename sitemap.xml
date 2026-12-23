@@ -16,14 +16,26 @@
   </url>
   <url>
     <loc>https://jmullerpro-hub.github.io/cgu.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://jmullerpro-hub.github.io/cgu.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://jmullerpro-hub.github.io/terms.html"/>
   </url>
   <url>
     <loc>https://jmullerpro-hub.github.io/terms.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://jmullerpro-hub.github.io/cgu.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://jmullerpro-hub.github.io/terms.html"/>
+  </url>
+  <url>
+    <loc>https://jmullerpro-hub.github.io/confidentialite.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jmullerpro-hub.github.io/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmullerpro-hub.github.io/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://jmullerpro-hub.github.io/privacy.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jmullerpro-hub.github.io/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmullerpro-hub.github.io/privacy.html"/>
   </url>
 </urlset>
