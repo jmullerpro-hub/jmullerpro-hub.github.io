@@ -264,6 +264,31 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 .fs-figs span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 </style>
 <style>/* en-tête étroit : logo, EN et Télécharger tiennent sur 360 px */@media (max-width:480px){.bar .w{gap:8px;padding:0 12px}.bar .brand{gap:6px;min-width:0}.bar .lockup svg{display:none}.pill{padding:0 13px;font-size:12px;letter-spacing:.03em;min-height:40px}.bar .pill.o{margin-left:auto}}</style>
+<style id="mobile-illustration-sizing">
+@media (max-width: 600px) {
+  .sec .two, .sec .two > *, .rings .pair > * { min-width: 0; }
+  .sec .pair, .rings .pair { width: min(100%, 290px); margin-inline: auto; gap: 12px; }
+  .sec .pair .dev { width: calc((100% - 12px)/2); max-width: 139px; flex: 0 1 auto; }
+  .rings .pair .p1, .rings .pair .p2 { flex: 0 1 calc((100% - 12px)/2); max-width: 139px; }
+  .rings .pair .dev { width: 100%; }
+  .sec .solo .dev { width: min(68%, 220px); margin-inline: auto; }
+  .big .ph .dev { width: min(66%, 240px); }
+  .sec .pair .dev svg, .rings .pair .dev svg, .sec .solo .dev svg {
+    filter: drop-shadow(0 10px 14px rgba(8,30,60,.28));
+  }
+}
+</style>
+<style id="daily-graphic-composition">
+.daily-showcase .pair{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:0;box-sizing:border-box;width:min(100%,440px);padding:40px 30px 65px;margin:12px auto;border-radius:28px;background:radial-gradient(ellipse at 20% 12%,#eefaff 0%,transparent 55%),linear-gradient(145deg,#c1d9ee,#87b6d9 55%,#dcebf7);overflow:hidden}
+.daily-showcase .pair::before{content:"";position:absolute;z-index:-1;inset:-28%;background:repeating-radial-gradient(ellipse at 27% 44%,transparent 0 17px,rgba(35,91,137,.16) 18px 19px,transparent 20px 29px);transform:rotate(-18deg);pointer-events:none}
+.daily-showcase .pair::after{content:attr(data-caption);position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#234e70;font:700 10px/1.3 -apple-system,system-ui,sans-serif;letter-spacing:.16em}
+.daily-showcase .pair>.dev,.daily-showcase .pair>.p1,.daily-showcase .pair>.p2{position:relative;flex:0 0 45%;width:45%;max-width:none;min-width:0;margin:0;transform-origin:center}
+.daily-showcase .pair>.dev:first-child,.daily-showcase .pair>.p1{z-index:2;transform:translate(5%,3%) rotate(-7deg)}
+.daily-showcase .pair>.dev:nth-child(2),.daily-showcase .pair>.p2{z-index:1;transform:translate(-5%,-8%) rotate(7deg)}
+.daily-showcase .pair .dev svg{filter:drop-shadow(0 13px 15px rgba(16,44,74,.32))}
+@media(max-width:600px){.daily-showcase .pair{width:min(100%,320px);padding:30px 21px 48px;border-radius:22px;margin:18px auto 4px;gap:0}.daily-showcase .pair>.dev,.daily-showcase .pair>.p1,.daily-showcase .pair>.p2{flex-basis:46%;width:46%;max-width:none}.daily-showcase .pair .dev{width:100%}.daily-showcase .pair>.dev{width:46%}.daily-showcase .pair::after{bottom:11px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.daily-showcase .pair>*{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="scrClip"><path d="M376.80 17.00 L386.29 17.09 L392.64 17.37 L398.15 17.84 L403.15 18.49 L407.77 19.33 L412.10 20.36 L416.17 21.57 L420.01 22.96 L423.63 24.54 L427.05 26.30 L430.28 28.24 L433.32 30.37 L436.17 32.67 L438.84 35.16 L441.33 37.83 L443.63 40.68 L445.76 43.72 L447.70 46.95 L449.46 50.37 L451.04 53.99 L452.43 57.83 L453.64 61.90 L454.67 66.23 L455.51 70.85 L456.16 75.85 L456.63 81.36 L456.91 87.71 L457.00 97.20 L457.00 892.80 L456.91 902.29 L456.63 908.64 L456.16 914.15 L455.51 919.15 L454.67 923.77 L453.64 928.10 L452.43 932.17 L451.04 936.01 L449.46 939.63 L447.70 943.05 L445.76 946.28 L443.63 949.32 L441.33 952.17 L438.84 954.84 L436.17 957.33 L433.32 959.63 L430.28 961.76 L427.05 963.70 L423.63 965.46 L420.01 967.04 L416.17 968.43 L412.10 969.64 L407.77 970.67 L403.15 971.51 L398.15 972.16 L392.64 972.63 L386.29 972.91 L376.80 973.00 L97.20 973.00 L87.71 972.91 L81.36 972.63 L75.85 972.16 L70.85 971.51 L66.23 970.67 L61.90 969.64 L57.83 968.43 L53.99 967.04 L50.37 965.46 L46.95 963.70 L43.72 961.76 L40.68 959.63 L37.83 957.33 L35.16 954.84 L32.67 952.17 L30.37 949.32 L28.24 946.28 L26.30 943.05 L24.54 939.63 L22.96 936.01 L21.57 932.17 L20.36 928.10 L19.33 923.77 L18.49 919.15 L17.84 914.15 L17.37 908.64 L17.09 902.29 L17.00 892.80 L17.00 97.20 L17.09 87.71 L17.37 81.36 L17.84 75.85 L18.49 70.85 L19.33 66.23 L20.36 61.90 L21.57 57.83 L22.96 53.99 L24.54 50.37 L26.30 46.95 L28.24 43.72 L30.37 40.68 L32.67 37.83 L35.16 35.16 L37.83 32.67 L40.68 30.37 L43.72 28.24 L46.95 26.30 L50.37 24.54 L53.99 22.96 L57.83 21.57 L61.90 20.36 L66.23 19.33 L70.85 18.49 L75.85 17.84 L81.36 17.37 L87.71 17.09 L97.20 17.00Z"/></clipPath><g id="mkP"><path d="M0 34 L24 13.6 L38 21.1 L64 0 L100 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></defs></svg>
@@ -280,7 +305,7 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 <section class="hero"><div class="w">
   <div class="glass"><h1>Skie. SnowLine enregistre. Revis tes descentes en 3D.</h1><p>Replay 3D de chaque descente, ta vitesse tracée sur la montagne, alerte de chute. SnowLine note tout toute seule, pendant que ton iPhone reste dans ta poche.</p>
     <a class="btn" href="https://apps.apple.com/app/id6756065022">Télécharger sur l'App Store<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
-    <div class="free">Gratuit · iPhone, Apple Watch, iPad</div><p class="founder"><strong>Premium offert jusqu'au 30 juin 2029</strong> si tu installes SnowLine avant le 30 janvier 2027.</p></div>
+    <div class="free">Gratuit · iPhone, Apple Watch, iPad</div><p class="founder">Les droits Premium déjà accordés restent associés à ton accès. Consulte les conditions dans l’application.</p></div>
   <div class="phones"><div class="dev a"><svg viewBox="0 0 474 990" role="img" aria-label="Tableau de bord de l&#x27;app SnowLine"><g clip-path="url(#scrClip)"><image href="assets/2.3/scr-01.jpg" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/iphone-frame.webp?v=6" x="0" y="0" width="474" height="990"/></svg></div><div class="dev b"><svg viewBox="0 0 474 990" role="img" aria-label="Carte de la vitesse tracée du bleu au rouge"><g clip-path="url(#scrClip)"><image href="assets/2.3/scr-03.jpg" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/iphone-frame.webp?v=6" x="0" y="0" width="474" height="990"/></svg></div></div>
 </div></section>
 
@@ -387,6 +412,12 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
   <div class="solo"><div class="dev "><svg viewBox="0 0 474 990" role="img" aria-label="Carte d&#x27;hiver avec la vitesse tracée du bleu au rouge"><g clip-path="url(#scrClip)"><image href="assets/2.3/scr-06.jpg" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/iphone-frame.webp?v=6" x="0" y="0" width="474" height="990"/></svg></div></div>
 </div></section>
 
+<section class="daily-showcase sec ice"><div class="w two rev">
+  <div><h2>Chaque journée a son résumé</h2>
+  <p>Retrouve ta distance, ton dénivelé et ta meilleure descente en un regard.</p></div>
+  <div class="pair" data-caption="BILAN · JOURNÉE"><div class="dev "><svg viewBox="0 0 474 990" role="img" aria-label="Tableau de bord de l&#x27;app SnowLine"><g clip-path="url(#scrClip)"><image href="/assets/2.3/scr-01.jpg" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/></g><image href="/assets/iphone-frame.webp?v=6" x="0" y="0" width="474" height="990"/></svg></div><div class="dev "><svg viewBox="0 0 474 990" role="img" aria-label="Carte de la vitesse tracée du bleu au rouge"><g clip-path="url(#scrClip)"><image href="/assets/2.3/scr-07.jpg" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/></g><image href="/assets/iphone-frame.webp?v=6" x="0" y="0" width="474" height="990"/></svg></div></div>
+</div></section>
+
 <section class="sec" id="amis"><div class="w two rev">
   <div><h2>Tes amis, en direct</h2><p>Vois ton groupe sur la carte des pistes, quand tu le décides. Compare ton dénivelé du jour avec le leur.</p><p>Chaque semaine, un classement, des médailles et un trophée à partager.</p></div>
   <div class="pair"><div class="dev "><svg viewBox="0 0 474 990" role="img" aria-label="Mes amis sur les pistes, carte en direct"><g clip-path="url(#scrClip)"><image href="assets/2.3/scr-04.jpg" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/iphone-frame.webp?v=6" x="0" y="0" width="474" height="990"/></svg></div><div class="dev "><svg viewBox="0 0 474 990" role="img" aria-label="Trophée de la semaine et classement"><g clip-path="url(#scrClip)"><image href="assets/2.3/scr-05.jpg" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/iphone-frame.webp?v=6" x="0" y="0" width="474" height="990"/></svg></div></div>
@@ -397,11 +428,7 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 <section class="sec ice"><div class="w"><h2>Tes données restent à toi</h2><div class="trust">
   <div><h3>Sur ton iPhone</h3><p>Pas de compte SnowLine. Tes traces et tes données de santé restent sur ton iPhone. Si tu crées un groupe, seuls ta vitesse max, ton dénivelé et ton nombre de descentes sont partagés avec ses membres. Ta position n'est jamais envoyée d'office : tu la partages toi-même, par groupe et pour la durée que tu choisis, jamais en permanence. Seule ta dernière position est visible, sans historique.</p></div><div><h3>Apple Santé</h3><p>Tes journées de ski enregistrées comme séances, sans doublon avec ton Apple Watch.</p></div><div><h3>Bulletins officiels</h3><p>Le risque d'avalanche vient uniquement des bulletins officiels, relayés tels quels.</p></div></div></div></section>
 
-<section class="sec ice" id="fondateurs"><div class="w two">
-  <div><h2>Ce que tu gagnes en installant SnowLine avant le 30 janvier 2027</h2><ul style="margin:18px 0 0 18px;line-height:1.7"><li>la réalité augmentée et la maquette 3D de tes descentes ;</li><li>le replay 3D sur le vrai relief, les courbes détaillées, les cartes hors connexion et l'export GPX ;</li><li>le tout jusqu'au 30 juin 2029.</li></ul><p>Après cette date, l'app reste disponible avec ses fonctions de base. Rien à faire : l'app détecte ton installation seule.</p></div>
-  <div class="card"><div class="big" id="days">–</div><div style="color:var(--sub)">jours pour la rejoindre</div>
-    <dl class="dates"><div><dt>Installer avant le</dt><dd>30 janvier 2027</dd></div><div><dt>Premium offert jusqu'au</dt><dd>30 juin 2029</dd></div></dl></div>
-</div></section>
+<section class="sec ice" id="fondateurs"><div class="w"><h2>Ton accès Premium</h2><p>Les droits déjà accordés restent acquis. La durée applicable aux nouvelles installations est indiquée dans l’application.</p></div></section>
 
 <section class="final"><div class="w"><h2>SnowLine sur l'App Store</h2><p style="margin-bottom:28px;color:#e8f3ff">iPhone, Apple Watch, iPad</p>
   <a class="btn" href="https://apps.apple.com/app/id6756065022">Télécharger sur l'App Store</a></div></section>
@@ -413,7 +440,7 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 (function(){document.querySelector(".pill.o").addEventListener("click",function(){try{localStorage.setItem("snowline-lang","en")}catch(e){}});
   var $=function(s){return document.querySelector(s)},bar=$("#bar"),mt=$(".mtn");
   addEventListener("scroll",function(){bar.classList.toggle("solid",scrollY>60);mt.style.setProperty("--tint",Math.min(.6,scrollY/800).toFixed(2))},{passive:true});
-  var n=Math.ceil((Date.UTC(2027,0,29,22,59,59)-Date.now())/864e5);$("#days").textContent=n>0?n:"0";
+  var n=Math.ceil((Date.UTC(2027,0,29,22,59,59)-Date.now())/864e5);if($("#days"))$("#days").textContent=n>0?n:"0";
   $("#mailme").addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+["snowlineapp","icloud.com"].join("@")});
   var p2=$("#play2");if(p2)p2.addEventListener("click",function(){if($("#play"))go()});
   function go(){var b=$("#vbox"),v=document.createElement("video");v.src="assets/reel-ma-journee-fr.mp4";v.controls=true;v.playsInline=true;v.poster="assets/poster-classique-fr-23.jpg";b.appendChild(v);var pl=$("#play");if(pl)pl.remove();var p=b.querySelector(".poster");if(p)p.remove();v.play().catch(function(){})}
