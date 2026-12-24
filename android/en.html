@@ -200,7 +200,7 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 <section class="hero"><div class="w">
   <div class="glass"><h1>Ski. SnowLine records. Relive your runs in 3D.</h1><p>3D replay of every run, your speed drawn on the mountain, fall alert. SnowLine tracks it all on its own while your phone stays in your pocket.</p>
     <span class="btn soon">Soon on Google Play</span>
-    <div class="free">Free · Android 8 and up</div><p class="founder"><strong>Premium free until June 30, 2029</strong> when you install SnowLine before January 30, 2027.</p></div>
+    <div class="free">Free · Android 8 and up</div><p class="founder">Previously granted Premium rights are preserved. New offers will be described when available on Google Play.</p></div>
   <div class="phones"><div class="dev a"><svg viewBox="0 0 480 1030" role="img" aria-label="SnowLine app dashboard"><g clip-path="url(#scrClipA)"><image href="assets/dashboard-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div><div class="dev b"><svg viewBox="0 0 480 1030" role="img" aria-label="Day summary: distance, vertical, time skiing down, falls"><g clip-path="url(#scrClipA)"><image href="assets/speedmap-android.webp" x="14" y="17" width="448" height="996" preserveAspectRatio="xMidYMid slice"/></g><image href="assets/android-frame.webp" x="0" y="0" width="480" height="1030"/></svg></div></div>
 </div></section>
 
@@ -231,11 +231,7 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 <section class="sec ice"><div class="w"><h2>Your data stays yours</h2><div class="trust">
   <div><h3>On your phone</h3><p>No SnowLine account. Your tracks stay on your phone. If you create a group, only your nickname, top speed, vertical and run count are shared, end-to-end encrypted.</p></div><div><h3>No ads</h3><p>No ads, no account to create. SnowLine is free.</p></div><div><h3>Official bulletins</h3><p>Avalanche risk comes only from official bulletins, relayed unchanged.</p></div></div></div></section>
 
-<section class="sec ice" id="fondateurs"><div class="w two">
-  <div><h2>What you get by installing SnowLine before January 30, 2027</h2><ul style="margin:18px 0 0 18px;line-height:1.7"><li>augmented reality and a 3D model of your runs;</li><li>3D replay on real terrain and detailed charts;</li><li>all of it until June 30, 2029.</li></ul><p>After that date, the app stays available with its core features. Nothing to do: the app detects your install on its own.</p></div>
-  <div class="card"><div class="big" id="days">–</div><div style="color:var(--sub)">days left to join</div>
-    <dl class="dates"><div><dt>Install before</dt><dd>January 30, 2027</dd></div><div><dt>Premium free until</dt><dd>June 30, 2029</dd></div></dl></div>
-</div></section>
+<section class="sec ice" id="fondateurs"><div class="w"><h2>Premium access</h2><p>Previously granted Premium rights are preserved. New offers will be described when available on Google Play.</p><p>Existing rights remain available in the app. Check the version available on Google Play for its current terms.</p></div></section>
 
 <section class="final"><div class="w"><h2>SnowLine on Google Play</h2><p style="margin-bottom:28px;color:#e8f3ff">Android 8 and up</p>
   <span class="btn soon">Soon on Google Play</span></div></section>
@@ -247,7 +243,6 @@ footer .soc{display:inline-flex;gap:6px;align-items:center}footer .soc a{display
 (function(){document.querySelector(".pill.o").addEventListener("click",function(){try{localStorage.setItem("snowline-lang","fr")}catch(e){}});
   var $=function(s){return document.querySelector(s)},bar=$("#bar"),mt=$(".mtn");
   addEventListener("scroll",function(){bar.classList.toggle("solid",scrollY>60);mt.style.setProperty("--tint",Math.min(.6,scrollY/800).toFixed(2))},{passive:true});
-  var n=Math.ceil((Date.UTC(2027,0,29,22,59,59)-Date.now())/864e5);$("#days").textContent=n>0?n:"0";
   $("#mailme").addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+["snowlineapp","icloud.com"].join("@")});
   var p2=$("#play2");if(p2)p2.addEventListener("click",function(){if($("#play"))go()});
   function go(){var b=$("#vbox"),v=document.createElement("video");v.src="assets/reel-android-en.mp4";v.controls=true;v.playsInline=true;v.poster="assets/poster-android-en.jpg";b.appendChild(v);var pl=$("#play");if(pl)pl.remove();var p=b.querySelector(".poster");if(p)p.remove();v.play().catch(function(){})}
