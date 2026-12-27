@@ -100,7 +100,7 @@ const rows=[
  {name:'Pain pour le foie gras',q:60,u:' toasts',opts:[
   {shop:'Boulangerie',size:72,pack:'demi-miche',many:'demi-miches',p:749,lu:'poilane.com',url:'https://www.poilane.com/products/miche-poilane-r',img:'menu-poilane.jpg',note:'Poilâne · demi-miche tranchée de 900 g · environ 72 toasts de 12 g'},
   {shop:'Boulangerie',size:32,pack:'brioche',many:'brioches',p:1120,lu:'poilane.com',rupt:1,url:'https://www.poilane.com/products/brioche',img:'menu-brioche.jpg',note:'Brioche Poilâne · grande de 400 g · environ 32 toasts de 12 g'}]},
- {name:'Pain pour le saumon',q:60,u:' toasts',opts:[
+ {name:'Pain pour le saumon',base:1,q:60,u:' toasts',opts:[
   {shop:'Boulangerie',size:72,pack:'demi-miche',many:'demi-miches',p:749,lu:'poilane.com',url:'https://www.poilane.com/products/miche-poilane-r',img:'menu-poilane.jpg',note:'Poilâne · demi-miche tranchée de 900 g · environ 72 toasts de 12 g'},
   {shop:'Boulangerie',size:32,pack:'brioche',many:'brioches',p:1120,lu:'poilane.com',rupt:1,url:'https://www.poilane.com/products/brioche',img:'menu-brioche.jpg',note:'Brioche Poilâne · grande de 400 g · environ 32 toasts de 12 g'}]}
 ]
@@ -115,7 +115,7 @@ const doses=[{dose:'ml',unit:'ml',name:'Lait'},{dose:'gr',unit:'g',name:'Fromage
 const amount=(o,l,p)=>o.kg?Math.round(l.want*p/1000):l.packs*p
 const chicken=q=>Math.min(Math.ceil(q/4),Math.ceil(q*SANS_PORC/23/4))
 const weights={0:1000,1:1500,2:650,9:600},SHRIMP=7
-const first=r=>r.opts.findIndex(o=>!o.off),usable=r=>r.opts.filter(o=>!o.off)
+const first=r=>r.base??r.opts.findIndex(o=>!o.off),usable=r=>r.opts.filter(o=>!o.off)
 const product=i=>rows[i].opts[state[i].alt]||rows[i].opts[first(rows[i])]
 const clone=x=>JSON.parse(JSON.stringify(x))
 const defaults=()=>rows.map((r,i)=>({q:r.q,p:r.opts[first(r)].p,v:false,alt:first(r),...(weights[i]?{grams:weights[i]}:{}),...(i===7?{milk:108,cheese:215,ml:300,gr:800}:{})}))
@@ -141,7 +141,10 @@ function migrate(data){
  return s
 }
 const key='menu31-traiteur';let state=defaults(),pending=false
-try{state=migrate(JSON.parse(localStorage.getItem(key)))}catch{}
+try{state=migrate(JSON.parse(localStorage.getItem(key)))
+ // Une seule fois : une liste gardée avec deux Poilâne passe à la brioche pour le saumon
+ if(!localStorage.getItem('menu31-pains')){const s=state[BREAD+1];if(!s.v&&s.p===749&&state[BREAD].alt===0){s.alt=1;s.p=1120}localStorage.setItem('menu31-pains','1')}
+}catch{}
 const api='https://reveillon-2027-menu.snowline-app.workers.dev'
 let token='',rev=0,dirty=false,busy=false,base=null,needDraw=false,live={},liveDate=''
 const livePrice=o=>live[o.url]?.p||0
@@ -152,7 +155,7 @@ function source(o,p){
  if(o.etat==='rupture')return ['est',p===o.p?'Tarif web général du '+VERIF+' · indisponible au Drive d’Ivry, prix à confirmer':'Prix saisi à la main, non vérifié']
  if(o.etat==='est')return p===o.p?['est','Estimation, pas un prix marchand']:['est','Prix saisi à la main, non vérifié']
  if(o.etat==='no')return ['est',(p===o.p?'Prix non confirmé':'Prix saisi à la main, non vérifié')+' · fiche Carrefour Traiteur bloquée, à vérifier en magasin']
- if(o.lu)return p===o.p?(o.rupt?['est','Prix lu le '+VERIF+' sur '+o.lu+' · en rupture en ligne, à voir en boutique']:['ok','Prix vérifié le '+VERIF+' · '+o.lu]):['est','Prix saisi à la main, non vérifié']
+ if(o.lu)return p===o.p?(o.rupt?['est','Prix lu le '+VERIF+' sur '+o.lu+' · en rupture en ligne, à réserver en boutique']:['ok','Prix vérifié le '+VERIF+' · '+o.lu]):['est','Prix saisi à la main, non vérifié']
  if(p===o.p)return ['ok','Prix vérifié le '+VERIF+' · '+(o.shop==='Picard'?'picard.fr · '+(o.dispo||'disponible à Picard Rendez-Vous'):'Carrefour Drive Ivry · disponible')]
  if(p===changed(o))return ['est','Tarif web général du '+liveDate+' · à confirmer en magasin']
  return ['est','Prix saisi à la main, non vérifié']
@@ -185,7 +188,7 @@ const cakeOpen=$('#cake')?.open
 const opened=[...document.querySelectorAll('article')].map(a=>a.querySelector('details').open)
 $('#items').innerHTML=rows.map((r,i)=>{
  const o=product(i),u=r.u||''
- return (i===CAKE?'<details class="fold" id="cake" style="order:'+i*10+'"'+(cakeOpen?' open':'')+'><summary>Ajuster les ingrédients du cake et des croques</summary>':i===BREAD?'</details>':heads[i]?'<h2 style="order:'+i*10+'"><span>'+heads[i]+'</span></h2>':'')+`<article style="order:${i>=BREAD?12+i-BREAD:i*10+1}">${picture(i,o)}<div class="desc"><h3>${r.name}</h3><div class="sum"></div></div><input type="checkbox" aria-label="Valider ${r.name}">${i===4||i===7||i===12?'<ul class="ing"></ul>':''}<div class="qtys"><div class="qty"><small>${i<CAKE?'À servir':i<BREAD?'Pour la recette':'À prévoir'}${u?' ·'+u:''}</small>${stepper('data-q',r.name)}</div>${weights[i]?'<div><small>À acheter · g</small>'+stepper('data-weight',r.name+' à acheter en grammes')+'</div>':''}${i===1?'<div class="chips"></div>':''}</div><details class="info"${opened[i]?' open':''}><summary>Détails et prix</summary><dl class="facts"></dl><p>${o.note}<br>${o.url?link(o.url,i===4?'Recette Monsieur Cuisine':(i===12?'Madame Loïk · ':'')+o.shop+(o.ref?' '+o.ref:'')):'<span class="gold">'+o.shop+'</span>'}${i===12?' · '+o.parts.slice(1).map(x=>link(C+x[3],x[0])).join(' · '):''}</p><small class="src"></small>${o.promo?'<small>'+o.promo+'</small>':''}${o.doute?'<small class="est">'+o.doute+'</small>':''}<small>Quantité de départ : ${num(r.q)+(u||' pièces')}${weights[i]?' · '+num(weights[i])+' g à acheter':''}</small><label class="price"${i===4?' hidden':''}>${i===7?'Prix du pain, par paquet (€)':o.kg?'Prix au kilo (€)':'Prix par '+(i>=BREAD?'pain':'lot')+' (€)'}<input inputmode="decimal" aria-label="Prix ${r.name}"></label>${i===7?'<div class="recipe"><small>Dosages de Jeremy, modifiables : environ 200 g de fromage râpé pour 3 croques. Le lait (25 ml par croque, estimation) est acheté avec celui des cakes, plus bas.</small>'+doses.map(x=>'<div><small>'+x.name+' · '+x.unit+'</small>'+stepper('data-dose="'+x.dose+'"',x.name+' à prévoir')+'</div>').join('')+extras.map(x=>'<div><label>'+link(x.url,x.note)+' · €/sachet<input data-extra="'+x.k+'" inputmode="decimal" aria-label="Prix '+x.name+'"></label><small class="xsum" data-x="'+x.k+'"></small></div>').join('')+'</div>':''}${usable(r).length>1?'<a href="#compare" class="more" data-compare>'+(i>=BREAD?'Poilâne ou brioché':'Changer de marque')+' · '+usable(r).length+' choix</a>':''}</details></article>`}).join('')
+ return (i===CAKE?'<details class="fold" id="cake" style="order:'+i*10+'"'+(cakeOpen?' open':'')+'><summary>Ajuster les ingrédients du cake et des croques</summary>':i===BREAD?'</details>':heads[i]?'<h2 style="order:'+i*10+'"><span>'+heads[i]+'</span></h2>':'')+`<article style="order:${i>=BREAD?12+i-BREAD:i*10+1}">${picture(i,o)}<div class="desc"><h3>${r.name}</h3><div class="sum"></div></div><input type="checkbox" aria-label="Valider ${r.name}">${i===4||i===7||i===12?'<ul class="ing"></ul>':''}<div class="qtys"><div class="qty"><small>${i<CAKE?'À servir':i<BREAD?'Pour la recette':'À prévoir'}${u?' ·'+u:''}</small>${stepper('data-q',r.name)}</div>${weights[i]?'<div><small>À acheter · g</small>'+stepper('data-weight',r.name+' à acheter en grammes')+'</div>':''}${(i===1?'<div class="chips"></div>':'')+(i===BREAD||i===BREAD+1?'<div class="chips"><button type="button" onclick="swapBreads()">⇄ Inverser les deux pains</button></div>':'')}</div><details class="info"${opened[i]?' open':''}><summary>Détails et prix</summary><dl class="facts"></dl><p>${o.note}<br>${o.url?link(o.url,i===4?'Recette Monsieur Cuisine':(i===12?'Madame Loïk · ':'')+o.shop+(o.ref?' '+o.ref:'')):'<span class="gold">'+o.shop+'</span>'}${i===12?' · '+o.parts.slice(1).map(x=>link(C+x[3],x[0])).join(' · '):''}</p><small class="src"></small>${o.promo?'<small>'+o.promo+'</small>':''}${o.doute?'<small class="est">'+o.doute+'</small>':''}<small>Quantité de départ : ${num(r.q)+(u||' pièces')}${weights[i]?' · '+num(weights[i])+' g à acheter':''}</small><label class="price"${i===4?' hidden':''}>${i===7?'Prix du pain, par paquet (€)':o.kg?'Prix au kilo (€)':'Prix par '+(i>=BREAD?'pain':'lot')+' (€)'}<input inputmode="decimal" aria-label="Prix ${r.name}"></label>${i===7?'<div class="recipe"><small>Dosages de Jeremy, modifiables : environ 200 g de fromage râpé pour 3 croques. Le lait (25 ml par croque, estimation) est acheté avec celui des cakes, plus bas.</small>'+doses.map(x=>'<div><small>'+x.name+' · '+x.unit+'</small>'+stepper('data-dose="'+x.dose+'"',x.name+' à prévoir')+'</div>').join('')+extras.map(x=>'<div><label>'+link(x.url,x.note)+' · €/sachet<input data-extra="'+x.k+'" inputmode="decimal" aria-label="Prix '+x.name+'"></label><small class="xsum" data-x="'+x.k+'"></small></div>').join('')+'</div>':''}${usable(r).length>1?'<a href="#compare" class="more" data-compare>'+(i>=BREAD?'Poilâne ou brioché':'Changer de marque')+' · '+usable(r).length+' choix</a>':''}</details></article>`}).join('')
 document.querySelectorAll('article').forEach((el,i)=>{
  const q=el.querySelector('.qty input'),p=el.querySelector('.price input'),v=el.querySelector('[type=checkbox]'),s=state[i],w=el.querySelector('[data-weight]'),scaled=weights[i]?['grams']:i===7?['ml','gr']:[]
  // Les dosages sont gardés en proportion exacte, pour ne pas dériver pendant la saisie
@@ -290,6 +293,7 @@ const fish=state[1],target=Math.ceil(fish.q*1000/60),per=fish.q?fish.grams/fish.
 $('#alert').textContent=heavy?'Saumon généreux : '+f1(per)+' g par toast':pieces>480?'Buffet très généreux : '+f1(pieces/23)+' bouchées par personne':'Portions, allergies et sans porc'
 $('#advice').innerHTML=(heavy?'Avec les autres bouchées et les accompagnements, je conseillerais '+num(target)+' g de saumon pour '+fish.q+' toasts. Vous passez de '+f1(per)+' à environ 17 g par toast.'+(saving>0?' Économie possible de '+eur(saving)+' en comparant les meilleurs formats.':'')+'<br><button onclick="setGrams(1,'+target+')">Passer à '+num(target)+' g pour '+fish.q+' toasts</button>':'Saumon · '+num(fish.grams)+' g pour '+fish.q+' toasts. '+(pieces>480?'Au-delà de 20 bouchées par convive, évitez de servir les surplus.':'Gardez les surplus des paquets en réserve.'))+'<div>Foie gras · '+num(fg.grams)+' g pour '+fg.q+' toasts, soit '+f1(fgPer)+' g par toast.'+(fgPer>18?' Dosage à revoir.':'')+(line(0).left?' Surplus de '+num(line(0).left)+' g à réserver.':'')+'</div>'+(shPer>10?'<div>Crevettes · '+num(sh.grams)+' g pour '+sh.q+' pièces suppose des crevettes d’environ '+f1(shPer)+' g chacune. Avec des crevettes d’environ 7 g, une hypothèse, '+num(sh.grams)+' g donneraient environ '+Math.round(sh.grams/SHRIMP)+' pièces et '+num(light)+' g suffiraient pour '+sh.q+'. À voir avec le poissonnier selon le calibre.</div>':'')
 }
+function swapBreads(){const [a,b]=[state[BREAD],state[BREAD+1]];if(a.alt===b.alt){b.alt=1-a.alt;b.p=rows[BREAD+1].opts[b.alt].p}else{[a.alt,b.alt]=[b.alt,a.alt];[a.p,b.p]=[b.p,a.p]}a.v=b.v=false;draw();save()}
 function setGrams(i,g){state[i].grams=g;state[i].v=false;draw();save()}
 function choose(i,k,p){state[i].alt=k;state[i].p=p;state[i].v=false;draw();save()}
 async function refresh(){
