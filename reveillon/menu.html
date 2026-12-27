@@ -9,8 +9,8 @@
 <nav><button class="primary" onclick="window.print()">Imprimer la liste</button><button id="login">Espace partagé</button><small id="status">Sur cet appareil</small></nav>
 <details><summary class="gold">Offres Labeyrie et prix des magasins</summary><p><a href="https://www.carrefour.fr/magasin/ivry-sur-seine">Carrefour Ivry-sur-Seine ↗</a>　 <a href="https://magasins.picard.fr/786-picard-rendez-vous">Picard Rendez-Vous · Paris 12ᵉ ↗</a></p><p>Offres web à vérifier à Ivry · Labeyrie Tradition 200 g à 15,83 € au lieu de 23,99 €, Dégustation 535 g à 35,99 € au lieu de 54,53 €. Saumon Norvège 260 g à 15,99 €. La remise à 10,55 € vue sur une fiche n’est pas confirmée par le dernier relevé. Les calculs utilisent 10 g par toast.</p><div id="offers"></div><p id="bread"></p><button id="refresh">Actualiser les prix web</button><p id="report"></p>
 <small>Relevé web du 27 décembre 2026 · tarifs locaux et stocks à confirmer. Prix par conditionnement, hors avantages carte. Les modifications manuelles priment.</small></details>
-<div id="buy"></div><aside><select id="shop" aria-label="Enseigne"><option value="">Toutes les enseignes</option><option>Picard</option><option>Carrefour</option></select><button id="filter">À valider</button><span id="count"></span></aside>
-<div id="items"></div><footer><small>Les bouchées comprennent les macarons et les morceaux de pita. Les produits au poids sont comptés séparément. Visuels de présentation générés et photos Picard. Les rendements de découpe sont estimés.</small></footer></main>
+<p id="plan"></p><div id="buy"></div><aside><select id="shop" aria-label="Enseigne"><option value="">Toutes les enseignes</option><option>Picard</option><option>Carrefour</option></select><button id="filter">À valider</button><span id="count"></span></aside>
+<div id="items"></div><footer><small>Les bouchées incluent les macarons. Les pitas et les accompagnements sont comptés à part. Les produits au poids sont comptés séparément. Visuels de présentation générés et photos Picard. Les rendements de découpe sont estimés.</small></footer></main>
 <div id="paper"></div><dialog><form><h3>Menu partagé</h3><p>Ouvrir la liste commune d’Alexandre et Jeremy. Vos essais locaux restent sur cet appareil.</p><input type="password" required placeholder="Code privé du menu" autocomplete="current-password"><p id="error"></p><button class="primary">Se connecter</button> <button type="button" onclick="this.closest('dialog').close()">Annuler</button></form></dialog>
 <script>
 const $=s=>document.querySelector(s),eur=n=>(n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),C='https://www.carrefour.fr/p/',P='https://www.picard.fr/produits/';
@@ -19,7 +19,7 @@ const rows=[
 ['Toasts saumon fumé',60,34,1499,1,'saumon-fume-d-ecosse-boise-labeyrie-3033610079866','Labeyrie Écosse Boisé · 12 tranches · 340 g · 10 g par toast'],
 ['Crevettes décortiquées',35,20,850,'018315','crevettes-decortiquees-asc-honduras','ASC · 200 g · environ 20 pièces'],
 ['Pain surprise',50,50,1999,'089131','pain-surprise-pain-special-campagne','Campagne · 50 sandwichs'],
-['Cake thon olives',32,8,290,2,'cake-au-thon-carrefour-le-marche','Cake au thon 160 g à garnir d’olives · 8 parts'],
+['Cake thon olives',32,16,600,2,'thon-entier-au-naturel-carrefour-classic-3560070955527','Maison · 16 parts par cake · 140 g de thon, 80 g d’olives, 150 g de farine, 3 œufs, lait, huile et levure · coût estimé'],
 ['Mini-cheeseburgers',30,10,699,'089378','10-mini-cheeseburgers','10 pièces'],
 ['Mini-feuilletés saucisse',20,20,499,'089111','20-mini-feuilletes-saucisse','20 pièces'],
 ['Croques truffés',48,12,449,3,'mini-croques-sapin-assortiment-carrefour-extra-3560071434755','12 sapins jambon, emmental et brisures de truffe d’été · aromatisés'],
@@ -31,15 +31,15 @@ const rows=[
 ['Pains pita',32,16,205,7,'pain-pita-la-boulangere-3556071235287','4 pains à couper en quatre',' morceaux'],
 ['Crudités',800,600,689,8,'https://traiteur.carrefour.fr/a-la-carte/aperitif/legumes-a-croquer/plateau-de-legumes-aperitif-florette.html','Plateau Florette · 600 g avec sauce',' g'],
 ['Macarons',48,16,650,'082170','16-macarons-chocolat-framboise-vanille-pistache','16 pièces · quatre parfums']
-].map(([name,q,size,p,img,url,note,u=''],i)=>{let pic=typeof img==='string';return {name,q,size,p,img,note,u,shop:pic?'Picard':'Carrefour',url:pic?P+url+'-000000000000'+img+'.html':url.startsWith('https')?url:C+url+(i===4?'-3560070347148':'')}})
+].map(([name,q,size,p,img,url,note,u=''],i)=>{let pic=typeof img==='string';return {name,q,size,p,img,note,u,shop:pic?'Picard':'Carrefour',url:pic?P+url+'-000000000000'+img+'.html':url.startsWith('https')?url:C+url}})
 const alts=[{size:53,p:3599,url:C+'bloc-de-foie-gras-de-canard-avec-morceaux-degustation-labeyrie-3033610015192',note:'Labeyrie Dégustation · bloc avec morceaux 535 g'},{size:26,p:1599,url:C+'saumon-fume-de-norvege-equilibre-labeyrie-3033610076421',note:'Labeyrie Norvège Équilibré · 8 tranches · 260 g'}]
 const product=i=>state[i].alt?{...rows[i],...alts[i]}:rows[i]
-const key='menu31-labeyrie',defaults=()=>rows.map(r=>({q:r.q,p:r.p,v:false,alt:0}));let state=defaults(),pending=false;
+const key='menu31-final',defaults=()=>rows.map(r=>({q:r.q,p:r.p,v:false,alt:0}));let state=defaults(),pending=false;
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
 state.forEach(s=>s.alt??=0);function draw(){
 $('#items').innerHTML=rows.map((r,i)=>{
 r=product(i);let img=({'071112':10,'082170':11})[r.img]??r.img
-return ([0,5,10,15].includes(i)?'<h2>'+({0:'Pour commencer',5:'Les bouchées chaudes',10:'À partager',15:'La touche sucrée'})[i]+'</h2>':'')+`<article><div class="pic" style="${typeof img==='string'?'background:center/cover url(menu-'+img+'.jpg)':'background-position:'+img%4*100/3+'% '+Math.floor(img/4)*50+'%'}"></div><div class="desc"><h3>${r.name}</h3><small>Alex · ${r.q+r.u} — ${r.note}</small><a target="_blank" rel="noopener" href="${r.url}">${r.shop} ${r.shop==='Picard'?r.img:''} ↗</a></div><div class="qty"><small>Quantité${r.u?' · '+r.u:''}</small><div class="step"><button aria-label="Réduire ${r.name}">−</button><input inputmode="numeric" aria-label="Quantité ${r.name}"><button aria-label="Augmenter ${r.name}">+</button></div></div><label class="price">Prix / lot (€)<input inputmode="decimal" aria-label="Prix ${r.name}"></label><div class="sum"></div><input type="checkbox" aria-label="Valider ${r.name}"></article>`}).join('')
+return ([0,5,10,15].includes(i)?'<h2>'+({0:'Pour commencer',5:'Les bouchées chaudes',10:'À partager',15:'La touche sucrée'})[i]+'</h2>':'')+`<article><div class="pic" style="${typeof img==='string'?'background:center/cover url(menu-'+img+'.jpg)':'background-position:'+img%4*100/3+'% '+Math.floor(img/4)*50+'%'}"></div><div class="desc"><h3>${r.name}</h3><small>Alex · ${r.q+r.u} — ${r.note}</small><a target="_blank" rel="noopener" href="${r.url}">${r.shop} ${r.shop==='Picard'?r.img:''} ↗</a>${i===4?' · <a href="https://www.carrefour.fr/p/olives-vertes-denoyautees-carrefour-classic-3560070230228" target="_blank" rel="noopener">Olives 160 g ↗</a>':''}</div><div class="qty"><small>Quantité${r.u?' · '+r.u:''}</small><div class="step"><button aria-label="Réduire ${r.name}">−</button><input inputmode="numeric" aria-label="Quantité ${r.name}"><button aria-label="Augmenter ${r.name}">+</button></div></div><label class="price">Prix / lot (€)<input inputmode="decimal" aria-label="Prix ${r.name}"></label><div class="sum"></div><input type="checkbox" aria-label="Valider ${r.name}"></article>`}).join('')
 document.querySelectorAll('article').forEach((el,i)=>{
 let [q,p,v]=el.querySelectorAll('input'),s=state[i];q.value=s.q;p.value=(s.p/100).toFixed(2).replace('.',',');v.checked=s.v
 el.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{q.value=Math.min(9999,Math.max(0,s.q+(k?1:-1)*(rows[i].u===' g'?50:1)));q.oninput()})
@@ -49,20 +49,23 @@ v.onchange=()=>{s.v=v.checked;save()}
 function save(){if(token){dirty=true;update();sync();return}try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#status').textContent='Sauvegarde locale indisponible'}update()}
 function update(){
 let totals={Picard:0,Carrefour:0},lines={Picard:[],Carrefour:[]},pieces=0,g=0,n=0,visible=0
-document.querySelectorAll('article').forEach((el,i)=>{let r=product(i),s=state[i],packs=Math.ceil(s.q/r.size),cost=packs*s.p;totals[r.shop]+=cost;if(r.u===' g')g+=s.q;else pieces+=s.q;n+=+s.v
+document.querySelectorAll('article').forEach((el,i)=>{let r=product(i),s=state[i],packs=Math.ceil(s.q/r.size),cost=packs*s.p;totals[r.shop]+=cost;if(r.u===' g')g+=s.q;else if(i!==13)pieces+=s.q;n+=+s.v
 el.querySelector('.sum').innerHTML='<small>'+(i<2?packs+' × '+(i?(s.alt?260:340):(s.alt?535:200))+' g':packs+' × '+r.size+r.u)+'</small>'+eur(cost)
 let show=(!pending||!s.v)&&(!$('#shop').value||$('#shop').value===r.shop);el.style.display=show?'':'none';visible+=+show
-if(packs)lines[r.shop].push(`<li>${s.v?'☑':'□'} ${r.name} · ${packs} × ${r.note} · ${eur(cost)}</li>`)})
+let excess=packs*r.size-s.q
+if(excess&&i>1)el.querySelector('.sum').innerHTML+='<small>Servir '+s.q+r.u+' · reste ≈ '+excess+r.u+'</small>'
+if(packs)lines[r.shop].push(`<li>${s.v?'☑':'□'} ${r.name} · servir ${s.q+r.u} · acheter ${packs} × ${r.note} · ${eur(cost)}</li>`)})
 document.querySelectorAll('h2').forEach(h=>{if(!h.closest('#items'))return;let e=h.nextElementSibling;while(e&&e.tagName==='ARTICLE'&&e.style.display==='none')e=e.nextElementSibling;h.hidden=e?.tagName!=='ARTICLE'})
 $('#count').textContent=visible+' / 16'
 let bread=Math.ceil((state[0].q+state[1].q)/36)
 totals.Carrefour+=bread*134
 if(bread)lines.Carrefour.push(' <li>□ Pain · '+bread+' × 36 toasts Jacquet · '+eur(bread*134)+'</li>')
-$('#bread').innerHTML='<a href="'+C+'toasts-nature-jacquet-3029330011040">Pain pour les deux recettes ↗</a> · '+bread+' × 36 toasts · '+eur(bread*134)+' inclus. Olives à prévoir en plus pour le cake.'
+$('#bread').innerHTML='<a href="'+C+'toasts-nature-jacquet-3029330011040">Pain pour les deux recettes ↗</a> · '+bread+' × 36 toasts · '+eur(bread*134)+' inclus. '
 compare()
 let total=totals.Picard+totals.Carrefour
-$('#stats').innerHTML=`<div>Budget prévu<b>${eur(total)}</b><small>${eur(total/23)} par personne</small></div><div>Bouchées / pers.<b>${(pieces/23).toFixed(1).replace('.',',')}</b><small>${pieces} pièces + ${g} g</small></div><div>Par enseigne<p>Picard　${eur(totals.Picard)}<br>Carrefour　${eur(totals.Carrefour)}</p></div><div>Validations<b>${n} / 16</b><progress max="16" value="${n}"></progress></div>`
-$('#paper').innerHTML='<h2>31 décembre · 23 personnes · '+eur(total)+'</h2>'+Object.keys(lines).map(k=>'<h2>'+k+' · '+eur(totals[k])+'</h2><ul>'+lines[k].join('')+'</ul>').join('')}
+$('#plan').innerHTML='<strong>Menu d’Alex · 23 personnes</strong><br>'+pieces+' bouchées à servir · '+state[13].q+' morceaux de pita · '+g+' g d’accompagnements<small>Estimation initiale 420 € · enveloppe 490 € · '+(total<=49000?'reste '+eur(49000-total):'dépassement '+eur(total-49000))+'</small><small>5 convives sans porc · servir à part les feuilletés saucisse, les croques au jambon et le pain surprise mixte. Réserver des portions sans porc avant le service et vérifier les étiquettes.</small>'
+$('#stats').innerHTML=`<div>Budget prévu<b>${eur(total)}</b><small>${eur(total/23)} par personne</small></div><div>Bouchées / pers.<b>${(pieces/23).toFixed(1).replace('.',',')}</b><small>${pieces} bouchées hors accompagnements</small></div><div>Par enseigne<p>Picard　${eur(totals.Picard)}<br>Carrefour　${eur(totals.Carrefour)}</p></div><div>Validations<b>${n} / 16</b><progress max="16" value="${n}"></progress></div>`
+$('#paper').innerHTML='<h2>31 décembre · 23 personnes · '+eur(total)+'</h2>'+pieces+' bouchées hors accompagnements · 5 convives sans porc. Isoler feuilletés, croques et pain surprise mixte.'+Object.keys(lines).map(k=>'<h2>'+k+' · '+eur(totals[k])+'</h2><ul>'+lines[k].join('')+'</ul>').join('')}
 const api='https://reveillon-2027-menu.snowline-app.workers.dev'
 let token='',rev=0,dirty=false,busy=false,conflict=false,prices=[]
 function compare(){
@@ -78,10 +81,10 @@ return `<p>${rows[i].name} · ${eur(Math.ceil(q/r.size)*state[i].p)}<br><a targe
 function choose(i,p){state[i].alt=1-state[i].alt;state[i].p=p;state[i].v=false;draw();save()}
 async function refresh(){
 $('#report').textContent='Consultation des fiches marchandes…'
-try{let res=await fetch(api+'/prix?menu=5',{signal:AbortSignal.timeout(35000)}),d=await res.json();prices=d.prices;compare()
+try{let res=await fetch(api+'/prix?menu=6',{signal:AbortSignal.timeout(35000)}),d=await res.json();prices=d.prices;compare()
 $('#report').textContent=new Date(d.date).toLocaleString('fr-FR')+' · '+prices.filter(x=>x.p).length+'/18 tarifs web lus. Dernier relevé conservé pour les fiches indisponibles. '
 prices.forEach((item,i)=>{if(item.previous>item.p){let a=document.createElement('a');a.href=(rows[i]||alts[i-16]).url;a.target='_blank';a.textContent=(rows[i]||alts[i-16]).note+' · '+eur(item.p)+' au lieu de '+eur(item.previous)+' ↗';a.style.display='block';$('#report').append(a)}})
-rows.forEach((r,i)=>{let p=prices[state[i].alt?16+i:i]?.p;if(p&&p!==state[i].p){let b=document.createElement('button');b.textContent=r.name+' · appliquer '+eur(p);let alt=state[i].alt;b.onclick=()=>{if(state[i].alt===alt){state[i].p=p;state[i].v=false;draw();save()}b.remove()};$('#report').append(b)}})
+rows.forEach((r,i)=>{if(i===4)return;let p=prices[state[i].alt?16+i:i]?.p;if(p&&p!==state[i].p){let b=document.createElement('button');b.textContent=r.name+' · appliquer '+eur(p);let alt=state[i].alt;b.onclick=()=>{if(state[i].alt===alt){state[i].p=p;state[i].v=false;draw();save()}b.remove()};$('#report').append(b)}})
 }catch{$('#report').textContent='Relevé en ligne indisponible. Prix précédents conservés.'}}
 $('#refresh').onclick=refresh
 const dialog=$('dialog'),statusEl=$('#status')
