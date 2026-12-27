@@ -12,7 +12,7 @@ p,small{color:var(--soft)}small,label{display:block;font-size:14px}a,.gold{color
 .est{color:#a0521f}.ok{color:#3f6b4f}
 button,select,input,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #d5c9b4;border-radius:12px;min-height:46px;padding:0 16px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:var(--gold)}.primary{background:var(--night);border-color:var(--night);color:#fff6e3}.primary:hover{background:#22304a}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 section{position:relative;background:#fff;border-radius:18px;margin-top:-72px;padding:28px 32px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;box-shadow:0 18px 50px -24px #101a2b59}section b{display:block;font-size:32px;line-height:1.25}.total b{font-size:46px;line-height:1.1;color:var(--gold)}section ul{grid-column:1/-1;list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:var(--soft)}section ul span{color:var(--ink)}progress{width:100%;height:6px;accent-color:var(--gold)}
-nav,aside{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0}aside{margin-bottom:0}nav a{padding:10px 6px}#count{color:var(--soft);font-size:14px}
+nav,aside{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0}aside{margin-bottom:0}#report{color:var(--soft);font-size:15px;margin:-8px 0 20px}#report button{min-height:40px;font-size:14px}button:disabled{opacity:.55;cursor:default}nav a{padding:10px 6px}#count{color:var(--soft);font-size:14px}
 #items{display:flex;flex-direction:column}
 article{display:grid;grid-template-columns:88px 1fr auto 30px;gap:6px 22px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}article:has(>:checked) h3,article:has(>:checked) .pic{opacity:.45}
 .pic{width:88px;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fff url(menu-plats.jpg);background-size:400% 300%;grid-row:1}.pic img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}.icon{background:#f3ebdc;display:grid;place-items:center}.icon svg{width:54px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -35,11 +35,12 @@ footer{padding:36px 0 56px;text-align:center}dialog{border:0;border-radius:18px;
 </style>
 <header><div><p>31 décembre 2026</p><h1>Le menu<br><em>du réveillon</em></h1><p>Alexandre & Jeremy · 23 convives</p></div></header>
 <main><section id="stats"></section>
-<nav><button class="primary" id="login">Liste partagée</button><button onclick="window.print()">Imprimer</button><a href="#mot">Commentaires</a><small id="status">Sur cet appareil</small></nav>
+<nav><button class="primary" id="login">Liste partagée</button><button id="refresh">Rafraîchir les prix</button><button onclick="window.print()">Imprimer</button><a href="#mot">Commentaires</a><small id="status">Sur cet appareil</small></nav>
+<div id="report" aria-live="polite"></div>
 <details class="fold"><summary id="alert"></summary><div id="advice" aria-live="polite"></div><p id="plan"></p></details>
 <aside><select id="shop" aria-label="Commerçant"><option value="">Tous les commerçants</option><option>Fromager</option><option>Poissonnier</option><option>Traiteur grec</option><option>Boulangerie</option><option>Marché</option><option>Traiteur</option><option>Carrefour</option><option>Picard</option></select><button id="filter">À valider</button><span id="count"></span></aside>
 <div id="items"></div>
-<details class="fold" id="compare"><summary>Comparer les marques et les prix</summary><p>Le coût comparé est celui du panier complet, en paquets entiers, pour atteindre la quantité voulue. Les avantages carte et les cagnottes ne sont pas déduits.</p><div id="buy"></div><div id="offers"></div><button id="refresh">Actualiser les prix web</button><p id="report"></p><small>Prix Carrefour et Picard vérifiés le 27 décembre 2026 (Drive Ivry-sur-Seine, picard.fr). Les prix du fromager, du poissonnier, du traiteur grec, du marché, de la boulangerie et de la truffe sont des estimations, à corriger après achat.</small></details>
+<details class="fold" id="compare"><summary>Comparer les marques et les prix</summary><p>Le coût comparé est celui du panier complet, en paquets entiers, pour atteindre la quantité voulue. Les avantages carte et les cagnottes ne sont pas déduits.</p><div id="buy"></div><div id="offers"></div><small>Prix Carrefour et Picard vérifiés le 27 décembre 2026 (Drive Ivry-sur-Seine, picard.fr). Les prix du fromager, du poissonnier, du traiteur grec, du marché, de la boulangerie et de la truffe sont des estimations, à corriger après achat.</small></details>
 <details class="fold"><summary>Notes sur la recette des cakes</summary><p><a href="https://www.monsieur-cuisine.com/fr/recipe/cake-thon-olives" target="_blank" rel="noopener">Recette Monsieur Cuisine ↗</a> · Pour deux cakes, les étapes indiquent 760 g de thon et 20 g d’huile. La liste d’ingrédients de la source indique 560 g de thon. Sel, poivre et ciboulette à ajuster en cuisine.</p></details>
 <div id="mot"><h2><span>Commentaires</span></h2><p>Une envie, une correction, un oubli ? Écris-le ici, vous le verrez tous les deux et la liste pourra être ajustée.</p><form id="comment"><select id="who" aria-label="Ton prénom"><option>Alexandre</option><option>Jeremy</option></select><textarea required maxlength="1000" rows="4" aria-label="Commentaire" placeholder="Ton commentaire"></textarea><button class="primary">Envoyer</button><small id="sent" aria-live="polite"></small></form><ul id="thread"></ul></div>
 <footer><small>Les bouchées incluent les macarons. Pitas, sauces et crudités sont comptées à part. Photos Picard et Carrefour, visuels d’illustration pour le reste.</small></footer></main>
@@ -93,7 +94,7 @@ const rows=[
  {name:'Thon pour les cakes',q:760,u:' g',opts:[carrefour({size:140,p:209,web:179,url:thon,pic:2,note:'140 g égoutté par boîte',promo:'Boîte des rillettes comptée à part'})]},
  {name:'Olives vertes dénoyautées',q:320,u:' g',opts:[carrefour({size:160,p:95,web:89,img:M+'cba54db31a21440d9435237dad402579/p_200x200/3560070230228_1_h.jpeg',url:'olives-vertes-denoyautees-carrefour-classic-3560070230228',note:'Bocal de 160 g égoutté'})]},
  {name:'Emmental râpé des cakes',q:200,u:' g',opts:[carrefour({size:200,p:165,web:165,img:N+'31fe9dad12f0355db1595503c990ef31/p_200x200/3270190207696-0.jpg',url:'emmental-rape-fondant-rape-fondant-carrefour-classic-3270190207696',note:'Carrefour Classic · sachet de 200 g',promo:'2 achetés = 3 €, non déduit'})]},
- {name:'Jambon des croques',q:9,u:' tranches',opts:[carrefour({size:4,p:295,web:295,img:M+'fc0d9e5c99bc4cb0aade27772d1dcd02/p_200x200/03180940087747_A1N1_s08.jpeg',url:'jambon-sans-couenne-sans-nitrite-madrange-3180940087747',note:'Madrange sans nitrite · 4 tranches · 1 tranche par croque'})]},
+ {name:'Jambon des croques',q:9,u:' tranches',opts:[carrefour({size:4,p:295,web:275,img:M+'fc0d9e5c99bc4cb0aade27772d1dcd02/p_200x200/03180940087747_A1N1_s08.jpeg',url:'jambon-sans-couenne-sans-nitrite-madrange-3180940087747',note:'Madrange sans nitrite · 4 tranches · 1 tranche par croque'})]},
  {name:'Blanc de poulet des croques',q:3,u:' tranches',opts:[carrefour({size:4,p:175,web:175,img:M+'98067ec992d94cb194458a6489645647/p_200x200/03302740059193_H1N1_s20.jpeg',url:'blanc-de-poulet-dore-au-four-fleury-michon-3302740059193',note:'Fleury Michon doré au four · 4 tranches · pour les convives sans porc'})]},
  {name:'Pain pour le foie gras',q:60,u:' toasts',opts:[
   {shop:'Boulangerie',size:72,pack:'demi-miche',many:'demi-miches',p:1200,etat:'est',icon:'bread',note:'Poilâne · demi-miche tranchée d’environ 950 g · estimation à 12 €/kg'},
@@ -267,17 +268,23 @@ $('#advice').innerHTML=(heavy?'Avec les autres bouchées et les accompagnements,
 function setGrams(i,g){state[i].grams=g;state[i].v=false;draw();save()}
 function choose(i,k,p){state[i].alt=k;state[i].p=p;state[i].v=false;draw();save()}
 async function refresh(){
-const report=$('#report');report.textContent='Consultation des fiches marchandes…'
+const report=$('#report'),b=$('#refresh');b.disabled=true;report.textContent='Lecture des prix chez Carrefour et Picard…'
 try{
- const d=await(await fetch(api+'/prix?menu=12',{signal:AbortSignal.timeout(45000)})).json()
+ const res=await fetch(api+'/prix?menu=12',{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!res.ok)throw Error(res.status)
+ const d=await res.json()
  live={};d.prices.forEach(x=>{if(x.url)live[x.url]=x});liveDate=new Date(d.date).toLocaleDateString('fr-FR')
  update()
- report.textContent='Tarifs web généraux relus le '+new Date(d.date).toLocaleString('fr-FR')+' · '+d.prices.filter(x=>x.p).length+' fiches lues sur '+d.prices.length+'. '
- let moved=0;const offer=(text,p,apply)=>{moved++;const b=document.createElement('button');b.textContent=text+' · appliquer '+eur(p);b.onclick=()=>{apply();draw();save();b.remove()};report.append(b)}
+ const read=rows.filter((r,i)=>{const o=product(i);return !o.etat&&o.web&&livePrice(o)}).length
+ const todo=[],offer=(text,p,apply)=>todo.push({text,p,apply})
  rows.forEach((r,i)=>{const alt=state[i].alt,o=product(i),p=o.etat?0:changed(o);if(p&&p!==state[i].p)offer(r.name,p,()=>{if(state[i].alt===alt){state[i].p=p;state[i].v=false}})})
  extras.forEach(x=>{const p=changed(x);if(p&&p!==state[7][x.k])offer(x.name,p,()=>{state[7][x.k]=p})})
- report.append(moved?' Ces tarifs web ont changé depuis le '+VERIF+' et restent à confirmer en magasin.':'Aucun changement depuis la vérification du '+VERIF+' pour votre sélection.')
-}catch{report.textContent='Relevé en ligne indisponible. Les prix enregistrés sont conservés.'}}
+ report.textContent='Prix web lus le '+new Date(d.date).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' pour '+read+' lignes sur '+rows.length+'. '+(todo.length?'Changement'+(todo.length>1?'s':'')+' à appliquer : ':'Aucun changement. ')
+ const button=(text,run)=>{const x=document.createElement('button');x.textContent=text;x.onclick=()=>{run();draw();save();x.remove();if(!report.querySelector('button'))report.firstChild.data='Nouveaux prix appliqués. '};report.append(x);return x}
+ const each=todo.map(t=>button(t.text+' · '+eur(t.p),t.apply))
+ if(todo.length>1)button('Tout appliquer',()=>{todo.forEach(t=>t.apply());each.forEach(x=>x.remove())})
+ const note=document.createElement('small');note.textContent='Relevé Carrefour et Picard, renouvelé au plus une fois par heure. Le reste se corrige à la main dans « Détails et prix » : fromager, poissonnier, traiteur grec, boulangerie, marché, truffe, crudités, farine et rillettes.';report.append(note)
+}catch{report.textContent='Prix en ligne indisponibles pour le moment. Les prix enregistrés sont conservés.'}
+b.disabled=false}
 $('#refresh').onclick=refresh
 const dialog=$('dialog'),statusEl=$('#status'),SECURE=location.protocol==='https:'||location.hostname==='localhost'
 $('#login').onclick=()=>{if(!SECURE){statusEl.innerHTML='<a href="https://skisnowline.com/reveillon/menu.html">Ouvrir la version sécurisée ↗</a>';return}if(token){if(dirty||busy){statusEl.textContent='Enregistrement en attente';return}location.reload()}else dialog.showModal()}
