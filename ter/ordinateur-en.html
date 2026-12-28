@@ -72,7 +72,7 @@ footer{background:rgba(228,239,250,.94);padding:36px 0;font-size:15px;color:var(
 
 <header class="bar" id="bar"><div class="w">
   <a class="brand" href="#top"><img src="/assets/icon.png" alt="" width="34" height="34"><span class="lockup">SnowLine<svg viewBox="0 0 100 34" aria-hidden="true"><use href="#mkP"/></svg></span></a>
-  <nav><a href="#fonctions">Features</a><a href="#film">Preview</a><a href="#fondateurs">Founding offer</a></nav>
+  <nav><a href="#fonctions">Features</a><a href="#film">Preview</a><a href="#fondateurs">Premium access</a></nav>
   <a class="pill o" href="ordinateur.html">FR</a><a class="pill f" href="https://apps.apple.com/app/id6756065022">Download</a>
 </div></header>
 
@@ -111,23 +111,19 @@ footer{background:rgba(228,239,250,.94);padding:36px 0;font-size:15px;color:var(
 <section class="sec ice"><div class="w"><h2>Your data stays yours</h2><div class="trust">
   <div><h3>On your iPhone</h3><p>No SnowLine account. Your tracks and health data stay on your iPhone. If you create a group, only your top speed, vertical and run count are shared, through iCloud.</p></div><div><h3>Apple Health</h3><p>Your ski days saved as workouts, without duplicating your Apple Watch.</p></div><div><h3>Official bulletins</h3><p>Avalanche risk comes only from official bulletins, relayed unchanged.</p></div></div></div></section>
 
-<section class="sec ice" id="fondateurs"><div class="w two">
-  <div><h2>Install it before 30 January 2027</h2><p style="color:var(--navy);font-size:22px;font-family:var(--serif)">Premium is on us for three seasons.</p><p>Thanks for being here from the start. Every Premium feature, current and future, is free for skiers who install SnowLine before the deadline, until the end of the 2028-29 season. Nothing to do: the app detects it on its own.</p></div>
-  <div class="card"><div class="big" id="days">–</div><div style="color:var(--sub)">days left to join</div>
-    <dl class="dates"><div><dt>Install before</dt><dd>January 30, 2027</dd></div><div><dt>Premium free until</dt><dd>June 30, 2029</dd></div></dl></div>
-</div></section>
+<section class="sec ice" id="fondateurs"><div class="w"><h2>Your Premium access</h2><p>Downloads before 27 December 2026 at 00:00 Paris time retain Premium until 30 June 2029 inclusive. From 27 December through 30 January 2027 inclusive, eligible new downloads of the version offering the benefit receive 12 months of Premium. Previously granted rights are preserved.</p><p>After this period, the trial offered lasts 72 consecutive hours from the first opening of the app.</p></div></section>
 
 <section class="final"><div class="w"><h2>SnowLine is free on the App Store</h2><p style="margin-bottom:28px;color:#e8f3ff">Free · iPhone, Apple Watch, iPad</p>
   <a class="btn" href="https://apps.apple.com/app/id6756065022">Download on the App Store</a></div></section>
 </main>
 
-<footer><div class="w"><span>© 2026 Jeremy Muller</span><a href="https://docs.google.com/document/d/e/2PACX-1vSnsoZgtYN-3_lkDyb7fTX2PXovybGNBqEwcS3BSnWyj8yvfw0NoI3WBuFnuqIcidlgwled6H_ZYViv/pub">Privacy</a><a href="https://docs.google.com/document/d/e/2PACX-1vSuId4iDYalrUUMW-_-4UnKHNpwdC1z_Zo_DcnJ-lu4Xt_M_YsaD40OxRnaVyRq4CjM1W4uklYg_Fkj/pub">Help</a><a href="#" id="mailme" rel="nofollow">Contact us</a><small>Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc. Maps: © Mapbox © OpenStreetMap contributors.</small></div></footer>
+<footer><div class="w"><span>© 2026 Jeremy Muller</span><a href="/privacy.html">Privacy</a><a href="/support.html">Help</a><a href="#" id="mailme" rel="nofollow">Contact us</a><small>Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc. Maps: © Mapbox © OpenStreetMap contributors.</small></div></footer>
 
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)},bar=$("#bar"),mt=$(".mtn");
   addEventListener("scroll",function(){bar.classList.toggle("solid",scrollY>60);mt.style.setProperty("--tint",Math.min(.6,scrollY/800).toFixed(2))},{passive:true});
-  var n=Math.ceil((Date.UTC(2027,0,29,22,59,59)-Date.now())/864e5);$("#days").textContent=n>0?n:"0";
+  
   $("#mailme").addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+["snowlineapp","icloud.com"].join("@")});
   function go(){var b=$("#vbox"),v=document.createElement("video");v.src="/assets/video/snowline-en.mp4";v.controls=true;v.playsInline=true;v.poster="/assets/video/poster-en.jpg";b.appendChild(v);var pl=$("#play");if(pl)pl.remove();var p=b.querySelector(".poster");if(p)p.remove();v.play().catch(function(){})}
   $("#play").addEventListener("click",go);$("#play2").addEventListener("click",function(){if($("#play"))go()});

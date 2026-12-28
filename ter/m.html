@@ -213,11 +213,7 @@ footer{background:rgba(228,239,250,.92)}
   <div class="sig">Jérémy</div>
 </section>
 
-<section class="fnd" id="fondateurs">
-  <h2>Installe-la avant le 30 janvier 2027. Premium t'est offert pendant trois saisons.</h2><p class="t">Merci d'être là dès le début. Toutes les fonctions Premium, actuelles et à venir, sont offertes aux skieurs qui installent SnowLine avant cette date, jusqu'à la fin de la saison 2028-29. Rien à faire : l'app le détecte seule.</p>
-  <div class="box"><div class="big" id="days" style="font-size:56px;padding:0;background:none">–</div><div id="daysL">jours pour la rejoindre</div>
-    <dl><div><dt>Installer avant le</dt><dd>30 janvier 2027</dd></div><div><dt>Premium offert jusqu'au</dt><dd>30 juin 2029</dd></div></dl></div>
-</section>
+<section class="fnd" id="fondateurs"><h2>Ton accès Premium</h2><p>Les téléchargements antérieurs au 27 décembre 2026 à 00 h, heure de Paris, conservent Premium jusqu’au 30 juin 2029 inclus. Du 27 décembre au 30 janvier 2027 inclus, les nouveaux téléchargements éligibles de la version proposant l’offre bénéficient de 12 mois de Premium. Les droits déjà accordés restent acquis.</p><p>Après cette période, l’essai proposé dure 72 heures consécutives dès la première ouverture de l’application.</p></section>
 
 <section class="final">
   <h2>SnowLine est gratuit sur l'App Store.</h2>
@@ -226,8 +222,8 @@ footer{background:rgba(228,239,250,.92)}
 </main>
 
 <footer>
-  <nav><a href="https://docs.google.com/document/d/e/2PACX-1vSnsoZgtYN-3_lkDyb7fTX2PXovybGNBqEwcS3BSnWyj8yvfw0NoI3WBuFnuqIcidlgwled6H_ZYViv/pub">Confidentialité</a>
-  <a href="https://docs.google.com/document/d/e/2PACX-1vSuId4iDYalrUUMW-_-4UnKHNpwdC1z_Zo_DcnJ-lu4Xt_M_YsaD40OxRnaVyRq4CjM1W4uklYg_Fkj/pub">Aide</a>
+  <nav><a href="/confidentialite.html">Confidentialité</a>
+  <a href="/assistance.html">Aide</a>
   <a href="#" id="mailme" rel="nofollow">Nous écrire</a>
   <a href="/index.html?desktop=1">Version ordinateur</a></nav>
   <small>© 2026 Jeremy Muller · Apple, iPhone, Apple Watch et App Store sont des marques d'Apple Inc. Cartes : © Mapbox © OpenStreetMap contributors.</small>
@@ -241,7 +237,7 @@ footer{background:rgba(228,239,250,.92)}
   var bar=$("#bar"),dock=$("#dock"),cta=$("#cta");
   var mt=$(".mtn");addEventListener("scroll",function(){bar.classList.toggle("solid",scrollY>40);mt.style.setProperty("--tint",Math.min(.62,scrollY/700).toFixed(2))},{passive:true});
   if("IntersectionObserver" in window){new IntersectionObserver(function(e){dock.classList.toggle("on",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)},{threshold:0}).observe(cta)}else{dock.classList.add("on")}
-  var end=Date.UTC(2027,0,29,22,59,59),n=Math.ceil((end-Date.now())/864e5);$("#days").textContent=n>0?n:"0";if(n<=0)$("#daysL").textContent="The founding offer has ended";
+  
   $("#mailme").addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+["snowlineapp","icloud.com"].join("@")});
   $("#play").addEventListener("click",function(){var b=$("#vbox"),v=document.createElement("video");v.src="/assets/video/snowline-fr.mp4";v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.poster="/assets/video/poster-fr.jpg";b.appendChild(v);$("#play").remove();var p=b.querySelector(".poster");if(p)p.remove();v.play().catch(function(){})});
 })();
