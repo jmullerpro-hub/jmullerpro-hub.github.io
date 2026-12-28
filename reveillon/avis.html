@@ -107,22 +107,25 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const c=$('#ciel'),x=c.getContext('2d'),head=$('header'),R=(a,b)=>a+Math.random()*(b-a),tons=['255,236,196','227,198,143','255,250,238','240,205,140']
  let W,H,or=[],feux=[],fusees=[],avant=0,prochain=500,tour=0,haut=scrollY
  const grain=()=>({x:R(0,W),y:R(0,H),r:R(.5,1.7),v:R(5,16),d:R(0,6.3),s:R(.6,1.8),t:tons[Math.random()*4|0]})
- // Musique et vraies détonations, au premier toucher : les navigateurs interdisent le son avant.
- let son=null,feuxSon,sortie,coupe=false,dernier=0,varie=0;try{coupe=localStorage.getItem('avis31-son')==='non'}catch{}
+ // Musique : élément audio, qui passe même en mode silencieux sur iPhone. Détonations : Web Audio, dans la même session « playback ».
+ // Tout démarre dans le geste du visiteur, les navigateurs l'exigent. Le son est activé à chaque visite.
+ try{navigator.audioSession.type='playback'}catch{}
+ let son=null,feuxSon,sortie,coupe=false,dernier=0,varie=0
+ const musique=new Audio('danube.m4a');musique.loop=true;musique.preload='auto';musique.setAttribute('playsinline','')
  const bouton=document.createElement('button');bouton.type='button';bouton.id='son';document.body.append(bouton)
- const actif=()=>son&&son.state==='running'&&!coupe
- const libelle=()=>{bouton.textContent=actif()?'Couper le son':'Activer le son'}
- const lire=f=>fetch(f).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}),fichiers=coupe?null:[lire('valse.m4a'),lire('feux.m4a')];fichiers?.forEach(p=>p.catch(()=>{}))
- const charger=(s,f,i)=>(fichiers?.[i]||lire(f)).catch(()=>lire(f)).then(b=>new Promise((ok,non)=>s.decodeAudioData(b,ok,non)))
+ const actif=()=>!musique.paused&&!coupe,libelle=()=>{bouton.textContent=actif()?'Couper le son':'Activer le son'}
+ for(const e of ['play','playing','pause'])musique.addEventListener(e,libelle)
  const prepare=s=>{const lim=s.createDynamicsCompressor();sortie=s.createGain();sortie.gain.value=.9;sortie.connect(lim).connect(s.destination)
-  charger(s,'feux.m4a',1).then(b=>{feuxSon=b}).catch(()=>{})
-  charger(s,'valse.m4a',0).then(b=>{const m=s.createBufferSource(),g=s.createGain();m.buffer=b;m.loop=true;m.loopStart=.06;m.loopEnd=Math.min(64.6,b.duration);g.gain.setValueAtTime(.0001,s.currentTime);g.gain.exponentialRampToValueAtTime(.5,s.currentTime+1.2);m.connect(g).connect(sortie);m.start(0,.06)}).catch(()=>{})}
- const detonation=(s,t,pan)=>{if(!feuxSon||t-dernier<.16)return;dernier=t;varie=(varie+1+(Math.random()*4|0))%6;const b=s.createBufferSource(),g=s.createGain(),p=s.createStereoPanner?.();b.buffer=feuxSon;b.playbackRate.value=R(.9,1.08);g.gain.value=R(.4,.62);b.connect(g);if(p){p.pan.value=pan*.7;g.connect(p).connect(sortie)}else g.connect(sortie);b.start(t,varie*2.8,2.75)}
+  fetch('feux.m4a').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,non)=>s.decodeAudioData(b,ok,non))).then(b=>{feuxSon=b}).catch(()=>{})}
+ const detonation=(s,t,pan)=>{if(!feuxSon||son.state!=='running'||t-dernier<.16)return;dernier=t;varie=(varie+1+(Math.random()*4|0))%6;const b=s.createBufferSource(),g=s.createGain(),p=s.createStereoPanner?.();b.buffer=feuxSon;b.playbackRate.value=R(.9,1.08);g.gain.value=R(.4,.62);b.connect(g);if(p){p.pan.value=pan*.7;g.connect(p).connect(sortie)}else g.connect(sortie);b.start(t,varie*2.8,2.75)}
  const bouquet=()=>{const bas=head.getBoundingClientRect().bottom;if(bas<H*.3)return;for(let i=0;i<6;i++)fusees.push({x:W*(.38+.1*i)+R(-12,12),y:bas*.72,but:bas*R(.1,.4),attente:.5+i*.24})}
- const reveiller=()=>{if(coupe||son?.state==='running')return;if(!son){const A=window.AudioContext||window.webkitAudioContext;if(!A)return bouton.remove();son=new A();prepare(son);son.onstatechange=libelle;bouquet()}son.resume().then(libelle,()=>{})}
- bouton.onclick=e=>{e.stopPropagation();if(actif()){coupe=true;son.suspend()}else{coupe=false;reveiller()}try{localStorage.setItem('avis31-son',coupe?'non':'oui')}catch{}libelle()}
- for(const g of ['click','touchend','keydown'])addEventListener(g,e=>{if(e.target!==bouton)reveiller()},{passive:true})
- document.addEventListener('visibilitychange',()=>{if(son&&!coupe)document.hidden?son.suspend():son.resume().catch(()=>{})})
+ const reveiller=()=>{if(coupe)return
+  if(!son){const A=window.AudioContext||window.webkitAudioContext;if(A){son=new A();prepare(son);bouquet()}}
+  if(son&&son.state!=='running')son.resume().catch(()=>{})
+  if(musique.paused)musique.play().then(libelle,libelle)}
+ bouton.onclick=e=>{e.stopPropagation();if(actif()){coupe=true;musique.pause();son?.suspend()}else{coupe=false;reveiller()}libelle()}
+ for(const g of ['touchend','click','keydown'])addEventListener(g,e=>{if(e.target!==bouton)reveiller()},{passive:true})
+ document.addEventListener('visibilitychange',()=>{if(!son||coupe)return;if(document.hidden){musique.pause();son.suspend()}else reveiller()})
  libelle()
  const taille=()=>{const d=Math.min(devicePixelRatio||1,2);if(innerWidth===W&&Math.abs(innerHeight-H)<120)return;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);or=Array.from({length:Math.min(80,Math.round(W*H/11000))},grain)}
  const eclat=(px,py)=>{const n=W<760?70:120,t=tons[Math.random()*4|0],f=R(190,280)*(W<760?.62:1);for(let i=0;i<n;i++){const a=i/n*6.283+R(-.05,.05),v=f*(i%3?R(.85,1.05):R(.35,.7));feux.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,age:0,vie:R(1.3,2.1),t})}}
