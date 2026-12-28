@@ -45,7 +45,11 @@ article.out{opacity:.55}
 @media(max-width:760px){#poles summary{grid-template-columns:1fr auto auto;gap:4px 12px;padding:10px 0}#poles i{grid-row:2;grid-column:1/-1}}
 #gone ul{list-style:none;margin:0;padding:0}#gone li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}#gone button{min-height:34px;padding:0 12px;font-size:14px}
 article,article.plat{grid-template-columns:88px 1fr auto}.nb{text-align:right;white-space:nowrap}.nb b{display:block;font-size:25px;line-height:1.2;color:var(--gold)}section{grid-template-columns:repeat(3,1fr)}.intro{font-size:18px;text-align:center;margin:34px auto 0;max-width:620px}#comment input{grid-column:1/-1;font-size:16px;min-height:44px}#comment label{grid-column:1/-1;margin-bottom:-6px}
-@media(max-width:760px){section{grid-template-columns:repeat(3,auto)}section b{font-size:26px}article,article.plat{grid-template-columns:72px 1fr auto}.nb b{font-size:21px}h3{font-size:19px}}.qte{color:var(--gold);font-weight:600;margin:2px 0}section{display:block!important;text-align:center}section b{font-size:32px;color:var(--gold)}section p{margin:6px 0 0}.boire{border:1px solid var(--gold);border-radius:16px;padding:24px 28px;margin:22px 0 0;text-align:center;background:var(--card)}.boire h2{display:block;margin:4px 0 10px;font-size:30px;color:var(--gold)}.boire h2:before,.boire h2:after{display:none}.boire p{margin:0;color:var(--ink)}#items article{grid-template-columns:88px 1fr}@media(max-width:760px){.boire h2{font-size:25px}section b{font-size:27px}#items article{grid-template-columns:72px 1fr}}</style>
+@media(max-width:760px){section{grid-template-columns:repeat(3,auto)}section b{font-size:26px}article,article.plat{grid-template-columns:72px 1fr auto}.nb b{font-size:21px}h3{font-size:19px}}#ciel{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}header>div,main{position:relative;z-index:2}
+@media(prefers-reduced-motion:no-preference){header p,h1{animation:leve 1.3s cubic-bezier(.2,.7,.2,1) both}h1{animation-delay:.15s}header h1+p{animation-delay:.45s}#stats{animation:leve 1.1s .3s cubic-bezier(.2,.7,.2,1) both}h1 em{background:linear-gradient(100deg,#ead0a0 40%,#fffdf5 50%,#ead0a0 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:reflet 7s 1.6s ease-in-out infinite}@supports(animation-timeline:view()){#items article,.boire,#mot{animation:leve linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
+@keyframes leve{from{opacity:0;transform:translateY(22px)}}@keyframes reflet{0%{background-position:100% 0}45%,100%{background-position:0 0}}@media print{#ciel{display:none}}
+.qte{color:var(--gold);font-weight:600;margin:2px 0}section{display:block!important;text-align:center}section b{font-size:32px;color:var(--gold)}section p{margin:6px 0 0}.boire{border:1px solid var(--gold);border-radius:16px;padding:24px 28px;margin:22px 0 0;text-align:center;background:var(--card)}.boire h2{display:block;margin:4px 0 10px;font-size:30px;color:var(--gold)}.boire h2:before,.boire h2:after{display:none}.boire p{margin:0;color:var(--ink)}#items article{grid-template-columns:88px 1fr}@media(max-width:760px){.boire h2{font-size:25px}section b{font-size:27px}#items article{grid-template-columns:72px 1fr}}</style>
+<canvas id="ciel" aria-hidden="true"></canvas>
 <header><div><p>31 décembre 2026</p><h1>Le menu<br><em>du réveillon</em></h1><p>Alexandre & Jeremy · 24 convives</p></div></header>
 <main><section id="stats"><div><small>Prix global estimé</small><b>environ 450 €</b><p>Tout le buffet, la galette, la vaisselle et la décoration, pour 24 personnes. Les boissons ne sont pas comptées.</p></div></section>
 <div class="boire"><small>À apporter</small><h2>Viens avec la bouteille de ton choix</h2><p>Alexandre et Jeremy prévoient déjà <strong>6 bouteilles de champagne</strong> et <strong>6 bouteilles de vin blanc</strong>. Ils ne prévoient <strong>aucun alcool fort</strong>.</p></div>
@@ -97,4 +101,24 @@ $('#comment').onsubmit=async e=>{e.preventDefault();const nom=$('#nom').value.tr
  try{const r=await fetch(api+'/avis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom,texte:t.value.trim()}),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(r.status);t.value='';info.textContent='Merci '+nom+', ton avis est bien envoyé.'}
  catch(x){info.textContent=x.message==='429'?'Beaucoup d’avis en même temps. Ton texte est conservé, réessaie dans quelques minutes.':'Envoi impossible. Ton texte est conservé, réessaie.'}
  b.disabled=false}
+// Poussière d'or sur toute la page, feux d'artifice discrets au-dessus du titre. Rien si le visiteur a réduit les animations.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const c=$('#ciel'),x=c.getContext('2d'),head=$('header'),R=(a,b)=>a+Math.random()*(b-a),tons=['255,236,196','227,198,143','255,250,238','240,205,140']
+ let W,H,or=[],feux=[],fusees=[],avant=0,prochain=500,tour=0,haut=scrollY
+ const grain=()=>({x:R(0,W),y:R(0,H),r:R(.5,1.7),v:R(5,16),d:R(0,6.3),s:R(.6,1.8),t:tons[Math.random()*4|0]})
+ const taille=()=>{const d=Math.min(devicePixelRatio||1,2);if(innerWidth===W&&Math.abs(innerHeight-H)<120)return;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);or=Array.from({length:Math.min(80,Math.round(W*H/11000))},grain)}
+ const eclat=(px,py)=>{const n=W<760?70:120,t=tons[Math.random()*4|0],f=R(190,280)*(W<760?.62:1);for(let i=0;i<n;i++){const a=i/n*6.283+R(-.05,.05),v=f*(i%3?R(.85,1.05):R(.35,.7));feux.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,age:0,vie:R(1.3,2.1),t})}}
+ const image=now=>{
+  const dt=Math.min((now-avant)/1000,.05);avant=now;tour+=dt;x.clearRect(0,0,W,H)
+  for(const p of or){p.y+=p.v*dt;p.x+=Math.sin(tour*.5+p.d)*5*dt;if(p.y>H+4){p.y=-4;p.x=R(0,W)}const a=.12+.5*Math.pow(.5+.5*Math.sin(tour*p.s+p.d),3);x.fillStyle='rgba('+p.t+','+a*.22+')';x.beginPath();x.arc(p.x,p.y,p.r*3,0,6.3);x.fill();x.fillStyle='rgba('+p.t+','+a+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()}
+  const bas=head.getBoundingClientRect().bottom,glisse=haut-scrollY;haut=scrollY;for(const p of feux)p.y+=glisse;for(const f of fusees){f.y+=glisse;f.but+=glisse}
+  x.globalCompositeOperation='lighter'
+  if((prochain-=dt*1000)<0){prochain=R(2600,5200);if(bas>H*.3)fusees.push({x:R(W*.42,W*.94),y:bas*.72,but:bas*R(.14,.4)})}
+  x.lineCap='round';x.lineWidth=1.4
+  fusees=fusees.filter(f=>{const y=f.y;f.y-=Math.max(60,(f.y-f.but)*2.4)*dt;x.strokeStyle='rgba(255,236,196,.6)';x.beginPath();x.moveTo(f.x,y+12);x.lineTo(f.x,f.y);x.stroke();if(f.y>f.but)return true;eclat(f.x,f.y)})
+  feux=feux.filter(p=>{p.age+=dt;const k=1-p.age/p.vie;if(k<=0)return false;const ralenti=Math.exp(-1.7*dt);p.vx*=ralenti;p.vy=p.vy*ralenti+26*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;x.strokeStyle='rgba('+p.t+','+k*k*.9+')';x.beginPath();x.moveTo(p.x-p.vx*.12,p.y-p.vy*.12);x.lineTo(p.x,p.y);x.stroke();x.fillStyle='rgba(255,250,238,'+k*(.55+.45*Math.sin(p.age*22+p.vx))+')';x.beginPath();x.arc(p.x,p.y,1.3,0,6.3);x.fill();return true})
+  x.globalCompositeOperation='source-over'
+  requestAnimationFrame(image)}
+ taille();addEventListener('resize',taille);requestAnimationFrame(t=>{avant=t;image(t)})
+}
 </script></html>
