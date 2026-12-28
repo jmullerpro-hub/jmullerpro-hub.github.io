@@ -44,10 +44,17 @@ article.out{opacity:.55}
 #poles details{border-bottom:1px solid var(--line)}#poles summary{display:grid;grid-template-columns:240px 1fr 48px 92px;gap:16px;align-items:center;min-height:48px;cursor:pointer;list-style:none}#poles summary::-webkit-details-marker{display:none}#poles i{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--w),var(--line) var(--w))}#poles summary small,#poles b{text-align:right}#poles b{font-weight:600}#poles ul{list-style:none;margin:0 0 14px;padding:2px 0 2px 18px;border-left:2px solid var(--gold)}#poles li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:15px}#poles li>span:last-child{white-space:nowrap}#poles .tot{display:flex;justify-content:space-between;margin:14px 0 6px;color:var(--gold);font-size:20px}
 @media(max-width:760px){#poles summary{grid-template-columns:1fr auto auto;gap:4px 12px;padding:10px 0}#poles i{grid-row:2;grid-column:1/-1}}
 #gone ul{list-style:none;margin:0;padding:0}#gone li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}#gone button{min-height:34px;padding:0 12px;font-size:14px}
+
+body:not(.suivi) :is(#suivi,#retour),.suivi main>:not(nav,#suivi),.suivi nav>:not(#login,#retour,#status){display:none!important}.suivi header{padding:56px 24px 44px}.suivi h1{font-size:clamp(40px,6vw,64px)}@media(max-width:760px){.suivi header{padding:40px 18px 30px}}
+#cmdbilan{background:var(--card);border:1px solid #4a4636;border-radius:16px;padding:20px 24px}.etats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:14px}.etats b{display:block;font-size:34px;line-height:1.2;color:var(--gold)}#cmdbilan progress{width:100%}#cmdinfo{text-align:center;margin:10px 0}
+.mag{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 6px;margin:16px 0}.mag h3{display:flex;justify-content:space-between;gap:12px;color:var(--gold)}.mag h3 small{font-family:"Avenir Next",Avenir,system-ui,sans-serif}.lot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}.lot button,.lot select,.ctl select{font-size:14px;min-height:36px;padding:0 10px}.lot label{color:var(--soft)}.lot select{margin-left:4px}
+.mag ul{list-style:none;margin:0;padding:0}.mag li{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.mag strong{font-weight:600}.qt{display:block;font-size:19px;color:var(--gold)}.ctl{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.seg{display:flex;border:1px solid var(--edge);border-radius:9px;overflow:hidden}.seg button{border:0;border-radius:0;font-size:14px;min-height:38px;padding:0 11px;white-space:nowrap;touch-action:manipulation}.seg button+button{border-left:1px solid var(--edge)}.seg [aria-pressed=true]{background:#3a3526;color:var(--gold);font-weight:600}.e2 .seg [aria-pressed=true]{background:#1f3a31;color:#a3cfae}.e2 strong,.e2 .qt{opacity:.6}
+@media(max-width:760px){#cmdbilan{padding:16px 14px}.etats{gap:8px}.mag{padding:16px 14px 4px}.mag li{grid-template-columns:1fr}.ctl{align-items:stretch}.seg button{flex:1;padding:0 4px}}
 </style>
 <header><div><p>31 décembre 2026</p><h1>Le menu<br><em>du réveillon</em></h1><p>Alexandre & Jeremy · 24 convives</p></div></header>
 <main><section id="stats"></section>
-<nav><button class="primary" id="login">Liste partagée</button><button id="refresh">Rafraîchir les prix</button><button onclick="pick('',1)">Liste de courses</button><a href="#mot">Commentaires</a><small id="status">Sur cet appareil</small></nav>
+<nav><button class="primary" id="login">Liste partagée</button><button id="refresh">Rafraîchir les prix</button><button onclick="mode(true)">Suivi des commandes</button><button onclick="pick('',1)">Liste de courses</button><button id="retour" onclick="mode(false)">Voir le menu</button><a href="#mot">Commentaires</a><small id="status">Sur cet appareil</small></nav>
+<div id="suivi"><p id="cmdvide">Ouvre « Liste partagée » avec votre code : les quantités et l’état des commandes sont communs à Alexandre et Jeremy.</p><div id="cmdliste" hidden><div id="cmdbilan"></div><small id="cmdinfo" aria-live="polite"></small><div class="tabs" id="cmdvues"></div><div id="cmdlignes"></div><p><small>La décoration est déjà achetée. ≈ prix estimé ou à confirmer. Les quantités suivent la liste commune : pour en changer une, passe par « Voir le menu ».</small></p></div></div>
 <div id="report" aria-live="polite"></div>
 <div id="news" hidden><p><strong>De nouvelles quantités sont recommandées pour 24 personnes.</strong> Tes quantités enregistrées n’ont pas été changées. Les écarts sont signalés sur chaque fiche.</p><button class="primary" onclick="applyAll()">Appliquer les quantités recommandées</button> <button onclick="stale=false;update()">Garder les nôtres</button></div>
 <div id="argent"><h2><span>Où part l’argent</span></h2><div id="poles"></div></div>
@@ -317,7 +324,7 @@ function cakes(list){const els=document.querySelectorAll('article');list.forEach
  els[j].querySelector('.qty input').value=state[j].q;els[j].querySelector('[type=checkbox]').checked=false})}
 function save(){if(token){dirty=true;update();sync();return}try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#status').textContent='Sauvegarde locale indisponible'}update()}
 function update(){
-const totals=Object.fromEntries(SHOPS.map(x=>[x,0])),lines=Object.fromEntries(SHOPS.map(x=>[x,[]])),add=(shop,name,buy,note,cost,est)=>lines[shop].push({name,buy,note,cost,est});let active=0,pieces=0,n=0,visible=0,unsure=0;const costs=LAYOUT.map(()=>0)
+const totals=Object.fromEntries(SHOPS.map(x=>[x,0])),lines=Object.fromEntries(SHOPS.map(x=>[x,[]])),add=(shop,name,buy,note,cost,est,cle,det)=>lines[shop].push({name,buy,note,cost,est,cle,det});let active=0,pieces=0,n=0,visible=0,unsure=0;const costs=LAYOUT.map(()=>0)
 const rowCost=k=>amount(product(k),line(k),state[k].p),cakeCost=cakeRows.reduce((a,k)=>a+rowCost(k),0)
 const packsOf=(k,one,many)=>{const n=line(k).packs;return n+' '+(n>1?many:one)}
 document.querySelectorAll('article').forEach((el,i)=>{
@@ -326,7 +333,7 @@ document.querySelectorAll('article').forEach((el,i)=>{
  if(i===7)extras.forEach(x=>{
   const k=Math.ceil(s[x.dose]/x.pack),c=k*s[x.k],ok=s[x.k]===x.p;cost+=c;if(!ok)unsure+=c
   el.querySelector('[data-x='+x.k+']').textContent=k+' × '+x.pack+' g'+' · '+eur(c)+' · '+(ok?'prix vérifié le '+VERIF:'prix saisi, non vérifié')
-  if(k)add('Carrefour',x.name+' des croques',k+' × '+x.pack+' '+x.unit,x.note.split(' · ')[0],c,!ok)
+  if(k)add('Carrefour',x.name+' des croques',k+' × '+x.pack+' '+x.unit,x.note.split(' · ')[0],c,!ok,'x-'+x.k,num(k*x.pack)+' '+x.unit+' en tout, besoin de '+num(s[x.dose])+' '+x.unit)
  })
  totals[o.shop]+=cost;if(SALTY.includes(i))pieces+=s.q;costs[category(i)]+=cost;if(s.q&&i!==37){n+=+s.v;active++}
  const src=el.querySelector('.src');src.textContent=text;src.className='src '+kind
@@ -345,9 +352,9 @@ document.querySelectorAll('article').forEach((el,i)=>{
  const show=!(out&&!el.contains(document.activeElement))&&i!==37&&(!pending||!s.v)&&(!$('#shop').value||$('#shop').value===o.shop);el.style.display=show?'':'none';visible+=+show
  if(l.packs&&i!==4&&o.etat!=='achete'){
   const buy=o.kg?l.target:o.many?l.packs+' '+(l.packs>1?o.many:o.pack):l.packs+' × '+l.pack
-  if(i===37&&s.p===o.p)o.parts.forEach(x=>add('Carrefour',x[0]+' de la salade de pâtes',s.q+' × '+x[1],'',x[2]*s.q,true))
-  else if(i===12&&s.p===o.p)o.parts.forEach(x=>add('Carrefour',x[0]+' des rillettes',(l.packs>1?l.packs+' × ':'')+x[1],'',x[2]*l.packs,false))
-  else add(o.shop,i===36?'Pâtes de la salade au saumon':i===7?'Pain de mie des croques':r.name,buy,i===7?'Jacquet maxi tranches':o.kg?o.note.split(' · ')[0]:o.note.replace(/ · [^·]*estim[^·]*/g,''),amount(o,l,s.p),kind!=='ok')
+  if(i===37&&s.p===o.p)o.parts.forEach(x=>add('Carrefour',x[0]+' de la salade de pâtes',s.q+' × '+lot(x[1]),'',x[2]*s.q,true,'s-'+x[0],enTout(x[1],s.q)))
+  else if(i===12&&s.p===o.p)o.parts.forEach(x=>add('Carrefour',x[0]+' des rillettes',(l.packs>1?l.packs+' × ':'')+lot(x[1]),'',x[2]*l.packs,false,'r-'+x[0],enTout(x[1],l.packs)))
+  else add(o.shop,i===36?'Pâtes de la salade au saumon':i===7?'Pain de mie des croques':r.name,buy,i===7?'Jacquet maxi tranches':o.kg?o.note.split(' · ')[0]:o.note.replace(/ · [^·]*estim[^·]*/g,''),amount(o,l,s.p),kind!=='ok','l-'+i,i===7?num(l.packs*14)+' tranches en tout, besoin de '+2*l.n:o.kg?(weights[i]?'pour '+l.serve:''):(extra?num(gotN)+gotU+' en tout, besoin de '+num(wantN)+gotU:l.packs>1&&!o.many?num(gotN)+gotU+' en tout':'')+(weights[i]?' pour '+l.serve:''))
  }
 })
 document.querySelectorAll('#items h2').forEach(h=>{h.hidden=!LAYOUT[h.dataset.s][1].some(i=>document.querySelectorAll('article')[i].style.display!=='none')})
@@ -367,17 +374,18 @@ const table=/^(Assiettes|Verres|Coupes|Couverts)/,poles=SHOPS.filter(k=>k!=='Dé
 const dry=[41,42].filter(i=>state[i].q&&!state[i].p),dryText=dry.map(i=>state[i].q+(i===41?' bouteilles de champagne':' bouteilles de vin blanc')).join(' et ');
 $('#poles').innerHTML=poles.map(x=>'<details data-k="'+x.k+'"'+(shown.includes(x.k)?' open':'')+'><summary><span>'+x.k+'</span><i style="--w:'+(x.t/total*100).toFixed(1)+'%"></i><small>'+Math.round(x.t/total*100)+' %</small><b>'+eur(x.t)+'</b></summary><ul>'+x.l.map(y=>'<li><span>'+y.name+'<small>'+y.buy+'</small></span><span>'+(y.est?'≈ ':'')+eur(y.cost)+'</span></li>').join('')+'</ul></details>').join('')+'<p class="tot"><span>Total</span><b>'+eur(total)+'</b></p><small>Touche un pôle pour voir le détail. Reste à payer sans la décoration : '+eur(total-totals['Déjà acheté'])+'. ≈ prix estimé ou à confirmer.'+(dry.length?' <span class="est">Pas encore compté : '+dryText+', prix à saisir dans leurs fiches.</span>':'')+'</small>'
 $('#news').hidden=!stale||!gaps.length
-basket={lines,totals};shopping();compare(mass,plan)}
+basket={lines,totals};shopping();commandes();compare(mass,plan)}
 // Listes de courses : un commerçant ou tous, à partager ou à imprimer
 function shopping(){
  const {lines,totals}=basket,shops=SHOPS.filter(k=>lines[k].length);if(place&&!shops.includes(place))place=''
  const kept=place?[place]:shops,where=k=>k+(PLACES[k]?' · '+PLACES[k]:'')
- $('.tabs').innerHTML=['',...shops].map(k=>'<button type="button" aria-pressed="'+(place===k)+'" onclick="pick(\''+k+'\')">'+(k||'Tous')+'</button>').join('')
+ $('#courses .tabs').innerHTML=['',...shops].map(k=>'<button type="button" aria-pressed="'+(place===k)+'" onclick="pick(\''+k+'\')">'+(k||'Tous')+'</button>').join('')
  const html=kept.map(k=>'<h3><span>'+where(k)+'</span><span>'+eur(totals[k])+'</span></h3><ul>'+lines[k].map(x=>'<li><span>□</span><span>'+x.name+' · <strong>'+x.buy+'</strong>'+(x.note?'<small>'+x.note+'</small>':'')+'</span><span>'+(x.est&&x.cost?'≈ ':'')+(x.cost?eur(x.cost):'coût à définir')+'</span></li>').join('')+'</ul>').join('')
  $('#list div').innerHTML=html
  $('#paper').innerHTML='<h2>Courses du réveillon · '+(place?where(place):'tous les commerçants')+'</h2>'+html+'<p>≈ prix estimé ou à confirmer</p>'
  text='Courses du réveillon\n'+kept.map(k=>'\n'+where(k).toUpperCase()+' · '+eur(totals[k])+'\n'+lines[k].map(x=>'□ '+x.name+' · '+x.buy+(x.note?' · '+x.note.split(' · ')[0]:'')+' · '+(x.cost?(x.est?'≈ ':'')+eur(x.cost):'coût à définir')).join('\n')).join('\n')+'\n\n≈ prix estimé ou à confirmer'
 }
+const lot=t=>t.replace(/^(\d+ (?:g|ml|cl)) · 1 .*/,'$1'),enTout=(t,n)=>{const m=/^(\d+) (g|ml|cl)\b/.exec(t);return m&&n>1?num(m[1]*n)+' '+m[2]+' en tout':''}
 const load=list=>rows.reduce((a,r,i)=>a+(weigh(i,list)||0),0)
 let stale=wasOld
 function applyAll(){$('#ask').showModal()}
@@ -435,7 +443,7 @@ $('#login').onclick=()=>{if(!SECURE){statusEl.innerHTML='<a href="https://skisno
 async function request(code,body){
 const res=await fetch(api+'/menu',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+code,'Content-Type':'application/json'},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(10000)})
 if(!res.ok)throw Error(res.status);return res.json()}
-$('dialog form').onsubmit=async e=>{e.preventDefault();const input=$('dialog input'),code=input.value.trim();$('#error').textContent='';try{const d=await request(code);token=code;rev=d.rev;state=migrate(d.data);stale=older;base=clone(state);input.value='';dialog.close();$('#login').textContent='Déconnexion';draw();comments();if(waiting)$('#comment').requestSubmit();statusEl.textContent='Liste partagée · à jour'}catch(e){$('#error').textContent=e.message==='401'?'Code incorrect.':'Connexion impossible. Vérifier le réseau.'}}
+$('dialog form').onsubmit=async e=>{e.preventDefault();const input=$('dialog input'),code=input.value.trim();$('#error').textContent='';try{const d=await request(code);token=code;rev=d.rev;state=migrate(d.data);stale=older;base=clone(state);input.value='';dialog.close();$('#login').textContent='Déconnexion';draw();comments();lireCmd();if(waiting)$('#comment').requestSubmit();statusEl.textContent='Liste partagée · à jour'}catch(e){$('#error').textContent=e.message==='401'?'Code incorrect.':'Connexion impossible. Vérifier le réseau.'}}
 const typing=()=>document.activeElement.matches('#items input:not([type=checkbox])')
 // Remplace le contenu sans changer les objets utilisés par les champs affichés
 function adopt(next){state.forEach((s,i)=>{for(const k in s)delete s[k];Object.assign(s,next[i])});if(typing()){needDraw=true;update()}else draw()}
@@ -458,6 +466,43 @@ $('#comment').onsubmit=async e=>{e.preventDefault();const t=$('#comment textarea
  try{show(await talk({nom:$('#who').value,texte:t.value.trim()}));t.value='';info.textContent='Commentaire envoyé.'}catch{info.textContent='Envoi impossible. Ton texte est conservé, réessaie.'}b.disabled=false}
 dialog.addEventListener('close',()=>{if(!token&&waiting){waiting=false;$('#sent').textContent='Commentaire non envoyé : le code privé est nécessaire.'}})
 setInterval(comments,30000)
+// Suivi des commandes : état et responsable de chaque article, partagés. Les quantités viennent de la liste commune.
+const ETATS=['À commander','Commandé','Récupéré'];let cmd=null,attente={},envoi=false,vue='',vu=''
+const etatDe=k=>({etat:0,qui:'',qte:'',...cmd?.[k],...attente[k]})
+const total=l=>l.reduce((a,x)=>a+x.cost,0)
+function commandes(){
+ const box=$('#suivi');if(!box)return
+ $('#cmdvide').hidden=!!(token&&cmd);$('#cmdliste').hidden=!(token&&cmd);if(!token||!cmd)return
+ const {lines}=basket,all=SHOPS.flatMap(s=>lines[s].map(x=>({...x,shop:s,e:etatDe(x.cle)}))),cles=new Set(all.map(x=>x.cle))
+ const retires=Object.keys({...cmd,...attente}).filter(k=>!cles.has(k)&&etatDe(k).etat).map(k=>[k,(k.startsWith('l-')?rows[k.slice(2)]?.name:k.slice(2))||k])
+ const sig=JSON.stringify([vue,all,retires]);if(sig===vu)return;vu=sig
+ const fait=all.filter(x=>x.e.etat===2).length
+ $('#cmdbilan').innerHTML='<div class="etats">'+ETATS.map((t,n)=>{const l=all.filter(x=>x.e.etat===n);return '<div><small>'+t+'</small><b>'+l.length+'</b><small>'+eur(total(l))+'</small></div>'}).join('')+'</div><progress max="'+all.length+'" value="'+fait+'"></progress>'
+ $('#cmdvues').innerHTML=[['','Tout'],['0',ETATS[0]],['1','Commandés'],['2','Récupérés'],['Alexandre','Alexandre'],['Jeremy','Jeremy'],['?','Sans responsable']].map(x=>'<button type="button" aria-pressed="'+(vue===x[0])+'" data-vue="'+x[0]+'">'+x[1]+'</button>').join('')
+ const garde=x=>!vue||(vue==='?'?!x.e.qui:/\d/.test(vue)?x.e.etat===+vue:x.e.qui===vue)
+ const qui=(v,attr,label)=>'<select '+attr+' aria-label="'+label+'">'+[['','Qui ?'],['Alexandre','Alexandre'],['Jeremy','Jeremy']].map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>'
+ $('#cmdlignes').innerHTML=SHOPS.map(s=>{const tous=all.filter(x=>x.shop===s),l=tous.filter(garde);if(!l.length)return ''
+  const q=new Set(tous.map(x=>x.e.qui)),reste=tous.filter(x=>!x.e.etat).length
+  return '<div class="mag"><h3><span>'+s+(PLACES[s]?' <small>'+PLACES[s]+'</small>':'')+'</span><span>'+eur(total(tous))+'</span></h3><div class="lot"><label>Tout confier à '+qui(q.size===1?[...q][0]:'','data-lot="'+s+'"','Qui s’occupe de tout : '+s)+'</label>'+(reste?'<button type="button" data-tout="'+s+'">Tout est commandé</button>':'')+'</div><ul>'+l.map(x=>'<li class="e'+x.e.etat+'"><div><strong>'+x.name+'</strong><span class="qt">'+x.buy+'</span>'+(x.det?'<small>'+x.det+'</small>':'')+(x.note?'<small>'+x.note+'</small>':'')+(x.e.etat&&x.e.qte&&x.e.qte!==x.buy?'<small class="est">Quantité changée depuis : c’était '+x.e.qte.replace(/[<&]/g,'')+'</small>':'')+'<small>'+(x.cost?(x.est?'≈ ':'')+eur(x.cost)+(x.est?', prix estimé ou à confirmer':''):'prix à définir')+'</small></div><div class="ctl"><div class="seg" role="group" aria-label="État de '+x.name+'">'+ETATS.map((t,n)=>'<button type="button" aria-pressed="'+(x.e.etat===n)+'" data-cle="'+x.cle+'" data-etat="'+n+'">'+t+'</button>').join('')+'</div>'+qui(x.e.qui,'data-qui="'+x.cle+'"','Qui s’occupe de : '+x.name)+'</div></li>').join('')+'</ul></div>'}).join('')||'<p>Aucun article dans cette vue.</p>'
+ if(retires.length)$('#cmdlignes').insertAdjacentHTML('beforeend','<div class="mag"><h3><span>Retirés de la liste depuis</span></h3><ul>'+retires.map(x=>'<li><div><strong>'+x[1]+'</strong><small class="est">'+ETATS[etatDe(x[0]).etat]+' avant d’être retiré, à annuler si besoin</small></div></li>').join('')+'</ul></div>')
+}
+async function appelCmd(l){const res=await fetch(api+'/commandes',{method:l?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:l&&JSON.stringify({lignes:l}),signal:AbortSignal.timeout(10000)});if(!res.ok)throw Error(res.status);cmd=Object.fromEntries((await res.json()).commandes.map(x=>[x.cle,x]))}
+function noter(l){for(const {cle,...x} of l)attente[cle]={...attente[cle],...x};commandes();lireCmd()}
+async function lireCmd(){if(!token||envoi)return
+ envoi=true;const lot=attente,l=Object.entries(lot).map(([cle,x])=>({cle,...x})),info=$('#cmdinfo')
+ try{if(l.length)info.textContent='Enregistrement…';attente={};const avant=cmd;cmd={...cmd};for(const x of l)cmd[x.cle]={...etatDe(x.cle),...x}
+  try{await appelCmd(l.length?l:null)}catch(e){cmd=avant;for(const k in lot)attente[k]={...lot[k],...attente[k]};throw e}
+  info.textContent='Suivi partagé, à jour'}
+ catch{info.textContent=Object.keys(attente).length?'Pas encore enregistré, nouvel essai automatique':'Suivi indisponible, nouvel essai automatique'}
+ envoi=false;commandes();if(Object.keys(attente).length&&l.length&&info.textContent.startsWith('Suivi partagé'))lireCmd()}
+setInterval(lireCmd,6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)lireCmd()})
+$('#suivi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {lines}=basket,d=b.dataset
+ if(d.vue!==undefined){vue=d.vue;commandes()}
+ else if(d.cle)noter([{cle:d.cle,etat:+d.etat,qte:+d.etat?SHOPS.flatMap(s=>lines[s]).find(x=>x.cle===d.cle).buy:''}])
+ else if(d.tout){const l=lines[d.tout].filter(x=>!etatDe(x.cle).etat);if(confirm('Marquer '+l.length+(l.length>1?' articles':' article')+' comme commandés · '+d.tout+' ?'))noter(l.map(x=>({cle:x.cle,etat:1,qte:x.buy})))}})
+$('#suivi').addEventListener('change',e=>{const d=e.target.dataset,v=e.target.value
+ if(d.qui)noter([{cle:d.qui,qui:v}]);else if(d.lot)noter(basket.lines[d.lot].map(x=>({cle:x.cle,qui:v})))})
+function mode(on){document.body.classList.toggle('suivi',on);$('h1').innerHTML=on?'Les commandes<br><em>du réveillon</em>':'Le menu<br><em>du réveillon</em>';history.replaceState(null,'',on?'?commandes':location.pathname);scrollTo(0,0);if(on&&!token&&SECURE&&!dialog.open)dialog.showModal()}
 async function sync(){
 if(!token||busy)return
 if(needDraw&&!typing())draw()
@@ -477,6 +522,6 @@ try{
 }catch(e){dirty=dirty||write;statusEl.textContent=e.message==='401'?'Code refusé. Recharger la page et se reconnecter.':/^4/.test(e.message)?'Enregistrement refusé par le serveur':'Hors connexion · nouvel essai automatique'}
 finally{busy=false}}
 setInterval(sync,6000)
-window.addEventListener('beforeunload',e=>{if(token&&(dirty||busy)){e.preventDefault();e.returnValue=''}})
-$('#filter').onclick=()=>{pending=!pending;$('#filter').textContent=pending?'Tout afficher':'À valider';update()};$('#shop').onchange=update;draw();refresh()
+window.addEventListener('beforeunload',e=>{if(token&&(dirty||busy||Object.keys(attente).length)){e.preventDefault();e.returnValue=''}})
+$('#filter').onclick=()=>{pending=!pending;$('#filter').textContent=pending?'Tout afficher':'À valider';update()};$('#shop').onchange=update;draw();refresh();if(new URLSearchParams(location.search).has('commandes'))mode(true)
 </script></html>
