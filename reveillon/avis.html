@@ -45,20 +45,20 @@ article.out{opacity:.55}
 @media(max-width:760px){#poles summary{grid-template-columns:1fr auto auto;gap:4px 12px;padding:10px 0}#poles i{grid-row:2;grid-column:1/-1}}
 #gone ul{list-style:none;margin:0;padding:0}#gone li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}#gone button{min-height:34px;padding:0 12px;font-size:14px}
 article,article.plat{grid-template-columns:88px 1fr auto}.nb{text-align:right;white-space:nowrap}.nb b{display:block;font-size:25px;line-height:1.2;color:var(--gold)}section{grid-template-columns:repeat(3,1fr)}.intro{font-size:18px;text-align:center;margin:34px auto 0;max-width:620px}#comment input{grid-column:1/-1;font-size:16px;min-height:44px}#comment label{grid-column:1/-1;margin-bottom:-6px}
-@media(max-width:760px){section{grid-template-columns:repeat(3,auto)}section b{font-size:26px}article,article.plat{grid-template-columns:72px 1fr auto}.nb b{font-size:21px}h3{font-size:19px}}#son{position:absolute;right:16px;top:14px;z-index:3;min-height:40px;padding:0 16px;font:500 13px/1 "Avenir Next",Avenir,system-ui,sans-serif;color:var(--gold);background:#0d1728e8;border:1px solid #6d6146;border-radius:20px;cursor:pointer}
+@media(max-width:760px){section{grid-template-columns:repeat(3,auto)}section b{font-size:26px}article,article.plat{grid-template-columns:72px 1fr auto}.nb b{font-size:21px}h3{font-size:19px}}#son{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top));z-index:3;min-height:40px;padding:0 16px;font:500 13px/1 "Avenir Next",Avenir,system-ui,sans-serif;color:var(--gold);background:#0d1728e8;border:1px solid #6d6146;border-radius:20px;cursor:pointer}
 #ciel{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}header>div,main{position:relative;z-index:2}
 @media(prefers-reduced-motion:no-preference){header p,h1{animation:leve 1.3s cubic-bezier(.2,.7,.2,1) both}h1{animation-delay:.15s}header h1+p{animation-delay:.45s}#stats{animation:leve 1.1s .3s cubic-bezier(.2,.7,.2,1) both}h1 em{background:linear-gradient(100deg,#ead0a0 40%,#fffdf5 50%,#ead0a0 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:reflet 7s 1.6s ease-in-out infinite}@supports(animation-timeline:view()){#items article,.boire,#mot{animation:leve linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
 @keyframes leve{from{opacity:0;transform:translateY(22px)}}@keyframes reflet{0%{background-position:100% 0}45%,100%{background-position:0 0}}@media print{#ciel,#son{display:none}}
-.qte{color:var(--gold);font-weight:600;margin:2px 0}section{display:block!important;text-align:center}section b{font-size:32px;color:var(--gold)}section p{margin:6px 0 0}.boire{border:1px solid var(--gold);border-radius:16px;padding:24px 28px;margin:22px 0 0;text-align:center;background:var(--card)}.boire h2{display:block;margin:4px 0 10px;font-size:30px;color:var(--gold)}.boire h2:before,.boire h2:after{display:none}.boire p{margin:0;color:var(--ink)}#items article{grid-template-columns:88px 1fr}@media(max-width:760px){.boire h2{font-size:25px}section b{font-size:27px}#items article{grid-template-columns:72px 1fr}}</style>
+.qte{color:var(--gold);font-weight:600;margin:2px 0}section{display:block!important;text-align:center}section b{font-size:32px;color:var(--gold)}section p{margin:6px 0 0}#stats strong{color:var(--ink)}#stats b{font-size:clamp(32px,6vw,42px)}.boire{border:1px solid var(--gold);border-radius:16px;padding:24px 28px;margin:22px 0 0;text-align:center;background:var(--card)}.boire h2{display:block;margin:4px 0 10px;font-size:30px;color:var(--gold)}.boire h2:before,.boire h2:after{display:none}.boire p{margin:0;color:var(--ink)}#items article{grid-template-columns:88px 1fr}@media(max-width:760px){.boire h2{font-size:25px}section b{font-size:27px}#items article{grid-template-columns:72px 1fr}}</style>
 <canvas id="ciel" aria-hidden="true"></canvas>
 <header><div><p>31 décembre 2026</p><h1>Le menu<br><em>du réveillon</em></h1><p>Alexandre & Jeremy · 24 convives</p></div></header>
-<main><section id="stats"><div><small>Prix global estimé</small><b>environ 550 €</b><p>Tout le buffet, la galette, la vaisselle et la décoration, pour 24 personnes, avec le champagne et le vin blanc d’Alexandre et Jeremy, comptés au plus juste. La bouteille que tu apportes n’est pas comptée.</p></div></section>
+<main><section id="stats"><div><small>Participation aux frais (PAF)</small><b>30 € par personne</b><p><strong>Ce montant ne changera pas.</strong></p><p>De leur côté, Alexandre et Jeremy prévoient environ 550 € de dépenses pour 24 personnes : buffet, galette, vaisselle, décoration, champagne et vin blanc. Ce budget peut évoluer, pas ta participation.</p></div></section>
 <div class="boire"><small>À apporter</small><h2>Viens avec la bouteille de ton choix</h2><p>Alexandre et Jeremy prévoient déjà <strong>6 bouteilles de champagne</strong> et <strong>6 bouteilles de vin blanc</strong>. Ils ne prévoient <strong>aucun alcool fort</strong>.</p></div>
 <p class="intro">Voici le buffet que nous te préparons. L’essentiel est calé, et on espère qu’il te plaira. Une petite envie ou une remarque ? Laisse-nous un mot <a href="#mot">en bas de la page</a>, on ajustera à la marge si possible.</p>
-<div class="boire"><small>En plus de la liste</small><h2>Des éléments surprises</h2><p>Ils seront ajoutés à la dernière minute. Le prix global, et donc la participation aux frais (PAF), peut encore évoluer un peu.</p></div>
+<div class="boire"><small>En plus de la liste</small><h2>Des éléments surprises</h2><p>Ils seront ajoutés à la dernière minute, sans rien changer à ta participation : elle reste à 30 €.</p></div>
 <div id="items"></div>
 <div id="mot"><h2><span>Un petit mot ?</span></h2><p>Il sera lu par Alexandre et Jeremy uniquement. Une allergie ou un régime particulier ? Dis-le nous ici.</p><form id="comment"><label for="nom">Ton prénom</label><input id="nom" required maxlength="40" autocomplete="given-name"><label for="texte">Ton message</label><textarea id="texte" required maxlength="1000" rows="5" placeholder="Par exemple : hâte d’y être, j’apporte une bouteille de rouge…"></textarea><button class="primary">Envoyer</button><small id="sent" aria-live="polite"></small></form></div>
-<footer><small>Photos d’illustration.</small></footer></main>
+<footer><small>Photos d’illustration. Musique : Le Beau Danube bleu, Johann Strauss II, par le U.S. Marine Band (domaine public).</small></footer></main>
 <script>
 const $=s=>document.querySelector(s),api='https://reveillon-2027-menu.snowline-app.workers.dev'
 // i : ligne de la liste commune · pic : case de menu-plats.jpg
@@ -78,7 +78,7 @@ const plats=[
  {i:7,q:56,u:'quarts de croque',name:'Croques truffés maison',pic:3,text:'au jambon, avec une part au jambon de poulet'},
  {i:6,q:40,u:'pièces',name:'Roulés à la saucisse',img:'menu-089111.jpg'},
  ['Fait maison et accompagnements'],
- {i:36,q:400,u:'g de pâtes',name:'Salade de pâtes au saumon',img:'menu-pates.jpg',text:'crème, aneth et citron'},
+ {i:36,q:400,u:'g de pâtes',name:'Salade de pâtes au saumon',img:'menu-salade-saumon.jpg',text:'crème, aneth et citron'},
  {i:4,q:24,u:'parts',name:'Cakes thon et olives',pic:2,text:'faits maison'},
  {i:9,q:700,u:'g',name:'Fromages',img:'menu-fromage.jpg'},
  {i:38,q:3,u:'baguettes',name:'Baguettes',img:'menu-baguette.jpg'},
@@ -107,17 +107,19 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const c=$('#ciel'),x=c.getContext('2d'),head=$('header'),R=(a,b)=>a+Math.random()*(b-a),tons=['255,236,196','227,198,143','255,250,238','240,205,140']
  let W,H,or=[],feux=[],fusees=[],avant=0,prochain=500,tour=0,haut=scrollY
  const grain=()=>({x:R(0,W),y:R(0,H),r:R(.5,1.7),v:R(5,16),d:R(0,6.3),s:R(.6,1.8),t:tons[Math.random()*4|0]})
- // Sons fabriqués par le navigateur, sans fichier : souffle de la fusée, détonation feutrée, crépitement.
- let son=null,bruit,sortie,coupe=false;try{coupe=localStorage.getItem('avis31-son')==='non'}catch{}
+ // Musique et vraies détonations, au premier toucher : les navigateurs interdisent le son avant.
+ let son=null,feuxSon,sortie,coupe=false,dernier=0,varie=0;try{coupe=localStorage.getItem('avis31-son')==='non'}catch{}
  const bouton=document.createElement('button');bouton.type='button';bouton.id='son';document.body.append(bouton)
  const actif=()=>son&&son.state==='running'&&!coupe
  const libelle=()=>{bouton.textContent=actif()?'Couper le son':'Activer le son'}
- const prepare=s=>{bruit=s.createBuffer(1,s.sampleRate*2,s.sampleRate);const d=bruit.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const lim=s.createDynamicsCompressor();sortie=s.createGain();sortie.gain.value=.55;sortie.connect(lim).connect(s.destination)}
- const souffle=(s,t,duree,type,f1,f2,vol,pan,attaque)=>{const b=s.createBufferSource(),f=s.createBiquadFilter(),g=s.createGain(),p=s.createStereoPanner();b.buffer=bruit;f.type=type;f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+duree);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+attaque);g.gain.exponentialRampToValueAtTime(.0001,t+duree);p.pan.value=pan;b.connect(f).connect(g).connect(p).connect(sortie);b.start(t,Math.random());b.stop(t+duree)}
- const depart=(s,t,pan)=>souffle(s,t,.9,'bandpass',500,1900,.05,pan,.5)
- const detonation=(s,t,pan)=>{const o=s.createOscillator(),g=s.createGain();o.frequency.setValueAtTime(105,t);o.frequency.exponentialRampToValueAtTime(38,t+.45);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g).connect(sortie);o.start(t);o.stop(t+.75)
-  souffle(s,t,1.5,'lowpass',1300,140,.4,pan,.012);for(let i=0;i<16;i++)souffle(s,t+.35+Math.random()*1.1,.05,'highpass',3200,5200,.03+Math.random()*.05,pan,.004)}
- const reveiller=()=>{if(coupe||son?.state==='running')return;if(!son){const A=window.AudioContext||window.webkitAudioContext;if(!A)return bouton.remove();son=new A();prepare(son);son.onstatechange=libelle}son.resume().then(libelle,()=>{})}
+ const lire=f=>fetch(f).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}),fichiers=coupe?null:[lire('valse.m4a'),lire('feux.m4a')];fichiers?.forEach(p=>p.catch(()=>{}))
+ const charger=(s,f,i)=>(fichiers?.[i]||lire(f)).catch(()=>lire(f)).then(b=>new Promise((ok,non)=>s.decodeAudioData(b,ok,non)))
+ const prepare=s=>{const lim=s.createDynamicsCompressor();sortie=s.createGain();sortie.gain.value=.9;sortie.connect(lim).connect(s.destination)
+  charger(s,'feux.m4a',1).then(b=>{feuxSon=b}).catch(()=>{})
+  charger(s,'valse.m4a',0).then(b=>{const m=s.createBufferSource(),g=s.createGain();m.buffer=b;m.loop=true;m.loopStart=.06;m.loopEnd=Math.min(64.6,b.duration);g.gain.setValueAtTime(.0001,s.currentTime);g.gain.exponentialRampToValueAtTime(.5,s.currentTime+1.2);m.connect(g).connect(sortie);m.start(0,.06)}).catch(()=>{})}
+ const detonation=(s,t,pan)=>{if(!feuxSon||t-dernier<.16)return;dernier=t;varie=(varie+1+(Math.random()*4|0))%6;const b=s.createBufferSource(),g=s.createGain(),p=s.createStereoPanner?.();b.buffer=feuxSon;b.playbackRate.value=R(.9,1.08);g.gain.value=R(.4,.62);b.connect(g);if(p){p.pan.value=pan*.7;g.connect(p).connect(sortie)}else g.connect(sortie);b.start(t,varie*2.8,2.75)}
+ const bouquet=()=>{const bas=head.getBoundingClientRect().bottom;if(bas<H*.3)return;for(let i=0;i<6;i++)fusees.push({x:W*(.38+.1*i)+R(-12,12),y:bas*.72,but:bas*R(.1,.4),attente:.5+i*.24})}
+ const reveiller=()=>{if(coupe||son?.state==='running')return;if(!son){const A=window.AudioContext||window.webkitAudioContext;if(!A)return bouton.remove();son=new A();prepare(son);son.onstatechange=libelle;bouquet()}son.resume().then(libelle,()=>{})}
  bouton.onclick=e=>{e.stopPropagation();if(actif()){coupe=true;son.suspend()}else{coupe=false;reveiller()}try{localStorage.setItem('avis31-son',coupe?'non':'oui')}catch{}libelle()}
  for(const g of ['click','touchend','keydown'])addEventListener(g,e=>{if(e.target!==bouton)reveiller()},{passive:true})
  document.addEventListener('visibilitychange',()=>{if(son&&!coupe)document.hidden?son.suspend():son.resume().catch(()=>{})})
@@ -129,10 +131,10 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   for(const p of or){p.y+=p.v*dt;p.x+=Math.sin(tour*.5+p.d)*5*dt;if(p.y>H+4){p.y=-4;p.x=R(0,W)}const a=.12+.5*Math.pow(.5+.5*Math.sin(tour*p.s+p.d),3);x.fillStyle='rgba('+p.t+','+a*.22+')';x.beginPath();x.arc(p.x,p.y,p.r*3,0,6.3);x.fill();x.fillStyle='rgba('+p.t+','+a+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()}
   const bas=head.getBoundingClientRect().bottom,glisse=haut-scrollY;haut=scrollY;for(const p of feux)p.y+=glisse;for(const f of fusees){f.y+=glisse;f.but+=glisse}
   x.globalCompositeOperation='lighter'
-  if((prochain-=dt*1000)<0){prochain=R(1500,3000);if(bas>H*.3){const h=Math.random(),n=h<.18?3:h<.5?2:1;for(let i=0;i<n;i++)fusees.push({x:R(W*.36,W*.95),y:bas*.72,but:bas*R(.12,.45),attente:i*R(.18,.4)})}}
+  if((prochain-=dt*1000)<0){prochain=R(850,1900);if(bas>H*.3){const h=Math.random(),n=h<.2?3:h<.55?2:1;for(let i=0;i<n;i++)fusees.push({x:R(W*.36,W*.95),y:bas*.72,but:bas*R(.12,.45),attente:i*R(.18,.4)})}}
   x.lineCap='round';x.lineWidth=1.4
-  fusees=fusees.filter(f=>{if((f.attente-=dt)>0)return true;if(!f.partie){f.partie=1;if(actif())depart(son,son.currentTime,f.x/W*1.4-.7)}const y=f.y;f.y-=Math.max(60,(f.y-f.but)*2.4)*dt;x.strokeStyle='rgba(255,236,196,.6)';x.beginPath();x.moveTo(f.x,y+12);x.lineTo(f.x,f.y);x.stroke();if(f.y>f.but+2)return true;eclat(f.x,f.y);if(actif())detonation(son,son.currentTime+.06,f.x/W*1.4-.7)})
-  feux=feux.filter(p=>{p.age+=dt;const k=1-p.age/p.vie;if(k<=0)return false;const ralenti=Math.exp(-1.7*dt);p.vx*=ralenti;p.vy=p.vy*ralenti+26*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;x.strokeStyle='rgba('+p.t+','+k*k*.9+')';x.beginPath();x.moveTo(p.x-p.vx*.12,p.y-p.vy*.12);x.lineTo(p.x,p.y);x.stroke();x.fillStyle='rgba(255,250,238,'+k*(.55+.45*Math.sin(p.age*22+p.vx))+')';x.beginPath();x.arc(p.x,p.y,1.3,0,6.3);x.fill();return true})
+  fusees=fusees.filter(f=>{if((f.attente-=dt)>0)return true;const y=f.y;f.y-=Math.max(60,(f.y-f.but)*2.4)*dt;x.strokeStyle='rgba(255,236,196,.6)';x.beginPath();x.moveTo(f.x,y+12);x.lineTo(f.x,f.y);x.stroke();if(f.y>f.but+2)return true;eclat(f.x,f.y);if(actif())detonation(son,son.currentTime+.03,f.x/W*1.4-.7)})
+  feux=feux.filter(p=>{p.age+=dt;const k=1-p.age/p.vie;if(k<=0)return false;const ralenti=Math.exp(-1.7*dt);p.vx*=ralenti;p.vy=p.vy*ralenti+26*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;x.strokeStyle='rgba('+p.t+','+k*k*.9*Math.min(1,.12+p.age*5)+')';x.beginPath();x.moveTo(p.x-p.vx*.12,p.y-p.vy*.12);x.lineTo(p.x,p.y);x.stroke();x.fillStyle='rgba(255,250,238,'+k*Math.min(1,p.age*4)*(.55+.45*Math.sin(p.age*22+p.vx))+')';x.beginPath();x.arc(p.x,p.y,1.3,0,6.3);x.fill();return true})
   x.globalCompositeOperation='source-over'
   requestAnimationFrame(image)}
  taille();addEventListener('resize',taille);requestAnimationFrame(t=>{avant=t;image(t)})
