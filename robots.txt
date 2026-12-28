@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jmullerpro-hub.github.io/sitemap.xml
+Sitemap: https://skisnowline.com/sitemap.xml
