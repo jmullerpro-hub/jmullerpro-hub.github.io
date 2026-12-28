@@ -137,8 +137,8 @@ const rows=[
   picard('084551','buche-glacee-vanille-chocolat',{size:8,p:799,web:799,vu:1,g8:425,img:'menu-084551.jpg',note:'Bûche glacée vanille, chocolat, noisette · 8 parts · 425 g'}),
   picard('010291','buche-patissiere-chocolat-vanille',{size:8,p:1999,web:1999,vu:1,g8:500,img:'menu-010291.jpg',note:'Bûche pâtissière mousse chocolat-vanille · 8 parts · 500 g'})]},
  {name:'Fruits frais',q:0,u:' g',opts:[carrefour({size:1000,p:250,etat:'web',img:N+'c7c22640690e3435a01d46f2e85f0319/p_200x200/3523680471375-0.jpg',url:'clementine-agroecologie-filiere-qualite-carrefour-3523680471375',note:'Clémentines Filière Qualité Carrefour · filet de 1 kg · facultatif'})]},
- {name:'Champagne',q:6,u:' bouteilles',opts:[{shop:'Boissons',size:1,pack:'bouteille',many:'bouteilles',p:0,etat:'vide',img:'menu-champagne.jpg',note:'Apporté par Alexandre et Jeremy · prix par bouteille à saisir'}]},
- {name:'Vin blanc',q:6,u:' bouteilles',opts:[{shop:'Boissons',size:1,pack:'bouteille',many:'bouteilles',p:0,etat:'vide',img:'menu-vin.jpg',note:'Apporté par Alexandre et Jeremy · photo d’illustration · prix par bouteille à saisir'}]}
+ {name:'Champagne',q:6,u:' bouteilles',opts:[{shop:'Boissons',size:1,pack:'bouteille',many:'bouteilles',p:833,etat:'est',img:'menu-champagne.jpg',note:'Apporté par Alexandre et Jeremy · environ 100 € pour les 12 bouteilles, sans doute sous-estimé : prix par bouteille à préciser'}]},
+ {name:'Vin blanc',q:6,u:' bouteilles',opts:[{shop:'Boissons',size:1,pack:'bouteille',many:'bouteilles',p:833,etat:'est',img:'menu-vin.jpg',note:'Apporté par Alexandre et Jeremy · photo d’illustration · environ 100 € pour les 12 bouteilles, sans doute sous-estimé : prix par bouteille à préciser'}]}
 ]
 const CAKE=17,CAKE_MILK=21,CAKE_END=25,HAM=25,CHICKEN=26,BREAD=27,GALETTE=29,TABLE=30,PEOPLE=24,SANS_PORC=3
 // Ordre d’affichage. La fiche « Ingrédients » suit la section maison
@@ -231,6 +231,7 @@ try{state=migrate(JSON.parse(localStorage.getItem(key)));wasOld=older
  // Une seule fois : une liste gardée avec deux Poilâne passe à la brioche pour le saumon
  if(!localStorage.getItem('menu31-choix-2812b')){[[15,32],[16,1]].forEach(([i,q])=>{state[i].q=q;state[i].v=false});if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-2812b','1')}
  if(!localStorage.getItem('menu31-choix-2812c')){[[1,48],[2,36],[3,48],[6,40],[10,400],[11,400],[12,500],[28,48],[30,48],[31,48],[32,24],[33,24],[36,400],[37,1]].forEach(([i,q])=>{state[i].q=q;state[i].v=false});if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-2812c','1')}
+ if(!localStorage.getItem('menu31-choix-2812d')){[41,42].forEach(i=>{if(state[i]&&!state[i].p)state[i].p=833});if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-2812d','1')}
 }catch{}
 const api='https://reveillon-2027-menu.snowline-app.workers.dev'
 let token='',rev=0,dirty=false,busy=false,base=null,needDraw=false,live={},liveDate=''
