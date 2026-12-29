@@ -1,19 +1,36 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>SnowLine : Ton bilan de journée de ski</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1d3d63"><title>SnowLine : Ta journée de ski, à&nbsp;revivre</title>
+<link rel="icon" href="../assets/favicon.png">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a1430;color:#fff;font:17px/1.45 -apple-system,sans-serif;text-align:center}
-main{max-width:340px;padding:32px 24px}
-img{width:88px;height:88px;border-radius:20px}
-h1{font-size:28px;line-height:1.2;margin:20px 0 10px}
-p{color:#c7d3ee;margin:0 0 18px}
-a.bouton{display:block;background:#2f8fff;color:#fff;text-decoration:none;font-weight:700;padding:16px;border-radius:14px;margin:26px 0 22px}
-small a{color:#8fa4cf}
-</style></head><body><main>
-<img src="icone.png" alt="">
-<h1>Ton bilan de journée de ski</h1>
+:root{--navy:#0b2540;--sub:#3a5271;--blue:#1665d8;--speed:linear-gradient(90deg,#2d7bff 0%,#2ec4ff 34%,#ffd23f 68%,#ff4d3d 100%);
+--serif:ui-serif,"New York","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--navy);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-align:center;background:#1d3d63}
+.mtn{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;background:#1d3d63 url(../assets/hero-m.webp) 50% 30%/cover no-repeat}
+main{max-width:430px;margin:0 auto;padding:14px 14px 0;overflow:hidden}
+.marque{display:flex;align-items:center;justify-content:center;gap:9px;color:#fff;font-family:var(--serif);font-size:22px;text-shadow:0 2px 10px rgba(6,30,70,.5)}
+.marque img{width:34px;height:34px;border-radius:9px}
+.carte{margin-top:12px;padding:20px 20px 16px;border-radius:26px;background:rgba(245,249,253,.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 18px 44px rgba(6,30,70,.32),inset 0 0 0 1px rgba(255,255,255,.7)}
+h1{font:400 30px/1.12 var(--serif);letter-spacing:-.012em;margin:0 0 8px}
+h1 em{font-style:normal;color:var(--blue)}
+p{margin:0;color:var(--sub)}
+.offre{margin-top:14px;padding-top:13px;border-top:1px solid rgba(11,37,64,.13)}
+.offre:before{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--speed);margin:0 auto 9px}
+.offre b{display:block;font:400 23px/1.2 var(--serif);color:var(--navy)}
+.offre span{font-size:13px}
+.bouton{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:14px;border-radius:16px;background:linear-gradient(135deg,#1665d8,#1f8bff);color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 28px rgba(22,101,216,.38)}
+.tel{width:min(74%,290px);margin:20px auto 0;display:block;filter:drop-shadow(0 22px 34px rgba(4,18,44,.45))}
+footer{position:relative;margin:0 -14px;padding:16px;background:#0b2540;color:#b9cbe6;font-size:13px}
+footer a{color:#dcebff}
+</style></head><body><div class="mtn"></div><main>
+<div class="marque"><img src="../assets/icon.png" alt="">SnowLine</div>
+<div class="carte">
+<h1>Ta journée de ski, <em>à&nbsp;revivre</em></h1>
 <p>Distance, vitesse, meilleures descentes, replay et montagne en 3D.</p>
-<p><strong>12 mois de Premium offerts</strong> pour les nouveaux téléchargements éligibles jusqu’au 30 janvier 2027 inclus.</p>
+<div class="offre"><b>12 mois de Premium offerts</b><span>pour les nouveaux téléchargements éligibles<br>jusqu’au 30 janvier 2027 inclus.</span></div>
 <a class="bouton" href="https://apps.apple.com/app/apple-store/id6756065022?pt=128341870&amp;ct=meta-ads-journee&amp;mt=8">Télécharger sur l’App Store</a>
-<small>iPhone · <a href="../confidentialite.html">Confidentialité</a></small>
+</div>
+<svg class="tel" viewBox="0 0 474 990" role="img" aria-label="Replay 3D d’une descente dans SnowLine"><defs><clipPath id="e"><rect x="17" y="17" width="440" height="956" rx="62"/></clipPath></defs><image clip-path="url(#e)" href="../assets/2.3/scr-03.jpg" x="17" y="17" width="440" height="956" preserveAspectRatio="xMidYMid slice"/><image href="../assets/iphone-frame.webp" width="474" height="990"/></svg>
+<footer>iPhone · <a href="../confidentialite.html">Confidentialité</a></footer>
 </main></body></html>
