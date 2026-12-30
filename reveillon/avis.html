@@ -105,8 +105,8 @@ const $=s=>document.querySelector(s),api='https://reveillon-2027-menu.snowline-a
 // i : ligne de la liste commune · pic : case de menu-plats.jpg
 const plats=[
  ['Buffet froid'],
- {i:0,b:1,q:48,u:'toasts',name:'Toasts foie gras',pic:0,pain:27,alt:0,text:'bloc avec morceaux'},
- {i:1,b:1,q:48,u:'toasts',name:'Toasts saumon fumé',pic:1,pain:28,alt:0,text:'saumon fumé de Norvège'},
+ {i:0,b:1,q:69,fixe:1,u:'toasts',name:'Toasts foie gras',pic:0,pain:27,alt:0,text:'bloc avec morceaux'},
+ {i:1,b:1,q:69,fixe:1,u:'toasts',name:'Toasts saumon fumé',pic:1,pain:28,alt:0,text:'saumon fumé de Norvège'},
  {i:2,b:1,q:40,fixe:1,u:'crevettes',name:'Crevettes décortiquées',pic:9},
  {i:3,b:1,q:50,fixe:1,u:'mini-sandwichs',name:'Pain surprise',img:'menu-089131.jpg'},
  {i:12,q:600,u:'g',name:'Rillettes de thon maison',img:'menu-thon.jpg'},
@@ -128,7 +128,7 @@ const plats=[
  {i:15,q:32,fixe:1,u:'macarons',name:'Macarons',pic:11,text:'quatre parfums'},
  {i:29,q:2,fixe:1,u:'galettes',name:'Galettes des rois',img:'menu-galette.jpg',text:'artisanales, à partager'},
 ]
-// Les plats seulement : quantités de la liste commune, sans prix par produit. Un plat mis à 0 dans la liste commune disparaît.
+// Les plats seulement : sans quantité ni prix par produit, seul le total des bouchées est annoncé. Un plat mis à 0 dans la liste commune disparaît.
 function draw(list){
  // Bouchées salées comptées à la pièce, pour 23 convives
  const pieces=plats.reduce((a,p)=>a+(p.b&&(!list||list[p.i]?.q)?p.fixe?p.q:list?.[p.i]?.q??p.q:0),0),n=Math.floor(pieces/23),arrondi=Math.round(pieces/23)
@@ -136,9 +136,8 @@ function draw(list){
  $('#items').innerHTML=plats.map(p=>{
   if(Array.isArray(p))return '<h2><span>'+p[0]+'</span></h2>'
   if(list&&!list[p.i]?.q)return ''
-  const q=p.fixe?p.q:list?.[p.i]?.q??p.q,qte=p.u==='g'&&q>=1000?(q/1000).toLocaleString('fr-FR')+' kg':q.toLocaleString('fr-FR')+' '+p.u
   const detail=[p.text,p.pain?((list?.[p.pain]?.alt??p.alt)===1?'sur brioche':'sur pain Poilâne'):''].filter(Boolean).join(' · ')
-  return '<article class="plat"><div class="pic'+(p.img?' plat':'')+'"'+(p.img?'':' style="background-position:'+p.pic%4*100/3+'% '+Math.floor(p.pic/4)*50+'%"')+'>'+(p.img?'<img alt="" src="'+p.img+'">':'')+'</div><div class="desc"><h3>'+p.name+'</h3>'+'<div class="qte">'+qte+'</div>'+(detail?'<div class="sum">'+detail+'</div>':'')+'</div></article>'}).join('')
+  return '<article class="plat"><div class="pic'+(p.img?' plat':'')+'"'+(p.img?'':' style="background-position:'+p.pic%4*100/3+'% '+Math.floor(p.pic/4)*50+'%"')+'>'+(p.img?'<img alt="" src="'+p.img+'">':'')+'</div><div class="desc"><h3>'+p.name+'</h3>'+(detail?'<div class="sum">'+detail+'</div>':'')+'</div></article>'}).join('')
 }
 draw()
 fetch(api+'/avis',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():{}).then(d=>{if(d.quantites)draw(d.quantites)}).catch(()=>{})
