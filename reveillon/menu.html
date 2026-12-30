@@ -67,8 +67,9 @@ body:not(.magasin) #magasin,.magasin main>:not(nav,#magasin),.magasin nav>:not(#
 <nav><button class="primary" id="login">Liste partagée</button><button id="refresh">Rafraîchir les prix</button><button onclick="courses()" id="versmag">Courses au magasin</button><button onclick="mode(true)">Suivi des commandes</button><button onclick="pick('',1)">Liste de courses</button><button id="retour" onclick="mode(false)">Voir le menu</button><a href="#mot">Commentaires</a><small id="status">Sur cet appareil</small></nav>
 <div id="magasin"><div id="magtop"></div><p id="magconnex">Sans le code, tes coches restent sur ce téléphone. <button type="button" id="maglogin">Partager avec Alexandre et Jeremy</button></p>
 <div class="magopt"><small id="maginfo" aria-live="polite"></small><button type="button" id="magcacher">Cacher les articles pris</button></div>
-<div class="magbudget"></div><h2>Carrefour</h2><div id="maglignes"></div><h2>Les autres boutiques</h2>
-<div id="magautres"></div><p><small>Touche un article pour le cocher, touche-le encore pour annuler. Les prix sont ceux lus sur carrefour.fr le 30 décembre, à confirmer en magasin. ≈ prix estimé.</small></p></div>
+<div class="magbudget"></div><h2>À retirer demain matin</h2><div id="magretrait"></div>
+<h2>Carrefour, c’est fait</h2><div id="maglignes"></div><h2>Déjà là</h2>
+<div id="magautres"></div><p><small>Touche un article pour le cocher, touche-le encore pour annuler. Prix des tickets du 28 au 30 décembre, remises déduites. ≈ prix estimé.</small></p></div>
 <div id="suivi"><p id="cmdvide">Ouvre « Liste partagée » avec votre code : les quantités et l’état des commandes sont communs à Alexandre et Jeremy.</p><div id="cmdliste" hidden>
 <div class="magbudget"></div>
 <div id="cmdbilan"></div><small id="cmdinfo" aria-live="polite"></small><div class="tabs" id="cmdvues"></div><div id="cmdlignes"></div><p><small>La décoration est déjà achetée. ≈ prix estimé ou à confirmer. Les quantités suivent la liste commune : pour en changer une, passe par « Voir le menu ».</small></p></div></div>
@@ -150,7 +151,7 @@ const rows=[
  {name:'Verres jetables',q:48,u:' verres',opts:[carrefour({size:20,p:149,etat:'web',jour:'30/12/2026',img:N+'0e7cd96a65ce43ab860fccb0d9920ff7/p_200x200/3616958250229_0.jpg',url:'gobelets-en-carton-25cl-carrefour-home-3616958250229',note:'Gobelets en carton blancs 25 cl · lot de 20 · 2 par personne'})]},
  {name:'Coupes à champagne',q:24,u:' coupes',opts:[carrefour({size:10,p:259,etat:'web',img:M+'c7bfd1d022f442d7910536da1daa56c8/p_200x200/8033087271126_0.jpg',url:'flutes-a-champagne-reutilisable-13cl-smart-8033087271126',note:'Flûtes en plastique transparent 13 cl · lot de 10 · 1 par personne'})]},
  {name:'Couverts jetables',q:24,u:' couverts',opts:[carrefour({size:20,pack:'20 fourchettes, 20 couteaux et 20 cuillères',p:507,etat:'web',jour:'30/12/2026',img:M+'4f534a5a2c874f84b7099f83fe76b99c/p_200x200/3617702091235_0.jpg',url:'fourchettes-papier-x20-16cm-carrefour-home-3617702091235',note:'En papier 16 cm · fourchettes, couteaux et cuillères, 1,69 € chaque lot de 20'})]},
- {name:'Décoration',q:1,u:' lot',fait:1,opts:[{shop:'Déjà acheté',size:1,pack:'commande',many:'commandes',p:4467,etat:'achete',img:'menu-fete.jpg',note:'Commande livrée · guirlande lumineuse 8,99 €, tissu satiné blanc 18,19 €, nappe noire 17,49 €'}]},
+ {name:'Décoration',q:1,u:' lot',fait:1,opts:[{shop:'Déjà acheté',size:1,pack:'commande',many:'commandes',p:2718,etat:'achete',img:'menu-fete.jpg',note:'Commande livrée · guirlande lumineuse 8,99 €, tissu satiné blanc 18,19 € · nappe noire (17,49 €) remboursée'}]},
  {name:'Mini-feuilletés variés',q:0,opts:[picard('089060','30-mini-feuilletes-saveurs-soleil',{size:30,p:499,web:499,vu:1,img:'menu-089060.jpg',note:'Saveurs du soleil · 30 pièces, quatre recettes italiennes',promo:'3,99 € avec la carte Picard&Nous jusqu’au 03/01, non déduit'})]},
  {name:'Salade de pâtes au saumon',q:400,u:' g',opts:[carrefour({size:500,p:185,etat:'web',jour:'30/12/2026',img:'menu-salade-saumon.jpg',illus:1,url:'pates-penne-rigate-de-cecco-8001250120410',note:'Penne rigate De Cecco · paquet de 500 g · poids de pâtes sèches'})]},
  {name:'Garniture de la salade de pâtes',q:1,u:' garniture',opts:[carrefour({size:1,pack:'garniture',many:'garnitures',p:360,etat:'web',jour:'30/12/2026',pic:1,parts:[['Crème fraîche épaisse','20 cl',185,'creme-fraiche-epaisse-etrez-3286151120201'],['Aneth frais','11 g',175,'aneth-fraiche-zero-pesticide-les-crudettes-3701035102451']],url:'creme-fraiche-epaisse-etrez-3286151120201',note:'Recette de Jeremy : saumon, crème, aneth ou ciboulette, citron · dosages proposés, à ajuster au goût'})]},
@@ -175,11 +176,14 @@ const rows=[
  {name:'Papier toilette',q:1,u:' paquets',opts:[carrefour({size:1,pack:'paquet de 12',many:'paquets de 12',p:479,etat:'web',jour:'30/12/2026',img:M+'0b0f2ef37eae4321a419ce10c4c71091/p_200x200/3560070150403_1_h.jpeg',url:'papier-toilette-blanc-ultra-confort-triple-epaisseurs-carrefour-essential-3560070150403',note:'Ultra confort triple épaisseur · 12 rouleaux'})]},
  {name:'Sacs poubelle',q:1,u:' rouleaux',opts:[carrefour({size:1,pack:'rouleau de 10',many:'rouleaux de 10',p:299,etat:'web',jour:'30/12/2026',img:M+'d4bc99eff989421f8d32c7e71ca098ea/p_200x200/04008871217691_A1N1_s02.jpeg',url:'sac-poubelle-ultra-resistant-50l-avec-liens-pratique-handy-bag-4008871217691',note:'Handy Bag ultra-résistant · 50 L · 10 sacs'})]},
  {name:'Moules à cake',q:2,u:' moules',opts:[carrefour({size:1,pack:'moule',many:'moules',p:595,etat:'web',jour:'30/12/2026',img:M+'85ae20bca17c461e95e5f04f1bca5957/p_200x200/3616474426658_0.jpg',url:'moule-a-cake-acier-rectangulaire-25x10cm-revetement-anti-adhesif-carrefour-home-3616474426658',note:'Carrefour Home · acier anti-adhésif 25 × 10 cm · à vérifier à la maison'})]},
- {name:'Bière Affligem',q:1,u:' pack',opts:[carrefour({size:1,pack:'pack de 20',many:'packs de 20',p:1565,etat:'web',jour:'30/12/2026',img:M+'af91532591374877a19f709e9c27e9ca/p_200x200/03119780259762_H1R1_s56.png',url:'biere-blonde-d-abbaye-6-7-affligem-3119780259762',note:'Blonde d’abbaye · 20 bouteilles de 25 cl'})]}
+ {name:'Bière Affligem',q:1,u:' pack',opts:[carrefour({size:1,pack:'pack de 20',many:'packs de 20',p:1565,etat:'web',jour:'30/12/2026',img:M+'af91532591374877a19f709e9c27e9ca/p_200x200/03119780259762_H1R1_s56.png',url:'biere-blonde-d-abbaye-6-7-affligem-3119780259762',note:'Blonde d’abbaye · 20 bouteilles de 25 cl'})]},
+ {name:'Piles et produits d’entretien',q:1,u:' lot',opts:[{shop:'Carrefour',size:1,pack:'lot',many:'lots',p:2188,paye:2188,ticket:'30/12/2026',etat:'donne',pic:8,note:'10 piles 11,29 €, brosse détachante 4,95 €, papier humide 3,49 €, produit WC 2,15 €'}]},
+ {name:'Pavé de la Nation',q:1,u:' pain',opts:[{shop:'Boulangerie',size:1,pack:'pain',many:'pains',p:240,paye:240,ticket:'28/12/2026',etat:'donne',img:'menu-poilane.jpg',note:'Boulangerie B&S Nation · acheté avec la galette'}]},
+ {name:'Moutarde et beurre',q:1,u:' lot',opts:[{shop:'Carrefour',size:1,pack:'lot',many:'lots',p:720,paye:720,ticket:'30/12/2026',etat:'donne',pic:8,note:'Moutarde mi-forte 2,25 €, beurre moulé 500 g 4,95 €'}]}
 ]
 const CAKE=17,CAKE_MILK=21,CAKE_END=25,HAM=25,CHICKEN=26,BREAD=27,GALETTE=29,TABLE=30,PEOPLE=23,SANS_PORC=3
 // Ordre d’affichage. La fiche « Ingrédients » suit la section maison
-const LAYOUT=[['Buffet froid',[0,27,1,28,2,3,12,10,11,14,13]],['Buffet chaud',[5,7,6,35,8]],['Fait maison et accompagnements',[36,37,4,9,38,16]],['Desserts',[39,15,29,40]],['Boissons',[41,42,56]],['Table et décoration',[30,31,32,33,43,34]],['Courses en plus',[44,45,46,47,48,49,50,51,52,53,54,55]]]
+const LAYOUT=[['Buffet froid',[0,27,1,28,2,3,12,10,11,14,13]],['Buffet chaud',[5,7,6,35,8]],['Fait maison et accompagnements',[36,37,4,9,38,16]],['Desserts',[39,15,29,40]],['Boissons',[41,42,56]],['Table et décoration',[30,31,32,33,43,34]],['Courses en plus',[44,45,46,47,48,49,50,51,52,53,54,55,57,58,59]]]
 const place0=i=>{const s=LAYOUT.findIndex(x=>x[1].includes(i));return s<0?290:s*100+LAYOUT[s][1].indexOf(i)+1}
 // Catégorie de coût : les ingrédients sont comptés avec le plat
 const category=i=>[16,25,26].includes(i)?1:i>=17&&i<=24?2:LAYOUT.findIndex(x=>x[1].includes(i))
@@ -230,11 +234,28 @@ function restore(i){
 function putBack(i){state[i].q={8:40,35:30,39:24,40:1000}[i]||rows[i].q||1;state[i].v=false;if(i===36)state[37].q=advised(37);draw();save()}
 function reset(i){restore(i);draw();save()}
 const clone=x=>JSON.parse(JSON.stringify(x))
-const defaults=()=>rows.map((r,i)=>({q:r.q,p:r.opts[first(r)].p,v:false,alt:first(r),...(weights[i]?{grams:weights[i]}:{}),...(i===7?{milk:108,cheese:515,ml:1000,gr:933}:{}),...(r.fait?{v:true}:{})}))
+const defaults=()=>rows.map((r,i)=>({q:r.q,p:r.opts[first(r)].p,v:false,alt:first(r),...(weights[i]?{grams:weights[i]}:{}),...(i===7?{milk:108,cheese:759,ml:1000,gr:933}:{}),...(r.fait?{v:true}:{})}))
 // Reprend une liste enregistrée par une version précédente. Un prix saisi à la main est conservé.
 const OLD=[[],[],0,[],[],[],[],[169,205],[],0,[],[],[374,369],[205],[],[],[],[],[],[169],[469],[105],[179],[89],[]]
 // Anciens prix des produits Carrefour Extra remplacés
 const REPLACED={27:[749],28:[749],2:[599,4500],37:[0,320],8:[570],12:[418,374,576,1223,1432],16:[1500],9:[1220,300],10:[245,165],11:[245,159],13:[229,205],20:[489,469,565],14:[689],33:[297],38:[99],7:[159],17:[100],18:[32],19:[179],21:[108],22:[209],23:[95],24:[165],25:[295],26:[175],36:[99]}
+// Montants des tickets du 28 au 30/12/2026, remises déduites. p : prix d’un lot. Un ancien prix gardé en mémoire est remplacé.
+;(REPLACED[34]??=[]).push(4467)
+const T='30/12/2026',MAISON='Déjà à la maison',PAYES={
+0:{p:1498,note:'Delpeyrat · bloc avec morceaux 300 g'},1:{p:1089,note:'Norvège · 8 tranches · 290 g'},2:{kg:0,g:125,pack:'20 pièces',p:680,note:'Picard · crevettes tropicales ASC · 2 sachets de 20'},
+3:{p:1599},5:{p:699},6:{p:499},15:{p:580},8:{shop:'Picard',size:40,p:540,note:'Picard · mini-acras de morue · 2 sachets de 40',q:80},
+7:{p:197,note:'2 paquets de tranches maxi, 550 g et 825 g'},9:{shop:'Carrefour',p:3303,note:'Cantal, morbier et ossau-iraty, rayon à la coupe Carrefour'},
+12:{p:1075,parts:[['Madame Loïk nature','180 g · 1 pot',209,'',1],['Thon au naturel','3 boîtes de 140 g',518,'',1],['Ciboulette fraîche','1 botte',75,'',2],['Citrons jaunes','500 g · 1 filet',99,'',2]],note:'Maison · Madame Loïk, thon, ciboulette et citron · le gros pot de Jeremy complète'},
+14:{p:462},17:{p:0},18:{p:85},19:{p:199},20:{p:0},21:{p:130},22:{p:517},23:{p:129},24:{p:0,note:'Compris dans les 2 sachets de 750 g des croques'},25:{size:8,p:271,note:'Jambon de Paris · 2 paquets de 8 tranches'},26:{p:175},
+30:{p:1588,note:'Assiettes de deux tailles · 4 paquets'},31:{size:48,pack:'2 paquets',p:478,note:'Gobelets noirs 25 cl · 2 paquets'},32:{p:259},33:{pack:'20 fourchettes',p:129,note:'Fourchettes en bois · couteaux et cuillères déjà à la maison'},
+36:{p:109,note:'Penne rigate · 500 g'},37:{p:239,parts:[['Crème fraîche épaisse','45 cl',239,''],['Aneth frais','déjà à la maison',0,'']],note:'Recette de Jeremy : saumon, crème, aneth ou ciboulette, citron'},38:{p:0},
+43:{size:7,pack:'7 plateaux',p:517,note:'Plateaux argentés · 2 lots de 2 et 1 lot de 3',name:'Plateaux de présentation argentés',q:7},44:{p:315,note:'Mayonnaise Maille Fins Gourmets · 320 g'},45:{p:299,note:'Confit d’oignons'},46:{p:0},47:{pack:'100 serviettes',p:348,note:'50 en couleur et 50 blanches'},48:{p:145,note:'Pics à cocktail'},
+49:{p:279,note:'Papier cuisson'},50:{p:122,note:'Film étirable · 30 m'},51:{p:0},52:{p:415,note:'3 rouleaux'},53:{pack:'paquet de 6',p:475,note:'Lotus · 6 rouleaux'},54:{p:315,note:'10 sacs de 50 L'},55:{p:0},56:{p:1729}}
+for(const i in PAYES){const {q,name,...x}=PAYES[i],r=rows[i],k=first(r),o=r.opts[k];if(o.p!==x.p)(REPLACED[i]??=[]).push(o.p);if(q){r.vieux=r.q;r.q=q}if(name)r.name=name
+ r.opts[k]={...o,web:0,promo:'',url:'',...x,etat:'donne',paye:x.p,ticket:x.p?T:MAISON}}
+extras[0].pack=750;extras[0].p=759;extras[0].note='Emmental râpé · 750 g';extras[0].web=0
+// Payé, à retirer le 31 au matin ; le traiteur grec se règle sur place
+const RETRAIT=['Picard','Boulangerie','Traiteur grec'],DEJA_PAYE=new Set(['l-2','l-3','l-5','l-6','l-8','l-15','l-27','l-28','l-29','l-58']),BOUTEILLES=['l-41','l-42']
 let older=false
 function migrate(data){older=false
  const d=defaults();if(!Array.isArray(data))return d
@@ -246,8 +267,8 @@ function migrate(data){older=false
   if(data[13])s[13].q=Math.round(data[13].q/4)
  }
  for(const k of [BREAD,BREAD+1]){if(s[k].p===1200)s[k].p=749;if(s[k].p===900&&s[k].alt===1)s[k].p=1120}
- s.forEach((x,i)=>{if(rows[i].opts[x.alt]?.off||REPLACED[i]?.includes(x.p)){x.alt=d[i].alt;x.p=d[i].p;x.v=false}})
- if(s[7]?.cheese===215)s[7].cheese=515
+ s.forEach((x,i)=>{if(rows[i].opts[x.alt]?.off||REPLACED[i]?.includes(x.p)){x.alt=d[i].alt;x.p=d[i].p;x.v=false}if(rows[i].vieux&&x.q===rows[i].vieux)x.q=rows[i].q})
+ if([215,515].includes(s[7]?.cheese))s[7].cheese=759
  if(data.length<29){s[BREAD].q=s[0].q;s[BREAD+1].q=s[1].q;s[CHICKEN].q=chicken(s[7].q);s[HAM].q=Math.ceil(s[7].q/4)-s[CHICKEN].q}
  if(data[7]&&data[7].ml!==undefined)return s
  s.forEach((x,i)=>{
@@ -257,7 +278,7 @@ function migrate(data){older=false
   if(weights[i]&&data[i]?.grams===undefined)x.grams=Math.round(x.q*({0:900/54,1:25,2:600/32})[i])
  })
  s[4].p=0
- const c=s[7],n=Math.ceil(c.q/4);c.ml=n*25;c.gr=Math.round(n*200/3);c.milk=108;c.cheese=515
+ const c=s[7],n=Math.ceil(c.q/4);c.ml=n*25;c.gr=Math.round(n*200/3);c.milk=108;c.cheese=759
  if(data.length<=CAKE)cakeRows.forEach(k=>s[k].q=advised(k,s))
  return s
 }
@@ -270,9 +291,9 @@ try{state=migrate(JSON.parse(localStorage.getItem(key)));wasOld=older
  if(!localStorage.getItem('menu31-choix-2812b')){[[15,32],[16,1]].forEach(([i,q])=>{state[i].q=q;state[i].v=false});if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-2812b','1')}
  if(!localStorage.getItem('menu31-choix-2812c')){[[1,48],[2,36],[3,48],[6,40],[10,400],[11,400],[12,500],[28,48],[30,48],[31,48],[32,24],[33,24],[36,400],[37,1]].forEach(([i,q])=>{state[i].q=q;state[i].v=false});if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-2812c','1')}
  if(!localStorage.getItem('menu31-choix-2812d')){[41,42].forEach(i=>{if(state[i]&&!state[i].p)state[i].p=833});if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-2812d','1')}
- if(!localStorage.getItem('menu31-choix-2912')){if(!state[8].q)state[8].q=40;if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-2912','1')}
- if(!localStorage.getItem('menu31-choix-3012')){state[7].ml=1000;state[21].q=1200;state[36].p=185;if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-3012','1')}
- if(!localStorage.getItem('menu31-choix-3012b')){state[12].p=1366;state[12].q=600;if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-3012b','1')}
+ if(!localStorage.getItem('menu31-choix-2912')){if(!state[8].q||state[8].q===40)state[8].q=80;if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-2912','1')}
+ if(!localStorage.getItem('menu31-choix-3012')){state[7].ml=1000;state[21].q=1200;if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-3012','1')}
+ if(!localStorage.getItem('menu31-choix-3012b')){state[12].q=600;if(localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('menu31-choix-3012b','1')}
 }catch{}
 const api='https://reveillon-2027-menu.snowline-app.workers.dev'
 let token='',rev=0,dirty=false,busy=false,base=null,needDraw=false,live={},liveDate=''
@@ -280,7 +301,7 @@ const livePrice=o=>live[o.url]?.p||0
 const changed=o=>{const p=livePrice(o);return p>0&&o.web&&p!==o.web?p:0}
 const unitPrice=o=>changed(o)||o.p
 function source(o,p){
- if(o.paye&&p===o.paye)return ['ok','Prix payé par Jeremy le 29/12/2026']
+ if(o.paye&&p===o.paye)return ['ok',o.ticket===MAISON?(p?MAISON:'Sans coût : déjà à la maison ou compris ailleurs'):'Prix payé, ticket du '+(o.ticket||'29/12/2026')]
  if(o.etat==='recette')return ['ok','Coût des ingrédients, détaillé ci-dessus']
  if(o.etat==='donne')return p===o.p?['ok','Prix donné par Jeremy']:['est','Prix saisi à la main, non vérifié']
  if(o.etat==='achete')return ['ok','Montant payé, livraison reçue']
@@ -300,7 +321,7 @@ const num=n=>n.toLocaleString('fr-FR')
 function line(i,o=product(i),grams=state[i].grams){
  const s=state[i],u=rows[i].u||' pièces'
  if(o.kg){const want=weights[i]?grams:s.q;return {packs:+(want>0),want,serve:num(s.q)+u,target:num(want)+' g',pack:'au poids',left:0,lu:' g'}}
- if(weights[i]){const packs=Math.ceil(grams/o.g);return {packs,serve:num(s.q)+u,target:num(grams)+' g',pack:num(o.g)+' g',left:packs*o.g-grams,lu:' g'}}
+ if(weights[i]){const packs=Math.ceil(grams/o.g);return {packs,serve:num(s.q)+u,target:num(grams)+' g',pack:o.pack||num(o.g)+' g',left:packs*o.g-grams,lu:' g'}}
  if(i===7){const n=Math.ceil(s.q/4),packs=Math.ceil(n*2/14);return {packs,serve:num(s.q)+' bouchées',target:n+' croques · '+2*n+' tranches',pack:'14 tranches',left:packs*14-2*n,lu:' tranches',n}}
  const packs=Math.ceil(s.q/o.size);if(i===12)return {packs,serve:num(s.q)+u,target:num(s.q)+u,pack:'fait maison',left:0,lu:u}
  return {packs,serve:num(s.q)+u,target:num(s.q)+u,pack:o.pack||num(o.size)+u,left:packs*o.size-s.q,lu:u}
@@ -387,8 +408,8 @@ document.querySelectorAll('article').forEach((el,i)=>{
  const show=!(out&&!el.contains(document.activeElement))&&i!==37&&(!pending||!s.v)&&(!$('#shop').value||$('#shop').value===o.shop);el.style.display=show?'':'none';visible+=+show
  if(l.packs&&i!==4&&o.etat!=='achete'){
   const buy=o.kg?l.target:o.many?l.packs+' '+(l.packs>1?o.many:o.pack):l.packs+' × '+l.pack
-  if(i===37&&s.p===o.p)o.parts.forEach(x=>add('Carrefour',x[0]+' de la salade de pâtes',s.q+' × '+lot(x[1]),'',x[2]*s.q,true,'s-'+x[0],enTout(x[1],s.q)))
-  else if(i===12&&s.p===o.p)o.parts.forEach(x=>add('Carrefour',x[0]+' des rillettes',x[4]*l.packs+' × '+lot(x[1]),x[0]==='Madame Loïk nature'?'Un seul : le gros pot de Jeremy complète':x[0]==='Citrons jaunes'?'Un filet, pour les toasts de saumon aussi':'',x[2]*x[4]*l.packs,false,'r-'+x[0],enTout(x[1],x[4]*l.packs)))
+  if(i===37&&s.p===o.p)o.parts.forEach(x=>add('Carrefour',x[0]+' de la salade de pâtes',s.q+' × '+lot(x[1]),'',x[2]*s.q,false,'s-'+x[0],enTout(x[1],s.q)))
+  else if(i===12&&s.p===o.p)o.parts.forEach(x=>add('Carrefour',x[0]+' des rillettes',x[4]*l.packs+' × '+lot(x[1]),x[0]==='Madame Loïk nature'?'Le gros pot de Jeremy complète':x[0]==='Citrons jaunes'?'Pour les toasts de saumon aussi':'',x[2]*x[4]*l.packs,false,'r-'+x[0],enTout(x[1],x[4]*l.packs)))
   else add(o.shop,i===36?'Pâtes de la salade au saumon':i===7?'Pain de mie des croques':r.name,buy,i===7?'Jacquet maxi tranches':o.kg?o.note.split(' · ')[0]:o.note.replace(/ · [^·]*estim[^·]*/g,''),amount(o,l,s.p),kind!=='ok','l-'+i,i===7?num(l.packs*14)+' tranches en tout, besoin de '+2*l.n:o.kg?(weights[i]?'pour '+l.serve:''):(extra?num(gotN)+gotU+' en tout, besoin de '+num(wantN)+gotU:l.packs>1&&!o.many?num(gotN)+gotU+' en tout':'')+(weights[i]?' pour '+l.serve:''))
  }
 })
@@ -505,8 +526,8 @@ setInterval(comments,30000)
 let gardes={};try{gardes=JSON.parse(localStorage.getItem('menu31-courses'))||{}}catch{}
 const garder=()=>{try{localStorage.setItem('menu31-courses',JSON.stringify({cmd,attente}))}catch{}}
 const ETATS=['À commander','Commandé','Récupéré'];// Achats déjà faits au 30/12, affichés tant que la liste partagée n'est pas ouverte
-const ACHETES={'l-2':'250 g','l-16':'1 pot','l-27':'1 demi-miche','l-28':'1 demi-miche','l-29':'1 galette','l-41':'6 bouteilles','l-42':'6 bouteilles'}
-let cmd=gardes.cmd||Object.fromEntries(Object.entries(ACHETES).map(([cle,qte])=>[cle,{cle,etat:2,qui:'',qte}])),attente=gardes.attente||{},envoi=false,vue='',vu=''
+const PRESENTS=['l-17','l-20','l-24','l-38','l-46','l-51','l-55','s-Aneth frais'],ATTENDUS=[...DEJA_PAYE,'l-10','l-11','l-13'],ACHETES=Object.fromEntries([...rows.map((r,i)=>'l-'+i),'x-cheese','s-Crème fraîche épaisse','s-Aneth frais','r-Madame Loïk nature','r-Thon au naturel','r-Ciboulette fraîche','r-Citrons jaunes'].filter(k=>!['l-34','l-35','l-39','l-40'].includes(k)).map(k=>[k,PRESENTS.includes(k)?'':'✓']))
+let cmd=gardes.cmd||Object.fromEntries(Object.entries(ACHETES).map(([cle,qte])=>[cle,{cle,etat:ATTENDUS.includes(cle)?1:2,qui:'',qte}])),attente=gardes.attente||{},envoi=false,vue='',vu=''
 const etatDe=k=>({etat:0,qui:'',qte:'',...cmd?.[k],...attente[k]})
 const total=l=>l.reduce((a,x)=>a+x.cost,0)
 // Ce qui reste à payer au passage en caisse Carrefour
@@ -563,24 +584,25 @@ function magasin(){
  const {lines}=basket,car=new Map(lines.Carrefour.map(x=>[x.cle,x])),vus=new Set()
  const std=k=>!k.startsWith('l-')||state[+k.slice(2)].alt===first(rows[+k.slice(2)])
  const art=(cles,nom,cond,ref,img,boutique)=>{const l=cles.map(k=>boutique?boutique.find(x=>x.cle===k):car.get(k)).filter(Boolean);if(!l.length)return null
-  l.forEach(x=>vus.add(x.cle));const ok=nom&&cles.every(std),e=l.map(x=>etatDe(x.cle)),[,n,u]=l[0].buy.match(/^(\d+)\s*(?:×\s*)?(.*)$/)||[,'',l[0].buy],i=l[0].cle.startsWith('l-')?+l[0].cle.slice(2):-1
-  return {cles:l.map(x=>x.cle),n:boutique?'':n&&l.reduce((a,x)=>a+(parseInt(x.buy)||0),0),nom:ok?nom:l[0].name,cond:ok?cond:boutique?l[0].buy:u,ref:ok?ref:'',img:img?'<div class="pic photo"><img loading="lazy" alt="" src="https://media.carrefour.fr/'+img+'"></div>':i>=0?picture(i,product(i)):'<div class="pic"></div>',cost:total(l),est:l.some(x=>x.est),pris:e.every(x=>x.etat===2),cmde:e.every(x=>x.etat===1),maison:e.every(x=>x.etat===2&&!x.qte),ecart:l.map((x,k)=>e[k].etat===2&&e[k].qte&&e[k].qte!==x.buy?'pris '+e[k].qte.replace(/[<&]/g,'')+', il faut '+x.buy:'').filter(Boolean).join(' · ')}}
+  l.forEach(x=>vus.add(x.cle));const ok=nom&&cles.every(k=>std(k)&&!(k.startsWith('l-')?PAYES[+k.slice(2)]:PAYES[12])),e=l.map(x=>etatDe(x.cle)),[,n,u]=l[0].buy.match(/^(\d+)\s*(?:×\s*)?(.*)$/)||[,'',l[0].buy],i=l[0].cle.startsWith('l-')?+l[0].cle.slice(2):-1
+  return {cles:l.map(x=>x.cle),n:boutique||u==='g'?'':n&&l.reduce((a,x)=>a+(parseInt(x.buy)||0),0),nom:ok?nom:l[0].name,cond:ok?cond:boutique?l[0].buy:/\d/.test(u)?u:'',ref:ok?ref:'',img:img?'<div class="pic photo"><img loading="lazy" alt="" src="https://media.carrefour.fr/'+img+'"></div>':i>=0?picture(i,product(i)):'<div class="pic"></div>',cost:total(l),est:l.some(x=>x.est),pris:e.every(x=>x.etat===2),cmde:e.every(x=>x.etat===1),maison:e.every(x=>x.etat===2&&!x.qte),ecart:l.map((x,k)=>e[k].etat===2&&e[k].qte&&e[k].qte!=='✓'&&e[k].qte!==x.buy?'pris '+e[k].qte.replace(/[<&]/g,'')+', il faut '+x.buy:'').filter(Boolean).join(' · ')}}
  const rayons=RAYONS.map(([t,l])=>[t,l.map(a=>art(...a)).filter(Boolean)]),reste=lines.Carrefour.filter(x=>!vus.has(x.cle)).map(x=>art([x.cle]))
  if(reste.length)rayons.splice(-2,0,['Autres articles',reste])
  const autres=SHOPS.filter(x=>x!=='Carrefour'&&x!=='Déjà acheté'&&lines[x].length).map(x=>[x,lines[x].map(y=>art([y.cle],'','','','',lines[x]))])
  const tous=rayons.flatMap(x=>x[1]),pris=tous.filter(x=>x.pris),caddie=pris.filter(x=>!x.maison),opt=rayons.find(x=>x[0].startsWith('Si tu'))?.[1]||[],aprendre=tous.filter(x=>!x.pris&&!opt.includes(x)),optr=opt.filter(x=>!x.pris)
- // Budget : départ, déjà dépensé (tout ce qui est récupéré, plus la décoration), reste
- const paye=[...caddie,...autres.flatMap(x=>x[1]).filter(x=>x.pris)],depense=total(paye)+basket.totals['Déjà acheté'],estime=total([...paye.filter(x=>x.est&&autres.some(a=>a[1].includes(x)))]),avenir=total(aprendre)+total(autres.flatMap(x=>x[1]).filter(x=>!x.pris)),prevu=depense+avenir,reste0=DEPART-depense
+ // Budget : départ, payé d’après les tickets, reste. Les bouteilles, au montant inconnu, sont à part.
+ const toutes=[...tous,...autres.flatMap(x=>x[1])],paye=x=>!x.maison&&!x.cles.some(k=>BOUTEILLES.includes(k))&&(x.pris||x.cles.every(k=>DEJA_PAYE.has(k))),payes=toutes.filter(paye),depense=total(payes)+basket.totals['Déjà acheté'],bout=total(toutes.filter(x=>x.cles.some(k=>BOUTEILLES.includes(k)))),dus=toutes.filter(x=>!paye(x)&&!x.pris&&!x.cles.some(k=>BOUTEILLES.includes(k))),avenir=total(dus),prevu=depense+avenir+bout,reste0=DEPART-depense,faits=toutes.filter(x=>x.pris)
  const sig=JSON.stringify([rayons,autres,basket.totals['Déjà acheté'],cacher,!!token]);if(sig===vuMag)return;vuMag=sig
- $('#magtop').innerHTML='<div><b>'+pris.length+' / '+tous.length+'</b><small>articles pris</small></div><div><b>'+eur(total(caddie))+'</b><small>dans le caddie</small></div><div><b>'+eur(total(aprendre))+'</b><small>reste à prendre</small></div><progress max="'+tous.length+'" value="'+pris.length+'"></progress>'
- const ligneB=(t,c,e)=>'<li><span>'+t+'</span><span>'+(e?'≈ ':'')+eur(c)+'</span></li>',faits=autres.flatMap(([m,l])=>l.filter(x=>x.pris).map(x=>[x.nom+(m==='Boulangerie'?', boulangerie':''),x.cost,x.est]))
- document.querySelectorAll('.magbudget').forEach(b=>b.innerHTML='<div class="trois"><div><small>Budget de départ</small><b>'+eur(DEPART)+'</b></div><div><small>Déjà dépensé</small><b>'+eur(depense)+'</b></div><div><small>'+(reste0<0?'Dépassement':'Il nous reste')+'</small><b'+(reste0<0?' class="est"':'')+'>'+eur(Math.abs(reste0))+'</b></div></div><ul class="faits">'+ligneB('Décoration, avant remboursement',basket.totals['Déjà acheté'])+faits.map(x=>ligneB(...x)).join('')+(caddie.length?ligneB('Carrefour, dans le caddie',total(caddie)):'')+'</ul><small>Encore à payer : '+eur(avenir)+', dont '+eur(total(aprendre))+' chez Carrefour. Total prévu : '+eur(prevu)+(prevu>DEPART?', soit <span class="est">'+eur(prevu-DEPART)+' de plus que le budget de départ</span>':', dans le budget')+'.'+(estime?' ≈ prix estimé, à remplacer par le montant payé.':'')+'</small>')
+ $('#magtop').innerHTML='<div><b>'+faits.length+' / '+toutes.length+'</b><small>articles à la maison</small></div><div><b>'+eur(depense)+'</b><small>déjà dépensé</small></div><div><b>'+eur(reste0)+'</b><small>il nous reste</small></div><progress max="'+toutes.length+'" value="'+faits.length+'"></progress>'
+ const ligneB=(t,c,e)=>'<li><span>'+t+'</span><span>'+(e?'≈ ':'')+eur(c)+'</span></li>',NOMS={Boulangerie:'Boulangerie : pains, galette et pavé',Traiteur:'Crème de truffe',Picard:'Picard'},parMag=[['Carrefour',tous],...autres].map(([m,l])=>[NOMS[m]||m,total(l.filter(paye)),l.some(x=>paye(x)&&x.est)]).filter(x=>x[1])
+ document.querySelectorAll('.magbudget').forEach(b=>b.innerHTML='<div class="trois"><div><small>Budget de départ</small><b>'+eur(DEPART)+'</b></div><div><small>Déjà dépensé</small><b>'+eur(depense)+'</b></div><div><small>'+(reste0<0?'Dépassement':'Il nous reste')+'</small><b'+(reste0<0?' class="est"':'')+'>'+eur(Math.abs(reste0))+'</b></div></div><ul class="faits">'+parMag.map(x=>ligneB(...x)).join('')+ligneB('Décoration, nappe remboursée déduite',basket.totals['Déjà acheté'])+'</ul><small>Pas encore déduit :</small><ul class="faits">'+dus.filter(x=>x.cost).map(x=>ligneB(x.nom+(autres.some(a=>a[0]==='Traiteur grec'&&a[1].includes(x))?', à régler demain':''),x.cost,x.est)).join('')+(bout?ligneB('Champagne et vin, montant payé à préciser',bout,true):'')+'</ul><small>Une fois tout compté : '+eur(prevu)+(prevu>DEPART?', soit <span class="est">'+eur(prevu-DEPART)+' de plus que le budget</span>':', il resterait '+eur(DEPART-prevu))+'. ≈ prix estimé.</small>')
  $('#magcacher').textContent=cacher?'Montrer les articles pris':'Cacher les articles pris';$('#magcacher').setAttribute('aria-pressed',cacher)
  $('#magconnex').hidden=!!token
- const li=(x,boutique,o)=>'<li class="'+(x.pris?'pris':'')+'"><button type="button" role="checkbox" aria-checked="'+x.pris+'" data-coche="'+x.cles.join('|')+'"><i class="case"></i>'+x.img+'<span class="txt"><strong>'+x.nom+'</strong>'+(x.cond?'<span>'+x.cond+'</span>':'')+'<small>'+(x.maison&&!boutique?'Déjà à la maison':(x.cost?(x.est&&boutique?'≈ ':'')+eur(x.cost):'prix à définir')+(x.cmde?' · déjà commandé':''))+(x.ref?' · réf. '+x.ref:'')+'</small>'+(x.ecart?'<small class="est">Quantité changée : '+x.ecart+'</small>':'')+'</span><b class="nb">'+(x.n?'× '+x.n:'')+'</b></button>'+(o&&!x.pris?'<button type="button" class="deja" data-maison="'+x.cles.join('|')+'">J’en ai déjà à la maison</button>':'')+'</li>'
+ const li=(x,boutique,o)=>'<li class="'+(x.pris?'pris':'')+'"><button type="button" role="checkbox" aria-checked="'+x.pris+'" data-coche="'+x.cles.join('|')+'"><i class="case"></i>'+x.img+'<span class="txt"><strong>'+x.nom+'</strong>'+(x.cond?'<span>'+x.cond+'</span>':'')+'<small>'+(x.maison?'Déjà à la maison':(x.cost?(x.est&&boutique?'≈ ':'')+eur(x.cost):'Compris ailleurs')+(x.pris?'':paye(x)?' · payé, à retirer':x.cmde?' · à régler sur place':''))+(x.ref?' · réf. '+x.ref:'')+'</small>'+(x.ecart?'<small class="est">Quantité changée : '+x.ecart+'</small>':'')+'</span><b class="nb">'+(x.n?'× '+x.n:'')+'</b></button>'+(o&&!x.pris?'<button type="button" class="deja" data-maison="'+x.cles.join('|')+'">J’en ai déjà à la maison</button>':'')+'</li>'
  const bloc=([t,l],boutique)=>{const v=cacher?l.filter(x=>!x.pris):l,k=l.filter(x=>x.pris).length;return '<h3><span>'+t+'</span><small>'+(k===l.length?'✓ tout est pris':k+' / '+l.length)+'</small></h3>'+(v.length?'<ul>'+v.map(x=>li(x,boutique,!boutique&&t.startsWith('Si tu'))).join('')+'</ul>':'')}
- box.innerHTML=rayons.filter(x=>x[1].length).map(x=>bloc(x)).join('')+(aprendre.length?'':'<p class="ok">Tout est dans le caddie'+(optr.length?', sauf ce que tu as peut-être à la maison':'')+'.</p>')
- $('#magautres').innerHTML=autres.map(x=>bloc(x,true)).join('')
+ box.innerHTML=rayons.filter(x=>x[1].length).map(x=>bloc(x)).join('')+(aprendre.length?'':'<p class="ok">Les courses Carrefour sont faites'+(optr.length?', sauf ce que tu as peut-être à la maison':'')+'.</p>')
+ const OU={Picard:'Picard, 43 rue du Rendez-Vous, de 11 h à 12 h'},demain=autres.filter(x=>RETRAIT.includes(x[0])).sort((a,b)=>RETRAIT.indexOf(a[0])-RETRAIT.indexOf(b[0]))
+ $('#magretrait').innerHTML=demain.map(x=>bloc([OU[x[0]]||x[0],x[1]],true)).join('');$('#magautres').innerHTML=autres.filter(x=>!RETRAIT.includes(x[0])).map(x=>bloc(x,true)).join('')
 }
 $('#magasin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {lines}=basket,d=b.dataset,ligne=k=>SHOPS.flatMap(s=>lines[s].map(x=>({...x,shop:s}))).find(x=>x.cle===k)
  if(b.id==='magcacher'){cacher=!cacher;magasin()}
