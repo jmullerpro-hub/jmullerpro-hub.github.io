@@ -504,7 +504,7 @@ setInterval(comments,30000)
 let gardes={};try{gardes=JSON.parse(localStorage.getItem('menu31-courses'))||{}}catch{}
 const garder=()=>{try{localStorage.setItem('menu31-courses',JSON.stringify({cmd,attente}))}catch{}}
 const ETATS=['À commander','Commandé','Récupéré'];// Achats déjà faits au 30/12, affichés tant que la liste partagée n'est pas ouverte
-const ACHETES={'l-2':'250 g','l-16':'1 pot','l-27':'1 demi-miche','l-28':'1 demi-miche','l-41':'6 bouteilles','l-42':'6 bouteilles'}
+const ACHETES={'l-2':'250 g','l-16':'1 pot','l-27':'1 demi-miche','l-28':'1 demi-miche','l-29':'1 galette','l-41':'6 bouteilles','l-42':'6 bouteilles'}
 let cmd=gardes.cmd||Object.fromEntries(Object.entries(ACHETES).map(([cle,qte])=>[cle,{cle,etat:2,qui:'',qte}])),attente=gardes.attente||{},envoi=false,vue='',vu=''
 const etatDe=k=>({etat:0,qui:'',qte:'',...cmd?.[k],...attente[k]})
 const total=l=>l.reduce((a,x)=>a+x.cost,0)
