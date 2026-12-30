@@ -95,10 +95,9 @@ article,article.plat{grid-template-columns:88px 1fr auto}.nb{text-align:right;wh
 <header><div><p>31 décembre 2026</p><h1>Le menu<br><em>du réveillon</em></h1><p>Alexandre & Jeremy · 23 convives</p></div></header>
 <main><section id="stats"><div><small>Participation aux frais (PAF)</small><b>30 € par personne</b><p><strong>Ce montant ne changera pas.</strong></p><p>De leur côté, Alexandre et Jeremy ont un budget de 690 € pour 23 personnes : buffet, galette, vaisselle, décoration, champagne et vin blanc.</p></div></section>
 <div class="boire"><small>À apporter</small><h2>Viens avec la bouteille de ton choix</h2><p>Alexandre et Jeremy prévoient déjà <strong>6 bouteilles de champagne</strong>, <strong>6 bouteilles de vin blanc</strong>, <strong>un pack de 20 Affligem</strong>, <strong>une bouteille de Jet 27</strong> et <strong>une de Baileys</strong>.</p></div>
-<p class="intro">Voici le buffet qui t’attend, et on espère qu’il te plaira. Une allergie ou une remarque ? Laisse-nous un mot <a href="#mot">en bas de la page</a>.</p>
+<p class="intro">Voici le buffet qui t’attend, et on espère qu’il te plaira.</p>
 <p id="parts"><strong>Environ 500 bouchées salées</strong><span>et à côté : salade de pâtes, tartinables, crudités, fromages, macarons et galettes</span></p>
 <div id="items"></div>
-<div id="mot"><h2><span>Un petit mot ?</span></h2><p>Il sera lu par Alexandre et Jeremy uniquement. Une allergie ou un régime particulier ? Dis-le nous ici.</p><form id="comment"><label for="nom">Ton prénom</label><input id="nom" required maxlength="40" autocomplete="given-name"><label for="texte">Ton message</label><textarea id="texte" required maxlength="1000" rows="5" placeholder="Par exemple : hâte d’y être, j’apporte une bouteille de rouge…"></textarea><button class="primary">Envoyer</button><small id="sent" aria-live="polite"></small></form></div>
 <footer><small>Photos d’illustration. Musique : Le Beau Danube bleu, Johann Strauss II, par le U.S. Marine Band (domaine public).</small></footer></main>
 <script>
 const $=s=>document.querySelector(s),api='https://reveillon-2027-menu.snowline-app.workers.dev'
@@ -138,11 +137,6 @@ function draw(list){
 }
 draw()
 fetch(api+'/avis',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():{}).then(d=>{if(d.quantites)draw(d.quantites)}).catch(()=>{})
-$('#comment').onsubmit=async e=>{e.preventDefault();const nom=$('#nom').value.trim(),t=$('#texte'),info=$('#sent'),b=$('#comment button');if(!nom||!t.value.trim())return
- b.disabled=true;info.textContent='Envoi…'
- try{const r=await fetch(api+'/avis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom,texte:t.value.trim()}),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(r.status);t.value='';info.textContent='Merci '+nom+', ton message est bien envoyé.'}
- catch(x){info.textContent=x.message==='429'?'Beaucoup d’avis en même temps. Ton texte est conservé, réessaie dans quelques minutes.':'Envoi impossible. Ton texte est conservé, réessaie.'}
- b.disabled=false}
 // Poussière d'or sur toute la page, feux d'artifice discrets au-dessus du titre. Rien si le visiteur a réduit les animations.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const c=$('#ciel'),x=c.getContext('2d'),head=$('header'),R=(a,b)=>a+Math.random()*(b-a),tons=['255,236,196','227,198,143','255,250,238','240,205,140']
