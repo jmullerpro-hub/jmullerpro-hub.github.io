@@ -52,10 +52,22 @@ body:not(.suivi) :is(#suivi,#retour),.suivi main>:not(nav,#suivi),.suivi nav>:no
 @media(max-width:760px){#cmdbilan{padding:16px 14px}.etats{gap:8px}.mag{padding:16px 14px 4px}.mag li{grid-template-columns:1fr}.ctl{align-items:stretch}.seg button{flex:1;padding:0 4px}}
 
 .caisse{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.caisse b{display:block;font-size:38px;line-height:1.2;color:var(--gold)}
+
+body:not(.magasin) #magasin,.magasin main>:not(nav,#magasin),.magasin nav>:not(#login,#retour,#status){display:none!important}.magasin nav{margin:14px 0}.magasin header{padding:22px 18px 18px;background-position:center 45%}.magasin header p{display:none}.magasin h1{font-size:34px;margin:0}
+#magtop{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:.8fr 1fr 1fr;gap:4px 14px;background:#0d1728f5;border:1px solid #4a4636;border-radius:0 0 14px 14px;padding:10px 14px 12px;box-shadow:0 12px 24px -12px #000c}#magtop b{display:block;font-size:23px;line-height:1.2;color:var(--gold);white-space:nowrap}#magtop small{font-size:12.5px}#magtop progress{grid-column:1/-1;width:100%}
+.magopt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}.magopt button{font-size:14px;white-space:nowrap}#magasin h2{margin:22px 0 4px;font-size:27px}#magasin h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:22px 4px 8px;color:var(--gold)}#magasin ul{list-style:none;margin:0;padding:0}#magasin li{margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#magasin li>button{width:100%;border:0;border-radius:0;background:none;min-height:76px;padding:10px 12px;display:grid;grid-template-columns:32px 52px 1fr auto;gap:12px;align-items:center;text-align:left;font-size:16px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#magasin li>button:active{background:#1f2c45}#magasin li>.deja{display:block;min-height:44px;border-top:1px solid var(--line);text-align:center;color:var(--gold);font-size:14px;padding:0}
+#magasin .pic{width:52px;border-radius:10px;grid-row:auto}.case{width:32px;height:32px;border:2px solid var(--gold);border-radius:9px;display:grid;place-items:center;font-style:normal}[aria-checked=true] .case{background:var(--gold)}[aria-checked=true] .case:after{content:"✓";color:#17202f;font-weight:700;font-size:20px;line-height:1}
+.txt{min-width:0;line-height:1.3}.txt strong{display:block;font-weight:600}.txt span{display:block;font-size:14.5px;color:#d3d9e4}.txt small{font-size:12.5px;margin-top:2px}.nb{font-size:26px;color:var(--ink);white-space:nowrap}.pris .pic,.pris .txt,.pris .nb{opacity:.5}.pris strong{text-decoration:line-through}
+#magbudget{background:var(--card);border:1px solid #4a4636;border-radius:14px;padding:14px}.trois{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;margin-bottom:8px}.trois b{display:block;font-size:24px;line-height:1.3;white-space:nowrap;color:var(--gold)}.trois b.est{color:#eab083}.trois small{font-size:13px}#magbudget>small{line-height:1.45}#magbudget span{color:#eab083}
 </style>
 <header><div><p>31 décembre 2026</p><h1>Le menu<br><em>du réveillon</em></h1><p>Alexandre & Jeremy · 24 convives</p></div></header>
 <main><section id="stats"></section>
-<nav><button class="primary" id="login">Liste partagée</button><button id="refresh">Rafraîchir les prix</button><button onclick="mode(true)">Suivi des commandes</button><button onclick="pick('',1)">Liste de courses</button><button id="retour" onclick="mode(false)">Voir le menu</button><a href="#mot">Commentaires</a><small id="status">Sur cet appareil</small></nav>
+<nav><button class="primary" id="login">Liste partagée</button><button id="refresh">Rafraîchir les prix</button><button onclick="courses()" id="versmag">Courses au magasin</button><button onclick="mode(true)">Suivi des commandes</button><button onclick="pick('',1)">Liste de courses</button><button id="retour" onclick="mode(false)">Voir le menu</button><a href="#mot">Commentaires</a><small id="status">Sur cet appareil</small></nav>
+<div id="magasin"><div id="magtop"></div><p id="magconnex">Sans le code, tes coches restent sur ce téléphone. <button type="button" id="maglogin">Partager avec Alexandre et Jeremy</button></p>
+<div class="magopt"><small id="maginfo" aria-live="polite"></small><button type="button" id="magcacher">Cacher les articles pris</button></div>
+<div id="magbudget"></div><h2>Carrefour</h2><div id="maglignes"></div><h2>Les autres boutiques</h2>
+<div id="magautres"></div><p><small>Touche un article pour le cocher, touche-le encore pour annuler. Les prix sont ceux lus sur carrefour.fr le 30 décembre, à confirmer en magasin. ≈ prix estimé.</small></p></div>
 <div id="suivi"><p id="cmdvide">Ouvre « Liste partagée » avec votre code : les quantités et l’état des commandes sont communs à Alexandre et Jeremy.</p><div id="cmdliste" hidden><div id="cmdbilan"></div><small id="cmdinfo" aria-live="polite"></small><div class="tabs" id="cmdvues"></div><div id="cmdlignes"></div><p><small>La décoration est déjà achetée. ≈ prix estimé ou à confirmer. Les quantités suivent la liste commune : pour en changer une, passe par « Voir le menu ».</small></p></div></div>
 <div id="report" aria-live="polite"></div>
 <div id="news" hidden><p><strong>De nouvelles quantités sont recommandées pour 24 personnes.</strong> Tes quantités enregistrées n’ont pas été changées. Les écarts sont signalés sur chaque fiche.</p><button class="primary" onclick="applyAll()">Appliquer les quantités recommandées</button> <button onclick="stale=false;update()">Garder les nôtres</button></div>
@@ -109,7 +121,7 @@ const rows=[
   carrefour({off:1,g:400,p:699,img:M+'9dc76b8844ec46e685bc56cac8a80505/p_200x200/03492845002009_C1N1_s09.png',url:'plateau-de-fromages-degustation-comptoir-des-affineurs-3492845002009',note:'Comptoir des Affineurs · plateau dégustation · 400 g'})]},
  {name:'Houmous',q:400,u:' g',opts:[{shop:'Traiteur grec',kg:1,p:2500,etat:'est',pic:4,note:'Frais, chez le traiteur grec · estimation à 25 €/kg'}]},
  {name:'Tzatziki et autres tartinables',q:400,u:' g',opts:[{shop:'Traiteur grec',kg:1,p:2500,etat:'est',pic:5,note:'Frais, chez le traiteur grec · estimation à 25 €/kg'}]},
- {name:'Rillettes de thon de Jeremy',q:600,u:' g',opts:[carrefour({size:600,pack:'recette',p:1366,etat:'web',jour:'30/12/2026',img:'menu-thon.jpg',illus:1,parts:[['Madame Loïk nature','180 g · 1 pot',195,'fromage-fouette-madame-loik-nature-au-sel-de-guerande-paysan-breton-3412290070101',1],['Thon au naturel','3 boîtes de 140 g · 1 lot',575,'thon-entier-albacore-au-naturel-carrefour-classic-3560070811762',1],['Ciboulette fraîche','1 botte',99,'ciboulette-fraiche-3276552684112',3],['Citrons jaunes','1 kg · 1 filet, pour les toasts de saumon aussi',299,'citrons-jaunes-carrefour-le-marche-3276558403137',1]],url:'fromage-fouette-madame-loik-nature-au-sel-de-guerande-paysan-breton-3412290070101',note:'Maison · Madame Loïk, thon, ciboulette et citron · 210 g de Madame Loïk pour 3 boîtes de thon · un seul pot à acheter, le gros pot de Jeremy complète, aussi pour les toasts de saumon'})]},
+ {name:'Rillettes de thon de Jeremy',q:600,u:' g',opts:[carrefour({size:600,pack:'recette',p:1366,etat:'web',jour:'30/12/2026',img:'menu-thon.jpg',illus:1,parts:[['Madame Loïk nature','180 g · 1 pot',195,'fromage-fouette-madame-loik-nature-au-sel-de-guerande-paysan-breton-3412290070101',1],['Thon au naturel','3 boîtes de 140 g',575,'thon-entier-albacore-au-naturel-carrefour-classic-3560070811762',1],['Ciboulette fraîche','1 botte',99,'ciboulette-fraiche-3276552684112',3],['Citrons jaunes','1 kg · 1 filet, pour les toasts de saumon aussi',299,'citrons-jaunes-carrefour-le-marche-3276558403137',1]],url:'fromage-fouette-madame-loik-nature-au-sel-de-guerande-paysan-breton-3412290070101',note:'Maison · Madame Loïk, thon, ciboulette et citron · 210 g de Madame Loïk pour 3 boîtes de thon · un seul pot à acheter, le gros pot de Jeremy complète, aussi pour les toasts de saumon'})]},
  {name:'Pains pita',q:8,u:' pitas',opts:[{shop:'Traiteur grec',size:4,pack:'4 pitas fraîches',p:400,etat:'est',pic:7,note:'Pitas fraîches, chez le traiteur grec ou en boulangerie libanaise · 1 € pièce estimé, à couper en quatre'}]},
  {name:'Crudités',q:1200,u:' g',opts:[carrefour({size:600,p:675,etat:'web',jour:'30/12/2026',pic:8,url:'plateau-apero-crudites-sauce-fromage-blanc-et-fines-herbes-florette-3280221712075',note:'Plateau apéro Florette · 600 g, sauce fromage blanc et fines herbes comprise'})]},
  {name:'Macarons',q:32,opts:[picard('082170','16-macarons-chocolat-framboise-vanille-pistache',{size:16,p:650,web:650,pic:11,note:'16 pièces · quatre parfums',promo:'5,80 € avec la carte Picard&Nous jusqu’au 03/01, non déduit'})]},
@@ -486,13 +498,16 @@ $('#comment').onsubmit=async e=>{e.preventDefault();const t=$('#comment textarea
 dialog.addEventListener('close',()=>{if(!token&&waiting){waiting=false;$('#sent').textContent='Commentaire non envoyé : le code privé est nécessaire.'}})
 setInterval(comments,30000)
 // Suivi des commandes : état et responsable de chaque article, partagés. Les quantités viennent de la liste commune.
-const ETATS=['À commander','Commandé','Récupéré'];let cmd=null,attente={},envoi=false,vue='',vu=''
+let gardes={};try{gardes=JSON.parse(localStorage.getItem('menu31-courses'))||{}}catch{}
+const garder=()=>{try{localStorage.setItem('menu31-courses',JSON.stringify({cmd,attente}))}catch{}}
+const ETATS=['À commander','Commandé','Récupéré'];let cmd=gardes.cmd||null,attente=gardes.attente||{},envoi=false,vue='',vu=''
 const etatDe=k=>({etat:0,qui:'',qte:'',...cmd?.[k],...attente[k]})
 const total=l=>l.reduce((a,x)=>a+x.cost,0)
 // Ce qui reste à payer au passage en caisse Carrefour
 function caisse(all){const l=all.filter(x=>x.shop==='Carrefour'&&x.e.etat<2),m=l.filter(x=>/^l-(49|50|51|55)$/.test(x.cle)),n=l.filter(x=>!m.includes(x));if(!l.length)return ''
  return '<div class="caisse"><small>Prévu à la caisse Carrefour</small><b>'+eur(total(n))+'</b><small>'+(m.length?'Et jusqu’à '+eur(total(m))+' de plus s’il te manque à la maison : '+m.map(x=>x.name.toLowerCase()).join(', ')+'. ':'')+'Prix lus sur carrefour.fr le 30/12, à confirmer en magasin, remises carte non déduites.</small></div>'}
 function commandes(){
+ magasin()
  const box=$('#suivi');if(!box)return
  $('#cmdvide').hidden=!!(token&&cmd);$('#cmdliste').hidden=!(token&&cmd);if(!token||!cmd)return
  const {lines}=basket,all=SHOPS.flatMap(s=>lines[s].map(x=>({...x,shop:s,e:etatDe(x.cle)}))),cles=new Set(all.map(x=>x.cle))
@@ -509,14 +524,14 @@ function commandes(){
  if(retires.length)$('#cmdlignes').insertAdjacentHTML('beforeend','<div class="mag"><h3><span>Retirés de la liste depuis</span></h3><ul>'+retires.map(x=>'<li><div><strong>'+x[1]+'</strong><small class="est">'+ETATS[etatDe(x[0]).etat]+' avant d’être retiré, à annuler si besoin</small></div></li>').join('')+'</ul></div>')
 }
 async function appelCmd(l){const res=await fetch(api+'/commandes',{method:l?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:l&&JSON.stringify({lignes:l}),signal:AbortSignal.timeout(10000)});if(!res.ok)throw Error(res.status);cmd=Object.fromEntries((await res.json()).commandes.map(x=>[x.cle,x]))}
-function noter(l){for(const {cle,...x} of l)attente[cle]={...attente[cle],...x};commandes();lireCmd()}
+function noter(l){for(const {cle,...x} of l)attente[cle]={...attente[cle],...x};garder();commandes();lireCmd()}
 async function lireCmd(){if(!token||envoi)return
  envoi=true;const lot=attente,l=Object.entries(lot).map(([cle,x])=>({cle,...x})),info=$('#cmdinfo')
  try{if(l.length)info.textContent='Enregistrement…';attente={};const avant=cmd;cmd={...cmd};for(const x of l)cmd[x.cle]={...etatDe(x.cle),...x}
   try{await appelCmd(l.length?l:null)}catch(e){cmd=avant;for(const k in lot)attente[k]={...lot[k],...attente[k]};throw e}
   info.textContent='Suivi partagé, à jour'}
  catch{info.textContent=Object.keys(attente).length?'Pas encore enregistré, nouvel essai automatique':'Suivi indisponible, nouvel essai automatique'}
- envoi=false;commandes();if(Object.keys(attente).length&&l.length&&info.textContent.startsWith('Suivi partagé'))lireCmd()}
+ envoi=false;$('#maginfo').textContent=info.textContent==='Suivi partagé, à jour'?'Partagé, à jour':info.textContent.startsWith('Pas')?'Pas de réseau : coches gardées ici, envoi automatique':info.textContent;garder();commandes();if(Object.keys(attente).length&&l.length&&info.textContent.startsWith('Suivi partagé'))lireCmd()}
 setInterval(lireCmd,6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)lireCmd()})
 $('#suivi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {lines}=basket,d=b.dataset
  if(d.vue!==undefined){vue=d.vue;commandes()}
@@ -524,7 +539,51 @@ $('#suivi').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  else if(d.tout){const l=lines[d.tout].filter(x=>!etatDe(x.cle).etat);if(confirm('Marquer '+l.length+(l.length>1?' articles':' article')+' comme commandés · '+d.tout+' ?'))noter(l.map(x=>({cle:x.cle,etat:1,qte:x.buy})))}})
 $('#suivi').addEventListener('change',e=>{const d=e.target.dataset,v=e.target.value
  if(d.qui)noter([{cle:d.qui,qui:v}]);else if(d.lot)noter(basket.lines[d.lot].map(x=>({cle:x.cle,qui:v})))})
-function mode(on){document.body.classList.toggle('suivi',on);$('h1').innerHTML=on?'Les commandes<br><em>du réveillon</em>':'Le menu<br><em>du réveillon</em>';history.replaceState(null,'',on?'?commandes':location.pathname);scrollTo(0,0);if(on&&!token&&SECURE&&!dialog.open)dialog.showModal()}
+// Onglet « Courses » : les achats rangés par rayon, à cocher au magasin. Un article coché devient « Récupéré » dans le suivi.
+// [articles de la liste, produit, conditionnement, code-barres, photo]
+const DEPART=49000
+const RAYONS=[
+['Frais',[[['l-0'],'Foie gras Delpeyrat','bloc avec morceaux, 300 g','3067163673592'],[['l-1'],'Saumon fumé d’Écosse Delpierre','10 tranches, 300 g','3038680008518'],[['r-Madame Loïk nature'],'Madame Loïk nature','sel de Guérande, 180 g','3412290070101','media/referential/media/39a3846ba1e7429299a01426fb101d9b/p_200x200/03412290070101_H1C1_s01.jpeg'],[['x-cheese'],'Emmental râpé Président','grand sachet de 500 g, pour les croques','3228022940020','media/referential/media/3518691098af4d60a98ca3371d13e1e0/p_200x200/03228022940020_C1C1_s06.png'],[['l-24'],'Emmental râpé Président','petit sachet de 200 g, pour les cakes','3228021170046'],[['s-Crème fraîche épaisse'],'Crème fraîche épaisse Étrez','20 cl','3286151120201','medias/bbf567ad78113c689063a4edc9b5f7e9/p_200x200/3286151120201-photosite-20171128-162603-0.jpg'],[['l-25'],'Jambon Fleury Michon Le Supérieur','sans nitrite, 4 tranches','3302740047367'],[['l-26'],'Blanc de poulet Fleury Michon','sans nitrite, 4 tranches','3302740058660'],[['l-19'],'Œufs de plein air Label Rouge','boîte de 6','3245412847059'],[['l-14'],'Plateau apéro crudités Florette','sauce fromage blanc, 600 g','3280221712075']]],
+['Fruits et herbes',[[['r-Citrons jaunes'],'Citrons jaunes','filet de 1 kg','3276558403137','medias/6d9dc4623788378e881859e21d2ed41c/p_200x200/3276558403137-0.jpg'],[['r-Ciboulette fraîche'],'Ciboulette fraîche','la botte','3276552684112','media/referential/media/1fd56fd00d754379aa8b63c3d21d6a5c/p_200x200/3276552684112_0.jpg'],[['s-Aneth frais'],'Aneth frais Les Crudettes','11 g','3701035102451','media/referential/media/1ffcd3ff189b44efad88c5a41e848723/p_200x200/03701035102451_C1N1_s01.png']]],
+['Épicerie',[[['l-7'],'Pain de mie Jacquet maxi tranches','nature, 14 tranches','3029330022411'],[['l-21'],'Lait demi-écrémé Carrefour Classic','bouteille de 1 L','3276554163158'],[['l-22','r-Thon au naturel'],'Thon albacore au naturel Carrefour Classic','lot de 3 boîtes de 140 g','3560070811762'],[['l-23'],'Olives vertes dénoyautées Tramier','160 g','3017233001008'],[['l-36'],'Penne rigate De Cecco','500 g','8001250120410'],[['l-17'],'Farine T45 Francine','1 kg','3068110702235'],[['l-18'],'Levure chimique Alsa','8 sachets','8712100724572'],[['l-20'],'Huile d’olive Terra Delyssa','50 cl','6191509910984'],[['l-44'],'Mayonnaise Maille Fins Gourmets','320 g','3250541920139'],[['l-45'],'Confit d’oignons Lucien Georgelin','150 g','3330720520036']]],
+['Vaisselle',[[['l-43'],'Grands plateaux dorés Smart','lot de 2','8058773898593'],[['l-30'],'Assiettes en carton blanches','23 cm, lot de 50','3616958011547'],[['l-31'],'Gobelets en carton blancs','25 cl, lot de 20','3616958250229'],[['l-32'],'Flûtes à champagne Smart','lot de 10','8033087271126'],[['l-33'],'Couverts en papier','lots de 20 : autant de fourchettes, de couteaux et de cuillères','3617702091235, 3617702091242, 3617702091228'],[['l-47'],'Serviettes blanches 40 × 40 cm','3 plis, paquet de 100','3614611119371'],[['l-48'],'Cure-dents en bois','sachet de 200, pour servir de piques','3616181907433']]],
+['Maison',[[['l-52'],'Essuie-tout Sopalin décoré','3 maxi rouleaux','8004260265409'],[['l-53'],'Papier toilette ultra confort','12 rouleaux','3560070150403'],[['l-54'],'Sacs poubelle Handy Bag 50 L','10 sacs','4008871217691']]],
+['Si tu n’en as plus à la maison',[[['l-49'],'Papier cuisson Carrefour','15 m','3616474703582'],[['l-50'],'Film fraîcheur Albal','30 m','4008871216847'],[['l-51'],'Papier aluminium Carrefour','30 m','3616473966780'],[['l-55'],'Moule à cake en acier','25 × 10 cm','3616474426658']]],
+['Surgelés, en dernier',[[['l-46'],'Glaçons en cubes','sac de 2 kg','3760044810047']]]]
+let vuMag='',cacher=false;const avantCoche={}
+function magasin(){
+ const box=$('#maglignes');if(!box)return
+ const {lines}=basket,car=new Map(lines.Carrefour.map(x=>[x.cle,x])),vus=new Set()
+ const std=k=>!k.startsWith('l-')||state[+k.slice(2)].alt===first(rows[+k.slice(2)])
+ const art=(cles,nom,cond,ref,img,boutique)=>{const l=cles.map(k=>boutique?boutique.find(x=>x.cle===k):car.get(k)).filter(Boolean);if(!l.length)return null
+  l.forEach(x=>vus.add(x.cle));const ok=nom&&cles.every(std),e=l.map(x=>etatDe(x.cle)),[,n,u]=l[0].buy.match(/^(\d+)\s*(?:×\s*)?(.*)$/)||[,'',l[0].buy],i=l[0].cle.startsWith('l-')?+l[0].cle.slice(2):-1
+  return {cles:l.map(x=>x.cle),n:boutique?'':n&&l.reduce((a,x)=>a+(parseInt(x.buy)||0),0),nom:ok?nom:l[0].name,cond:ok?cond:boutique?l[0].buy:u,ref:ok?ref:'',img:img?'<div class="pic photo"><img loading="lazy" alt="" src="https://media.carrefour.fr/'+img+'"></div>':i>=0?picture(i,product(i)):'<div class="pic"></div>',cost:total(l),est:l.some(x=>x.est),pris:e.every(x=>x.etat===2),cmde:e.every(x=>x.etat===1),maison:e.every(x=>x.etat===2&&!x.qte),ecart:l.map((x,k)=>e[k].etat===2&&e[k].qte&&e[k].qte!==x.buy?'pris '+e[k].qte.replace(/[<&]/g,'')+', il faut '+x.buy:'').filter(Boolean).join(' · ')}}
+ const rayons=RAYONS.map(([t,l])=>[t,l.map(a=>art(...a)).filter(Boolean)]),reste=lines.Carrefour.filter(x=>!vus.has(x.cle)).map(x=>art([x.cle]))
+ if(reste.length)rayons.splice(-2,0,['Autres articles',reste])
+ const autres=SHOPS.filter(x=>x!=='Carrefour'&&x!=='Déjà acheté'&&lines[x].length).map(x=>[x,lines[x].map(y=>art([y.cle],'','','','',lines[x]))])
+ const tous=rayons.flatMap(x=>x[1]),pris=tous.filter(x=>x.pris),caddie=pris.filter(x=>!x.maison),opt=rayons.find(x=>x[0].startsWith('Si tu'))?.[1]||[],aprendre=tous.filter(x=>!x.pris&&!opt.includes(x)),optr=opt.filter(x=>!x.pris)
+ // Budget : départ, déjà dépensé (tout ce qui est récupéré, plus la décoration), reste
+ const paye=[...caddie,...autres.flatMap(x=>x[1]).filter(x=>x.pris)],depense=total(paye)+basket.totals['Déjà acheté'],estime=total([...paye.filter(x=>x.est&&autres.some(a=>a[1].includes(x)))]),avenir=total(aprendre)+total(autres.flatMap(x=>x[1]).filter(x=>!x.pris)),prevu=depense+avenir,reste0=DEPART-depense
+ const sig=JSON.stringify([rayons,autres,basket.totals['Déjà acheté'],cacher,!!token]);if(sig===vuMag)return;vuMag=sig
+ $('#magtop').innerHTML='<div><b>'+pris.length+' / '+tous.length+'</b><small>articles pris</small></div><div><b>'+eur(total(caddie))+'</b><small>dans le caddie</small></div><div><b>'+eur(total(aprendre))+'</b><small>reste à prendre</small></div><progress max="'+tous.length+'" value="'+pris.length+'"></progress>'
+ $('#magbudget').innerHTML='<div class="trois"><div><small>Budget de départ</small><b>'+eur(DEPART)+'</b></div><div><small>Déjà dépensé</small><b>'+eur(depense)+'</b></div><div><small>'+(reste0<0?'Dépassement':'Il nous reste')+'</small><b'+(reste0<0?' class="est"':'')+'>'+eur(Math.abs(reste0))+'</b></div></div><small>Encore à payer : '+eur(avenir)+', dont '+eur(total(aprendre))+' chez Carrefour. Total prévu : '+eur(prevu)+(prevu>DEPART?', soit <span class="est">'+eur(prevu-DEPART)+' de plus que le budget de départ</span>':', dans le budget')+'.'+(total(optr)?' Hors '+eur(total(optr))+' d’articles à vérifier à la maison.':'')+(estime?' Dans le déjà dépensé, '+eur(estime)+' sont des prix estimés.':'')+' La décoration, '+eur(basket.totals['Déjà acheté'])+', est comptée en entier, avant remboursement.'+'</small>'
+ $('#magcacher').textContent=cacher?'Montrer les articles pris':'Cacher les articles pris';$('#magcacher').setAttribute('aria-pressed',cacher)
+ $('#magconnex').hidden=!!token
+ const li=(x,boutique,o)=>'<li class="'+(x.pris?'pris':'')+'"><button type="button" role="checkbox" aria-checked="'+x.pris+'" data-coche="'+x.cles.join('|')+'"><i class="case"></i>'+x.img+'<span class="txt"><strong>'+x.nom+'</strong>'+(x.cond?'<span>'+x.cond+'</span>':'')+'<small>'+(x.maison&&!boutique?'Déjà à la maison':(x.cost?(x.est&&boutique?'≈ ':'')+eur(x.cost):'prix à définir')+(x.cmde?' · déjà commandé':''))+(x.ref?' · réf. '+x.ref:'')+'</small>'+(x.ecart?'<small class="est">Quantité changée : '+x.ecart+'</small>':'')+'</span><b class="nb">'+(x.n?'× '+x.n:'')+'</b></button>'+(o&&!x.pris?'<button type="button" class="deja" data-maison="'+x.cles.join('|')+'">J’en ai déjà à la maison</button>':'')+'</li>'
+ const bloc=([t,l],boutique)=>{const v=cacher?l.filter(x=>!x.pris):l,k=l.filter(x=>x.pris).length;return '<h3><span>'+t+'</span><small>'+(k===l.length?'✓ tout est pris':k+' / '+l.length)+'</small></h3>'+(v.length?'<ul>'+v.map(x=>li(x,boutique,!boutique&&t.startsWith('Si tu'))).join('')+'</ul>':'')}
+ box.innerHTML=rayons.filter(x=>x[1].length).map(x=>bloc(x)).join('')+(aprendre.length?'':'<p class="ok">Tout est dans le caddie'+(optr.length?', sauf ce que tu as peut-être à la maison':'')+'.</p>')
+ $('#magautres').innerHTML=autres.map(x=>bloc(x,true)).join('')
+}
+$('#magasin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {lines}=basket,d=b.dataset,ligne=k=>SHOPS.flatMap(s=>lines[s].map(x=>({...x,shop:s}))).find(x=>x.cle===k)
+ if(b.id==='magcacher'){cacher=!cacher;magasin()}
+ else if(b.id==='maglogin')$('#login').click()
+ else if(d.maison)noter(d.maison.split('|').map(k=>({cle:k,etat:2,qte:''})))
+ else if(d.coche){const l=d.coche.split('|'),on=b.getAttribute('aria-checked')!=='true';navigator.vibrate?.(10)
+  noter(l.map(k=>{const x=ligne(k),a=etatDe(k);if(on){avantCoche[k]=a.etat;return {cle:k,etat:2,qte:x.buy}}const n=avantCoche[k]===1||avantCoche[k]===undefined&&x.shop!=='Carrefour'?1:0;return {cle:k,etat:n,qte:n?x.buy:''}}))}})
+let veille=null;const eveil=async()=>{try{if(document.body.classList.contains('magasin')&&!document.hidden)veille=await navigator.wakeLock?.request('screen')}catch{}}
+document.addEventListener('visibilitychange',eveil);document.addEventListener('click',()=>{if(!veille||veille.released)eveil()})
+function courses(){mode(false);document.body.classList.add('magasin');$('h1').innerHTML='Les courses<br><em>du réveillon</em>';history.replaceState(null,'','?courses');magasin();scrollTo(0,0);if(!token&&SECURE&&!dialog.open)dialog.showModal()}
+function mode(on){veille?.release?.();veille=null;document.body.classList.remove('magasin');document.body.classList.toggle('suivi',on);$('h1').innerHTML=on?'Les commandes<br><em>du réveillon</em>':'Le menu<br><em>du réveillon</em>';history.replaceState(null,'',on?'?commandes':location.pathname);scrollTo(0,0);if(on&&!token&&SECURE&&!dialog.open)dialog.showModal()}
 async function sync(){
 if(!token||busy)return
 if(needDraw&&!typing())draw()
@@ -545,5 +604,5 @@ try{
 finally{busy=false}}
 setInterval(sync,6000)
 window.addEventListener('beforeunload',e=>{if(token&&(dirty||busy||Object.keys(attente).length)){e.preventDefault();e.returnValue=''}})
-$('#filter').onclick=()=>{pending=!pending;$('#filter').textContent=pending?'Tout afficher':'À valider';update()};$('#shop').onchange=update;draw();refresh();if(new URLSearchParams(location.search).has('commandes'))mode(true)
+$('#filter').onclick=()=>{pending=!pending;$('#filter').textContent=pending?'Tout afficher':'À valider';update()};$('#shop').onchange=update;draw();refresh();if(new URLSearchParams(location.search).has('commandes'))mode(true);else if(new URLSearchParams(location.search).has('courses'))courses()
 </script></html>
