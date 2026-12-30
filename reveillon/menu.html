@@ -180,13 +180,18 @@ const rows=[
  {name:'Sacs poubelle',q:1,u:' rouleaux',opts:[carrefour({size:1,pack:'rouleau de 10',many:'rouleaux de 10',p:299,etat:'web',jour:'30/12/2026',img:M+'d4bc99eff989421f8d32c7e71ca098ea/p_200x200/04008871217691_A1N1_s02.jpeg',url:'sac-poubelle-ultra-resistant-50l-avec-liens-pratique-handy-bag-4008871217691',note:'Handy Bag ultra-résistant · 50 L · 10 sacs'})]},
  {name:'Moules à cake',q:2,u:' moules',opts:[carrefour({size:1,pack:'moule',many:'moules',p:595,etat:'web',jour:'30/12/2026',img:M+'85ae20bca17c461e95e5f04f1bca5957/p_200x200/3616474426658_0.jpg',url:'moule-a-cake-acier-rectangulaire-25x10cm-revetement-anti-adhesif-carrefour-home-3616474426658',note:'Carrefour Home · acier anti-adhésif 25 × 10 cm · à vérifier à la maison'})]},
  {name:'Bière Affligem',q:1,u:' pack',opts:[carrefour({size:1,pack:'pack de 20',many:'packs de 20',p:1565,etat:'web',jour:'30/12/2026',img:M+'af91532591374877a19f709e9c27e9ca/p_200x200/03119780259762_H1R1_s56.png',url:'biere-blonde-d-abbaye-6-7-affligem-3119780259762',note:'Blonde d’abbaye · 20 bouteilles de 25 cl'})]},
- {name:'Piles et produits d’entretien',q:1,u:' lot',opts:[{shop:'Carrefour',size:1,pack:'lot',many:'lots',p:2188,paye:2188,ticket:'30/12/2026',etat:'donne',pic:8,note:'10 piles 11,29 €, brosse détachante 4,95 €, papier humide 3,49 €, produit WC 2,15 €'}]},
+ {name:'Piles',q:1,u:' lot',opts:[{shop:'Carrefour',size:1,pack:'lot',many:'lots',p:1129,paye:1129,ticket:'30/12/2026',etat:'donne',pic:8,note:'10 piles AA'}]},
  {name:'Pavé de la Nation',q:1,u:' pain',opts:[{shop:'Boulangerie',size:1,pack:'pain',many:'pains',p:240,paye:240,ticket:'28/12/2026',etat:'donne',img:'menu-poilane.jpg',note:'Boulangerie B&S Nation · acheté avec la galette'}]},
- {name:'Moutarde et beurre',q:1,u:' lot',opts:[{shop:'Carrefour',size:1,pack:'lot',many:'lots',p:720,paye:720,ticket:'30/12/2026',etat:'donne',pic:8,note:'Moutarde mi-forte 2,25 €, beurre moulé 500 g 4,95 €'}]}
+ {name:'Moutarde et beurre',q:1,u:' lot',opts:[{shop:'Carrefour',size:1,pack:'lot',many:'lots',p:720,paye:720,ticket:'30/12/2026',etat:'donne',pic:8,note:'Moutarde mi-forte 2,25 €, beurre moulé 500 g 4,95 €'}]},
+ {name:'Papier toilette humide',q:1,u:' article',opts:[{shop:'Carrefour',size:1,pack:'article',many:'articles',p:349,paye:349,ticket:'30/12/2026',etat:'donne',pic:8,note:'Pour nous, hors budget de la fête'}]},
+ {name:'Produit pour les toilettes',q:1,u:' article',opts:[{shop:'Carrefour',size:1,pack:'article',many:'articles',p:215,paye:215,ticket:'30/12/2026',etat:'donne',pic:8,note:'Pour nous, hors budget de la fête'}]},
+ {name:'Produit pour nettoyer le tapis',q:1,u:' article',opts:[{shop:'Carrefour',size:1,pack:'article',many:'articles',p:495,paye:495,ticket:'30/12/2026',etat:'donne',pic:8,note:'Pour nous, hors budget de la fête'}]}
 ]
 const CAKE=17,CAKE_MILK=21,CAKE_END=25,HAM=25,CHICKEN=26,BREAD=27,GALETTE=29,TABLE=30,PEOPLE=23,SANS_PORC=3
 // Ordre d’affichage. La fiche « Ingrédients » suit la section maison
-const LAYOUT=[['Buffet froid',[0,27,1,28,2,3,12,10,11,14,13]],['Buffet chaud',[5,7,6,35,8]],['Fait maison et accompagnements',[36,37,4,9,38,16]],['Desserts',[39,15,29,40]],['Boissons',[41,42,56]],['Table et décoration',[30,31,32,33,43,47,48,34]],['À côté du buffet',[44,45,59,58,46]],['Divers',[57,53,52,54,49,50,51,55]]]
+const LAYOUT=[['Buffet froid',[0,27,1,28,2,3,12,10,11,14,13]],['Buffet chaud',[5,7,6,35,8]],['Fait maison et accompagnements',[36,37,4,9,38,16]],['Desserts',[39,15,29,40]],['Boissons',[41,42,56]],['Table et décoration',[30,31,32,33,43,47,48,34]],['À côté du buffet',[44,45,59,58,46]],['Divers',[57,55]]]
+// Achats personnels d’Alexandre et Jeremy : hors liste et hors budget de la fête
+const NOUS=[60,61,62,53,52,54,49,50,51]
 const place0=i=>{const s=LAYOUT.findIndex(x=>x[1].includes(i));return s<0?290:s*100+LAYOUT[s][1].indexOf(i)+1}
 // Catégorie de coût : les ingrédients sont comptés avec le plat
 const category=i=>[16,25,26].includes(i)?1:i>=17&&i<=24?2:LAYOUT.findIndex(x=>x[1].includes(i))
@@ -207,7 +212,7 @@ function weigh(i,list){
 const cakeRows=[17,18,19,20,21,22,23,24]
 let basket,place='',text=''
 const PLACES={Boulangerie:'Poilâne',Carrefour:'Drive Ivry-sur-Seine',Traiteur:'crème de truffe'}
-const GROUPES=[['Carrefour, vaisselle et service',/^(Assiettes|Verres|Coupes|Couverts|Plateaux|Serviettes|Piques)/],['Divers : piles, alu, film, papier, entretien, sacs',/^(Piles|Papier|Film|Moules|Essuie|Sacs)/]]
+const GROUPES=[['Carrefour, vaisselle et service',/^(Assiettes|Verres|Coupes|Couverts|Plateaux|Serviettes|Piques)/],['Divers : piles',/^(Piles|Papier|Film|Moules|Essuie|Sacs)/]]
 const SHOPS=['Fromager','Poissonnier','Traiteur grec','Boulangerie','Marché','Traiteur','Carrefour','Picard','Boissons','Déjà acheté']
 const extras=[{k:'cheese',dose:'gr',unit:'g',pack:500,p:515,name:'Fromage râpé',note:'Emmental râpé fondant Président · 500 g',url:C+'fromage-emmental-rape-fondant-president-3228022940020'}]
 const doses=[{dose:'ml',unit:'ml',name:'Lait'},{dose:'gr',unit:'g',name:'Fromage râpé'}]
@@ -390,7 +395,9 @@ function update(){
 const totals=Object.fromEntries(SHOPS.map(x=>[x,0])),lines=Object.fromEntries(SHOPS.map(x=>[x,[]])),add=(shop,name,buy,note,cost,est,cle,det)=>lines[shop].push({name,buy,note,cost,est,cle,det});let active=0,pieces=0,n=0,visible=0,unsure=0;const costs=LAYOUT.map(()=>0)
 const rowCost=k=>amount(product(k),line(k),state[k].p),cakeCost=cakeRows.reduce((a,k)=>a+rowCost(k),0)
 const packsOf=(k,one,many)=>{const n=line(k).packs;return n+' '+(n>1?many:one)}
+const nous=NOUS.map(i=>({nom:rows[i].name,cost:amount(product(i),line(i),state[i].p)})).filter(x=>x.cost)
 document.querySelectorAll('article').forEach((el,i)=>{
+ if(NOUS.includes(i)){el.style.display='none';return}
  const r=rows[i],o=product(i),s=state[i],l=line(i),u=r.u||'',[kind,text]=source(o,s.p)
  let cost=amount(o,l,s.p);if(kind!=='ok')unsure+=cost
  if(i===7)extras.forEach(x=>{
@@ -422,7 +429,7 @@ document.querySelectorAll('article').forEach((el,i)=>{
 })
 document.querySelectorAll('#items h2').forEach(h=>{h.hidden=!LAYOUT[h.dataset.s][1].some(i=>document.querySelectorAll('article')[i].style.display!=='none')})
 const fold=$('#cake');fold.hidden=![...fold.querySelectorAll('article')].some(a=>a.style.display!=='none')
-$('#count').textContent=visible+' / '+rows.length
+$('#count').textContent=visible+' / '+(rows.length-NOUS.length)
 const total=Object.values(totals).reduce((a,b)=>a+b)
 const hot=HOT.reduce((a,i)=>a+state[i].q,0),sweet=SWEET.reduce((a,i)=>a+state[i].q,0),mass=load(state),plan=load(defaults()),kg=n=>(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' kg'
 const gaps=rows.map((r,i)=>i).filter(differs)
@@ -435,9 +442,9 @@ $('#dash').innerHTML='<dl>'+[['Convives',PEOPLE],['Portions salées',num(pieces)
 // Où part l’argent : un pôle par commerçant, la vaisselle et la décoration à part
 const table={test:n=>GROUPES.some(g=>g[1].test(n))},poles=SHOPS.filter(k=>k!=='Déjà acheté'&&totals[k]).map(k=>[k==='Carrefour'?'Carrefour, alimentation':k==='Traiteur'?'Crème de truffe, traiteur':k,lines[k].filter(x=>!table.test(x.name))]).concat([...GROUPES.map(g=>[g[0],lines.Carrefour.filter(x=>g[1].test(x.name))]),['Décoration, déjà achetée',[{name:'Décoration',buy:'commande livrée',cost:totals['Déjà acheté']}]]]).map(([k,l])=>({k,l:l.filter(x=>x.cost).sort((a,b)=>b.cost-a.cost),t:l.reduce((a,x)=>a+x.cost,0)})).filter(x=>x.t).sort((a,b)=>b.t-a.t),shown=[...document.querySelectorAll('#poles details[open]')].map(d=>d.dataset.k)
 const dry=[41,42].filter(i=>state[i].q&&!state[i].p),dryText=dry.map(i=>state[i].q+(i===41?' bouteilles de champagne':' bouteilles de vin blanc')).join(' et ');
-$('#poles').innerHTML=poles.map(x=>'<details data-k="'+x.k+'"'+(shown.includes(x.k)?' open':'')+'><summary><span>'+x.k+'</span><i style="--w:'+(x.t/total*100).toFixed(1)+'%"></i><small>'+Math.round(x.t/total*100)+' %</small><b>'+eur(x.t)+'</b></summary><ul>'+x.l.map(y=>'<li><span>'+y.name+'<small>'+y.buy+'</small></span><span>'+(y.est?'≈ ':'')+eur(y.cost)+'</span></li>').join('')+'</ul></details>').join('')+'<p class="tot"><span>Total</span><b>'+eur(total)+'</b></p><small>Touche un pôle pour voir le détail. ≈ prix estimé : seulement les bouteilles et le traiteur grec. Les pains (22 €) sont au prix donné par Jeremy, tout le reste vient des tickets.'+(dry.length?' <span class="est">Pas encore compté : '+dryText+', prix à saisir dans leurs fiches.</span>':'')+'</small>'
+$('#poles').innerHTML=poles.map(x=>'<details data-k="'+x.k+'"'+(shown.includes(x.k)?' open':'')+'><summary><span>'+x.k+'</span><i style="--w:'+(x.t/total*100).toFixed(1)+'%"></i><small>'+Math.round(x.t/total*100)+' %</small><b>'+eur(x.t)+'</b></summary><ul>'+x.l.map(y=>'<li><span>'+y.name+'<small>'+y.buy+'</small></span><span>'+(y.est?'≈ ':'')+eur(y.cost)+'</span></li>').join('')+'</ul></details>').join('')+'<p class="tot"><span>Total</span><b>'+eur(total)+'</b></p><small>Touche un pôle pour voir le détail. ≈ prix estimé : seulement les bouteilles et le traiteur grec. Les pains (22 €) sont au prix donné par Jeremy, tout le reste vient des tickets. À part, hors budget de la fête : '+eur(nous.reduce((a,x)=>a+x.cost,0))+' de produits pour nous.'+(dry.length?' <span class="est">Pas encore compté : '+dryText+', prix à saisir dans leurs fiches.</span>':'')+'</small>'
 $('#news').hidden=!stale||!gaps.length
-basket={lines,totals};shopping();commandes();compare(mass,plan)}
+basket={lines,totals,nous};shopping();commandes();compare(mass,plan)}
 // Listes de courses : un commerçant ou tous, à partager ou à imprimer
 function shopping(){
  const {lines,totals}=basket,shops=SHOPS.filter(k=>lines[k].length);if(place&&!shops.includes(place))place=''
@@ -598,11 +605,11 @@ function magasin(){
  const tous=rayons.flatMap(x=>x[1]),pris=tous.filter(x=>x.pris),caddie=pris.filter(x=>!x.maison),opt=rayons.find(x=>x[0].startsWith('Si tu'))?.[1]||[],aprendre=tous.filter(x=>!x.pris&&!opt.includes(x)),optr=opt.filter(x=>!x.pris)
  // Budget : départ, payé d’après les tickets, reste. Les bouteilles, au montant inconnu, sont à part.
  const toutes=[...tous,...autres.flatMap(x=>x[1])],paye=x=>!x.maison&&!x.cles.some(k=>BOUTEILLES.includes(k))&&(x.pris||!x.est),payes=toutes.filter(paye),depense=total(payes)+basket.totals['Déjà acheté'],bout=total(toutes.filter(x=>x.cles.some(k=>BOUTEILLES.includes(k)))),dus=toutes.filter(x=>!paye(x)&&!x.pris&&!x.cles.some(k=>BOUTEILLES.includes(k))),avenir=total(dus),prevu=depense+avenir+bout,reste0=DEPART-depense,faits=toutes.filter(x=>x.pris)
- const sig=JSON.stringify([rayons,autres,basket.totals['Déjà acheté'],cacher,!!token]);if(sig===vuMag)return;vuMag=sig
+ const sig=JSON.stringify([basket.nous,rayons,autres,basket.totals['Déjà acheté'],cacher,!!token]);if(sig===vuMag)return;vuMag=sig
  $('#magtop').innerHTML='<div><b>'+faits.length+' / '+toutes.length+'</b><small>articles à la maison</small></div><div><b>'+eur(depense)+'</b><small>déjà dépensé</small></div><div><b>'+eur(DEPART-prevu)+'</b><small>restera à la fin</small></div><progress max="'+toutes.length+'" value="'+faits.length+'"></progress>'
  const ligneB=(t,c,e)=>'<li><span>'+t+'</span><span>'+(e?'≈ ':'')+eur(c)+'</span></li>',NOMS={Boulangerie:'Boulangerie : pains, galette et pavé',Traiteur:'Crème de truffe',Picard:'Picard'},parMag=[['Carrefour, alimentation et bière',tous.filter(x=>!GROUPES.some(g=>g[1].test(x.nom)))],...GROUPES.map(g=>[g[0],tous.filter(x=>g[1].test(x.nom))]),...autres.filter(a=>a[0]!=='Traiteur grec')].map(([m,l])=>[NOMS[m]||m,total(l.filter(paye)),l.some(x=>paye(x)&&x.est)]).filter(x=>x[1])
  const grec=toutes.filter(x=>x.cles.some(k=>['l-10','l-11','l-13'].includes(k))),coutGrec=total(grec),resteDu=dus.filter(x=>x.cost&&!grec.includes(x)),grecPaye=grec.some(x=>x.cost&&x.pris)
- document.querySelectorAll('.magbudget').forEach(b=>b.innerHTML='<div class="trois"><div><small>Budget</small><b>'+eur(DEPART)+'</b></div><div><small>Déjà payé</small><b>'+eur(depense)+'</b></div><div><small>'+(prevu>DEPART?'Dépassement':'Restera à la fin')+'</small><b'+(prevu>DEPART?' class="est"':'')+'>'+eur(Math.abs(DEPART-prevu))+'</b></div></div><h4>Déjà payé</h4><ul class="faits">'+parMag.map(x=>ligneB(...x)).join('')+ligneB('Décoration, sans la nappe remboursée',basket.totals['Déjà acheté'])+(grecPaye?ligneB('Traiteur grec',coutGrec,true):'')+'<li class="somme"><span>Total payé</span><span>'+eur(depense)+'</span></li></ul><h4>Encore à compter, estimé</h4><ul class="faits">'+resteDu.map(x=>ligneB(x.nom,x.cost,x.est)).join('')+(grecPaye?'':ligneB('Traiteur grec : houmous, tzatziki et pitas, cet après-midi',coutGrec,true))+(bout?ligneB('Champagne et vin',bout,true):'')+'<li class="somme"><span>Total prévu</span><span>'+eur(prevu)+'</span></li></ul>')
+ document.querySelectorAll('.magbudget').forEach(b=>b.innerHTML='<div class="trois"><div><small>Budget</small><b>'+eur(DEPART)+'</b></div><div><small>Déjà payé</small><b>'+eur(depense)+'</b></div><div><small>'+(prevu>DEPART?'Dépassement':'Restera à la fin')+'</small><b'+(prevu>DEPART?' class="est"':'')+'>'+eur(Math.abs(DEPART-prevu))+'</b></div></div><h4>Déjà payé</h4><ul class="faits">'+parMag.map(x=>ligneB(...x)).join('')+ligneB('Décoration, sans la nappe remboursée',basket.totals['Déjà acheté'])+(grecPaye?ligneB('Traiteur grec',coutGrec,true):'')+'<li class="somme"><span>Total payé</span><span>'+eur(depense)+'</span></li></ul><h4>Encore à compter, estimé</h4><ul class="faits">'+resteDu.map(x=>ligneB(x.nom,x.cost,x.est)).join('')+(grecPaye?'':ligneB('Traiteur grec : houmous, tzatziki et pitas, cet après-midi',coutGrec,true))+(bout?ligneB('Champagne et vin',bout,true):'')+'<li class="somme"><span>Total prévu</span><span>'+eur(prevu)+'</span></li></ul><h4>À part : pour nous, hors budget de la fête</h4><ul class="faits">'+basket.nous.map(x=>ligneB(x.nom,x.cost)).join('')+'<li class="somme"><span>Total pour nous</span><span>'+eur(total(basket.nous))+'</span></li></ul>')
  $('#magcacher').textContent=cacher?'Montrer les articles pris':'Cacher les articles pris';$('#magcacher').setAttribute('aria-pressed',cacher)
  $('#magconnex').hidden=!!token
  const li=(x,boutique,o)=>'<li class="'+(x.pris?'pris':'')+'"><button type="button" role="checkbox" aria-checked="'+x.pris+'" data-coche="'+x.cles.join('|')+'"><i class="case"></i>'+x.img+'<span class="txt"><strong>'+x.nom+'</strong>'+(x.cond?'<span>'+x.cond+'</span>':'')+'<small>'+(x.maison?'Déjà à la maison':(x.cost?(x.est&&boutique?'≈ ':'')+eur(x.cost):x.est?'compris dans les 35 €':'Compris ailleurs')+(x.pris||!boutique?'':paye(x)&&x.cost?' · payé, à retirer':x.cmde?' · à régler sur place':''))+(x.ref?' · réf. '+x.ref:'')+'</small>'+(x.ecart?'<small class="est">Quantité changée : '+x.ecart+'</small>':'')+'</span><b class="nb">'+(x.n?'× '+x.n:'')+'</b></button>'+(o&&!x.pris?'<button type="button" class="deja" data-maison="'+x.cles.join('|')+'">J’en ai déjà à la maison</button>':'')+'</li>'
