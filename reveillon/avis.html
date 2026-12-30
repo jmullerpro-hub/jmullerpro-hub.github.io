@@ -69,7 +69,7 @@ article,article.plat{grid-template-columns:88px 1fr auto}.nb{text-align:right;wh
 .qte{color:var(--gold);font-weight:600;margin:2px 0}section{display:block!important;text-align:center}section b{font-size:32px;color:var(--gold)}section p{margin:6px 0 0}#stats strong{color:var(--ink)}#stats b{font-size:clamp(32px,6vw,42px)}.boire{border:1px solid var(--gold);border-radius:16px;padding:24px 28px;margin:22px 0 0;text-align:center;background:var(--card)}.boire h2{display:block;margin:4px 0 10px;font-size:30px;color:var(--gold)}.boire h2:before,.boire h2:after{display:none}.boire p{margin:0;color:var(--ink)}#items article{grid-template-columns:88px 1fr}@media(max-width:760px){.boire h2{font-size:25px}section b{font-size:27px}#items article{grid-template-columns:72px 1fr}}</style>
 <canvas id="ciel" aria-hidden="true"></canvas>
 <header><div><p>31 décembre 2026</p><h1>Le menu<br><em>du réveillon</em></h1><p>Alexandre & Jeremy · 23 convives</p></div></header>
-<main><section id="stats"><div><small>Participation aux frais (PAF)</small><b>30 € par personne</b><p><strong>Ce montant ne changera pas.</strong></p><p>De leur côté, Alexandre et Jeremy ont un budget de 690 € pour 23 personnes : buffet, galette, vaisselle, décoration, champagne et vin blanc. Ce budget peut évoluer, pas ta participation.</p></div></section>
+<main><section id="stats"><div><small>Participation aux frais (PAF)</small><b>30 € par personne</b><p><strong>Ce montant ne changera pas.</strong></p><p>De leur côté, Alexandre et Jeremy ont un budget de 690 € pour 23 personnes : buffet, galette, vaisselle, décoration, champagne et vin blanc.</p></div></section>
 <div class="boire"><small>À apporter</small><h2>Viens avec la bouteille de ton choix</h2><p>Alexandre et Jeremy prévoient déjà <strong>6 bouteilles de champagne</strong> et <strong>6 bouteilles de vin blanc</strong>. Ils ne prévoient <strong>aucun alcool fort</strong>.</p></div>
 <p class="intro">Voici le buffet que nous te préparons. L’essentiel est calé, et on espère qu’il te plaira. Une petite envie ou une remarque ? Laisse-nous un mot <a href="#mot">en bas de la page</a>, on ajustera à la marge si possible.</p>
 <div class="boire"><small>En plus de la liste</small><h2>Des éléments surprises</h2><p>Ils seront ajoutés à la dernière minute, sans rien changer à ta participation : elle reste à 30 €.</p></div>
@@ -94,14 +94,14 @@ const plats=[
  {i:5,q:48,u:'mini-burgers',name:'Mini-cheeseburgers',img:'menu-089378.jpg'},
  {i:7,q:56,u:'quarts de croque',name:'Croques truffés maison',pic:3,text:'au jambon, avec une part au jambon de poulet'},
  {i:6,q:40,u:'pièces',name:'Roulés à la saucisse',img:'menu-089111.jpg'},
- {i:8,q:80,u:'pièces',name:'Accras de morue',img:'menu-039039.jpg'},
+ {i:8,q:80,fixe:1,u:'pièces',name:'Accras de morue',img:'menu-039039.jpg'},
  ['Fait maison et accompagnements'],
  {i:36,q:400,u:'g de pâtes',name:'Salade de pâtes au saumon',img:'menu-salade-saumon.jpg',text:'crème, aneth et citron'},
  {i:4,q:24,u:'parts',name:'Cakes thon et olives',pic:2,text:'faits maison'},
- {i:9,q:700,u:'g',name:'Fromages',img:'menu-fromage.jpg',text:'cantal, morbier, ossau-iraty'},
+ {i:9,q:3,fixe:1,u:'fromages',name:'Fromages',img:'menu-fromage.jpg',text:'cantal, morbier, ossau-iraty'},
  {i:38,q:3,u:'baguettes',name:'Baguettes',img:'menu-baguette.jpg'},
  ['Desserts'],
- {i:15,q:32,u:'macarons',name:'Macarons',pic:11,text:'chocolat, framboise, vanille, pistache'},
+ {i:15,q:32,u:'macarons',name:'Macarons',pic:11,text:'chocolat et pistache'},
  {i:29,q:1,u:'galette',name:'Galette des rois',img:'menu-galette.jpg',text:'artisanale, à partager'},
 ]
 // Les plats seulement : quantités de la liste commune, sans prix par produit. Un plat mis à 0 dans la liste commune disparaît.
@@ -109,7 +109,7 @@ function draw(list){
  $('#items').innerHTML=plats.map(p=>{
   if(Array.isArray(p))return '<h2><span>'+p[0]+'</span></h2>'
   if(list&&!list[p.i]?.q)return ''
-  const q=list?.[p.i]?.q??p.q,qte=p.u==='g'&&q>=1000?(q/1000).toLocaleString('fr-FR')+' kg':q.toLocaleString('fr-FR')+' '+p.u
+  const q=p.fixe?p.q:list?.[p.i]?.q??p.q,qte=p.u==='g'&&q>=1000?(q/1000).toLocaleString('fr-FR')+' kg':q.toLocaleString('fr-FR')+' '+p.u
   const detail=[p.text,p.pain?((list?.[p.pain]?.alt??p.alt)===1?'sur brioche':'sur pain Poilâne'):''].filter(Boolean).join(' · ')
   return '<article class="plat"><div class="pic'+(p.img?' plat':'')+'"'+(p.img?'':' style="background-position:'+p.pic%4*100/3+'% '+Math.floor(p.pic/4)*50+'%"')+'>'+(p.img?'<img alt="" src="'+p.img+'">':'')+'</div><div class="desc"><h3>'+p.name+'</h3>'+'<div class="qte">'+qte+'</div>'+(detail?'<div class="sum">'+detail+'</div>':'')+'</div></article>'}).join('')
 }
